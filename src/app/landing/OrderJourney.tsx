@@ -57,6 +57,7 @@ export function OrderJourney() {
   return (
     <section className="slrx-journey" id="how-it-works" aria-labelledby="slrx-journey-heading">
       <header className="slrx-journey-header">
+        <p className="sx-kick">How it works</p>
         <h2 id="slrx-journey-heading">From your practice<span>to your patient’s door.</span></h2>
         <p>One connected journey. Every step in view.</p>
       </header>

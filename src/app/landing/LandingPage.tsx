@@ -12,8 +12,14 @@ import { ScrollableTabs } from "../responsive-ui";
 import { LandingPartners, LandingCoverage, useLandingCarousel, partnerCount } from "./LandingInteractions";
 import "./LandingPage.css";
 import "./LandingResponsive.css";
+import "./LandingSharp.css";
 
 type Props = { onLoginClick: () => void; onRegisterClick: () => void; onRequestDemoClick: () => void; onCatalogClick: () => void; onSalesClick: () => void };
+
+// Divider between sections: a strip of the dotted page field with three white tabs.
+function Gap() {
+  return <div className="sx-gap" aria-hidden="true"><i /><i /><i /></div>;
+}
 
 function TestimonialRating() {
   return <span className="slrx-testimonials-rating" role="img" aria-label="5 star rating">
@@ -62,7 +68,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
   }
 
   return (
-    <main ref={pageRef} className="slrx-landing" onClick={handleLinkClick}>
+    <main ref={pageRef} className="slrx-landing slrx-sharp" onClick={handleLinkClick}>
       <div className="slrx-landing-intro slrx-landing-intro-centered">
         <LandingHero onNavigate={href => {
           const actions: Record<string, () => void> = { "?view=login": onLoginClick, "?view=register": onRegisterClick, "?view=request-demo": onRequestDemoClick, "?view=sales": onSalesClick };
@@ -71,11 +77,15 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
         }} />
       </div>
       <LandingPartners />
+      <Gap />
       <LandingSection tone="journey">
         <OrderJourney />
       </LandingSection>
+      <Gap />
       <PlatformComparison />
+      <Gap />
       <section id="specialty-services" className="slrx-specialty-cards-section">
+        <p className="sx-kick">Specialties</p>
         <h2 className="slrx-specialty-cards-heading">
           <span className="slrx-specialty-cards-heading-line">
             {"We provide custom compounding solutions"}
@@ -157,9 +167,12 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
           </article>
         </div>
       </section>
+      <Gap />
       <QualitySection />
+      <Gap />
       <section id="feedback" className="slrx-testimonials-section">
         <div className="slrx-testimonials-header">
+          <p className="sx-kick">Feedback</p>
           <h2 className="slrx-testimonials-heading">
             <span className="slrx-testimonials-heading-line">
               {"Here’s what our"}
@@ -247,8 +260,10 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
           </figure>
         </div>
       </section>
+      <Gap />
       <section id="certifications" className="slrx-certifications-section">
         <div className="slrx-certifications-container">
+          <p className="sx-kick">Certifications</p>
           <h2 className="slrx-certifications-heading">
             <span className="slrx-certifications-heading-line">
               {"Certifications Behind Every"}
@@ -273,9 +288,11 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
           </div>
         </div>
       </section>
+      <Gap />
       <div>
         <LandingCoverage />
       </div>
+      <Gap />
       <section className="slrx-stats-cards-section" id="stats">
         <div className="slrx-stats-cards-grid">
           <div className="slrx-stats-cards-card">
@@ -341,6 +358,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
           </div>
         </div>
       </section>
+      <Gap />
       <section className="slrx-cta-banner-section" id="cta">
         <div className="slrx-cta-banner-banner">
           <img alt="" loading="lazy" decoding="async" className="slrx-cta-banner-banner-image" style={{"position": "absolute", "height": "100%", "width": "100%", "left": "0", "top": "0", "right": "0", "bottom": "0"}} src={landingAsset("cta-banner.png")} />
@@ -348,6 +366,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
 
           </div>
           <div className="slrx-cta-banner-content">
+            <p className="sx-kick">Get started</p>
             <h2 className="slrx-cta-banner-heading">
               <span className="slrx-cta-banner-heading-line">
                 {"Ready to Simplify Pharmacy"}
@@ -367,6 +386,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
           </div>
         </div>
       </section>
+      <Gap />
       <footer className="slrx-footer-footer" id="footer">
         <div className="slrx-footer-top">
           <div className="slrx-footer-brand">
@@ -433,8 +453,8 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
               </ul>
             </div>
             <div className="slrx-footer-group">
-              <p className="slrx-footer-group-label" aria-hidden="true">
-                {"\u00a0"}
+              <p className="slrx-footer-group-label">
+                {"Legal"}
               </p>
               <ul className="slrx-footer-link-list">
                 <li>

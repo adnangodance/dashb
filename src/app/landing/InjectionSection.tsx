@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { FlutedBackdrop } from "./FlutedBackdrop";
 import { InjectionFeatures } from "./InjectionFeatures";
 import tesamorelinIpamorelinVial from "../../assets/landing-reference/tesamorelin-ipamorelin-vial.png";
 import nadInjectionVial from "../../assets/landing-reference/nad-injection-vial-v2.png";
@@ -7,8 +8,10 @@ import "./InjectionSection.css";
 
 export function InjectionSection() {
   return <section className="injection-experience" id="care-in-motion" aria-labelledby="injection-title">
+    <FlutedBackdrop />
     <header className="injection-heading">
       <h1 id="injection-title">Your <em>compounding network.</em><br/>All in one platform.</h1>
+      <p className="sx-lede">Simplify compounding, boost your offerings, and elevate patient care—no matter your specialty.</p>
     </header>
     <div className="injection-editorial-hero">
       <div className="injection-editorial-arc" aria-hidden="true">
@@ -28,8 +31,8 @@ export function InjectionSection() {
           <span key={orb.x} className="injection-editorial-orb" style={{ left: `${orb.x / 16}%`, top: `${orb.y / 5.6}%`, width: orb.size, height: orb.size, animationDelay: `${i * -1.1}s` }} />)}
       </div>
       <div className="injection-editorial-art">
-        <img className="injection-editorial-bottle injection-editorial-bottle-back" src={tesamorelinIpamorelinVial} alt="Tesamorelin / Ipamorelin vial" width="480" height="640" decoding="async" />
-        <img className="injection-editorial-bottle injection-editorial-bottle-front" src={nadInjectionVial} alt="Nicotinamide Adenine Dinucleotide (NAD+) injection vial" width="916" height="1142" decoding="async" />
+        <img loading="lazy" className="injection-editorial-bottle injection-editorial-bottle-back" src={tesamorelinIpamorelinVial} alt="Tesamorelin / Ipamorelin vial" width="480" height="640" decoding="async" />
+        <img loading="lazy" className="injection-editorial-bottle injection-editorial-bottle-front" src={nadInjectionVial} alt="Nicotinamide Adenine Dinucleotide (NAD+) injection vial" width="916" height="1142" decoding="async" />
       </div>
       <div className="injection-editorial-actions">
         <a className="injection-editorial-start" href="?view=register">Get started</a>

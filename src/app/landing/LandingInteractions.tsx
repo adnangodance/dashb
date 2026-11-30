@@ -165,6 +165,7 @@ export function LandingCoverage() {
 
   return <section id="coverage-map" className={`slrx-section-wrapper ${mapClass("section")}`}>
     <div className={mapClass("container")}>
+      <p className="sx-kick">Coverage</p>
       <h2 className={mapClass("heading")}><span className={mapClass("heading-line")}>Proudly serving</span><span className={mapClass("heading-line")}>nationwide.</span></h2>
       <p className={mapClass("description")}>Select a state to view licensed pharmacy partners.</p>
       <label className="slrx-coverage-selector">Find pharmacy coverage
