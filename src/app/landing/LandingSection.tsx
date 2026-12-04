@@ -10,7 +10,8 @@ export function LandingSection({ children, tone = "products" }: { children: Reac
   );
 }
 
-export function useLandingSectionMotion(ref: RefObject<HTMLElement>) {
+// `layout` is any value that changes when the page swaps its sections, so the stages are looked up again.
+export function useLandingSectionMotion(ref: RefObject<HTMLElement>, layout?: unknown) {
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
@@ -64,5 +65,5 @@ export function useLandingSectionMotion(ref: RefObject<HTMLElement>) {
         delete stage.dataset.entering;
       });
     };
-  }, [ref]);
+  }, [ref, layout]);
 }

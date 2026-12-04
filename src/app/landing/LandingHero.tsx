@@ -5,6 +5,8 @@ import { Grip, X } from "lucide-react";
 import "@fontsource-variable/geist";
 import { landingAsset } from "./assets";
 import { InjectionSection } from "./InjectionSection";
+import { StripeHero } from "./StripeHero";
+import { VersionMenu, type LandingVersion } from "./LandingVersions";
 import "./LandingHero.css";
 import "./LandingHeroCentered.css";
 
@@ -45,7 +47,9 @@ export function HeroBackdrop() {
   );
 }
 
-export function LandingHero({ onNavigate }: { onNavigate: (href: string) => void }) {
+type HeroProps = { onNavigate: (href: string) => void; version: LandingVersion; onVersionChange: (version: LandingVersion) => void };
+
+export function LandingHero({ onNavigate, version, onVersionChange }: HeroProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -75,6 +79,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (href: string) => void
               <span>Scriptlinkrx</span>
             </a>
             <div className="slrx-hero-account">
+              <VersionMenu value={version} onChange={onVersionChange} />
               <a className="slrx-hero-login" href="?view=login">Log in</a>
               <a className="slrx-hero-register" href="?view=register">Get started</a>
             </div>
@@ -97,8 +102,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (href: string) => void
         </ModalLayer>, document.body)}
       </header>
 
-      <HeroBackdrop />
-      <InjectionSection />
+      {version === "stripe" ? <StripeHero /> : <><HeroBackdrop /><InjectionSection /></>}
     </section>
   );
 }

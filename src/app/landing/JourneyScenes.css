@@ -126,7 +126,7 @@
 
 /* 4 · Track every mile */
 .jsc-map { top: 22px; left: 6%; width: 72%; height: 214px; overflow: hidden; background: #f4f8fb; }
-.jsc-map svg { display: block; width: 100%; height: 100%; }
+.jsc-map svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .jsc-map-roads path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
 .jsc-map-blocks rect { fill: #e8eff5; }
 .jsc-route-base { fill: none; stroke: #c8d8e6; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 7; }
@@ -135,8 +135,8 @@
 .jsc-courier-dot { fill: var(--jsc-indigo); stroke: #fff; stroke-width: 2.5; }
 .jsc-courier-halo { fill: #0d125126; animation: jsc-halo 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes jsc-halo { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
-.jsc-map-pin { position: absolute; top: calc(52 / 210 * 100% - 30px); left: calc(300 / 340 * 100% - 15px); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50% 50% 50% 4px; background: var(--jsc-green); color: #fff; box-shadow: 0 8px 18px -6px #1f9d6b99; rotate: -45deg; }
-.jsc-map-pin svg { rotate: 45deg; }
+.jsc-map-pin path { fill: var(--jsc-green); }
+.jsc-map-pin circle { fill: #fff; }
 .jsc-eta { right: 5%; bottom: 20px; width: 52%; padding: 12px 14px 14px; }
 .jsc-eta-head { display: flex; align-items: center; gap: 10px; }
 .jsc-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 12px; }

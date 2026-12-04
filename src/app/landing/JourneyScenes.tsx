@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { BadgeCheck, Bell, Check, Clock3, FlaskConical, MapPin, Package, Send, Star, Truck } from "lucide-react";
+import { BadgeCheck, Bell, Check, Clock3, FlaskConical, Package, Send, Star, Truck } from "lucide-react";
 import { landingAsset } from "./assets";
 import { partnerCount } from "./LandingInteractions";
 import viosLogo from "@/assets/pharmacies/vios.png";
@@ -89,7 +89,10 @@ function routeEase(x: number) {
   return bez((lo + hi) / 2, 0, 1);
 }
 
-const ROUTE = "M44 172 C 96 172 104 112 160 112 S 236 64 300 52";
+// Streets run past the viewBox so they fill the card at any aspect ratio; the route follows them.
+const STREETS = "M-400 -24 H880 M-400 56 H880 M-400 136 H880 M-400 216 H880 M-60 -300 V500 M60 -300 V500 M180 -300 V500 M300 -300 V500 M420 -300 V500 M540 -300 V500";
+const BLOCKS = [-54, 66, 186, 306, 426].flatMap(x => [[-18, 68], [62, 68], [142, 68]].map(([y, height]) => ({ x, y, width: 108, height })));
+const ROUTE = "M60 172 V146 Q60 136 70 136 H290 Q300 136 300 126 V66 Q300 56 310 56 H420";
 const ROUTE_END = .86; // stop short of the destination pin, still "on the way"
 
 function TrackScene({ reduced }: { reduced: boolean }) {
@@ -121,22 +124,26 @@ function TrackScene({ reduced }: { reduced: boolean }) {
 
   return <div className="jsc-scene jsc-track">
     <Card className="jsc-map" style={delay(0)}>
-      <svg viewBox="0 0 340 210" aria-hidden="true">
+      <svg viewBox="0 0 480 200" aria-hidden="true">
         <g className="jsc-map-roads">
-          <path d="M0 150 H340 M0 84 H340 M70 0 V210 M190 0 V210 M268 0 V210 M0 30 L120 210 M220 0 L340 140" />
+          <path d={STREETS} />
         </g>
         <g className="jsc-map-blocks">
-          <rect x="82" y="96" width="96" height="44" rx="6" /><rect x="202" y="96" width="54" height="44" rx="6" /><rect x="202" y="10" width="54" height="64" rx="6" /><rect x="10" y="10" width="48" height="64" rx="6" />
+          {BLOCKS.map(block => <rect key={`${block.x}:${block.y}`} {...block} rx="6" />)}
         </g>
         <path d={ROUTE} className="jsc-route-base" />
         <path ref={routeRef} d={ROUTE} className="jsc-route" pathLength={1} />
-        <circle cx="44" cy="172" r="6" className="jsc-pin-start" />
-        <g ref={courierRef} className="jsc-courier" transform="translate(44 172)">
+        <circle cx="60" cy="172" r="6" className="jsc-pin-start" />
+        <g ref={courierRef} className="jsc-courier" transform="translate(60 172)">
           <circle r="11" className="jsc-courier-halo" />
           <circle r="6.5" className="jsc-courier-dot" />
         </g>
+        {/* Drawn inside the map so it stays on the end of the route at every size. */}
+        <g className="jsc-map-pin" transform="translate(420 56)">
+          <path d="M0 0 C-4 -7 -13 -12 -13 -22 A13 13 0 1 1 13 -22 C13 -12 4 -7 0 0 Z" />
+          <circle cy="-22" r="4.5" />
+        </g>
       </svg>
-      <span className="jsc-map-pin" aria-hidden="true"><MapPin size={16} strokeWidth={2.2} /></span>
     </Card>
     <Card className="jsc-eta" style={delay(400)}>
       <div className="jsc-eta-head"><span className="jsc-chip-icon jsc-chip-blue"><Truck size={13} /></span><div><strong>In transit</strong><small>Arriving Thursday</small></div></div>
@@ -171,7 +178,7 @@ function FollowScene(_: { reduced: boolean }) {
 const scenes = [NeedScene, SubmitScene, CompoundScene, TrackScene, FollowScene] as const;
 
 export function JourneyScenes({ index, reduced = false }: { index: number; reduced?: boolean }) {
-  return <div className="jsc-stage" aria-hidden="true">
+  return <div className="jsc-stage" data-step={index + 1} aria-hidden="true">
     <div className="jsc-stage-grid" />
     {scenes.map((Scene, i) => <div key={i} className={`jsc-layer ${i === index ? "is-active" : ""}`}>
       {/* Remount the active scene so its entrance plays every time it is shown. */}

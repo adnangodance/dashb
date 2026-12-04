@@ -7,12 +7,26 @@ import { FooterWordmark } from "./FooterWordmark";
 import { OrderJourney } from "./OrderJourney";
 import { PlatformComparison } from "./PlatformComparison";
 import { QualitySection } from "./QualitySection";
+import { StripeProducts } from "./StripeHero";
+import { useLandingVersion } from "./LandingVersions";
+import { OnaLanding } from "./OnaLanding";
+import { MintLanding } from "./MintLanding";
+import { HopliteLanding } from "./HopliteLanding";
+import { AccessGridLanding } from "./AccessGridLanding";
+import { HeadroomLanding } from "./HeadroomLanding";
+import { ParadigmLanding } from "./ParadigmLanding";
+import { BayeslineLanding } from "./BayeslineLanding";
+import { InterfereLanding } from "./InterfereLanding";
+import { PylonLanding } from "./PylonLanding";
 import { ScrollableTabs } from "../responsive-ui";
 
 import { LandingPartners, LandingCoverage, useLandingCarousel, partnerCount } from "./LandingInteractions";
 import "./LandingPage.css";
 import "./LandingResponsive.css";
 import "./LandingSharp.css";
+import "./LandingStripe.css";
+import "./LandingHeadroom.css";
+import "./LandingPylon.css";
 
 type Props = { onLoginClick: () => void; onRegisterClick: () => void; onRequestDemoClick: () => void; onCatalogClick: () => void; onSalesClick: () => void };
 
@@ -35,6 +49,17 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
   }, []);
 
   const pageRef = useRef<HTMLElement>(null);
+  const [version, setVersion] = useLandingVersion();
+  // Standalone versions have their own sections; refresh section effects when the version changes.
+  const isOna = version === "ona";
+  const isMint = version === "mint";
+  const isHoplite = version === "hoplite";
+  const isAccessGrid = version === "accessgrid";
+  const isHeadroom = version === "headroom";
+  const isParadigm = version === "paradigm";
+  const isBayesline = version === "bayesline";
+  const isInterfere = version === "interfere";
+  const isPylon = version === "pylon";
   const [showMobileCta, setShowMobileCta] = useState(false);
   useEffect(() => {
     const hero = pageRef.current?.querySelector("#hero");
@@ -48,8 +73,8 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
     heroObserver.observe(hero);
     endObserver.observe(end);
     return () => { heroObserver.disconnect(); endObserver.disconnect(); };
-  }, []);
-  useLandingSectionMotion(pageRef);
+  }, [version]);
+  useLandingSectionMotion(pageRef, version);
 
   const { ref: testimonialRef, index: testimonialIndex, onScroll: updateTestimonialIndex, scrollTo: scrollTestimonial } = useLandingCarousel(3, 22);
 
@@ -68,15 +93,17 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
   }
 
   return (
-    <main ref={pageRef} className="slrx-landing slrx-sharp" onClick={handleLinkClick}>
+    <main ref={pageRef} className={`slrx-landing slrx-sharp${version === "stripe" ? " slrx-v-stripe" : ""}${isOna ? " slrx-v-ona" : ""}${isMint ? " slrx-v-mint" : ""}${isHoplite ? " slrx-v-hoplite" : ""}${isAccessGrid ? " slrx-v-accessgrid" : ""}${isHeadroom ? " slrx-v-headroom" : ""}${isParadigm ? " slrx-v-paradigm" : ""}${isBayesline ? " slrx-v-bayesline" : ""}${isInterfere ? " slrx-v-interfere" : ""}${isPylon ? " slrx-v-pylon" : ""}`} data-version={version} onClick={handleLinkClick}>
+      {isPylon ? <PylonLanding version={version} onVersionChange={setVersion} /> : isInterfere ? <InterfereLanding version={version} onVersionChange={setVersion} /> : isBayesline ? <BayeslineLanding version={version} onVersionChange={setVersion} /> : isParadigm ? <ParadigmLanding version={version} onVersionChange={setVersion} /> : isHeadroom ? <HeadroomLanding version={version} onVersionChange={setVersion} /> : isOna ? <OnaLanding version={version} onVersionChange={setVersion} /> : isMint ? <MintLanding version={version} onVersionChange={setVersion} /> : isHoplite ? <HopliteLanding version={version} onVersionChange={setVersion} /> : isAccessGrid ? <AccessGridLanding version={version} onVersionChange={setVersion} /> : <>
       <div className="slrx-landing-intro slrx-landing-intro-centered">
-        <LandingHero onNavigate={href => {
+        <LandingHero version={version} onVersionChange={setVersion} onNavigate={href => {
           const actions: Record<string, () => void> = { "?view=login": onLoginClick, "?view=register": onRegisterClick, "?view=request-demo": onRequestDemoClick, "?view=sales": onSalesClick };
           if (actions[href]) { actions[href](); window.scrollTo(0, 0); }
           else requestAnimationFrame(() => document.getElementById(href.slice(1))?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
         }} />
       </div>
       <LandingPartners />
+      {version === "stripe" && <StripeProducts />}
       <Gap />
       <LandingSection tone="journey">
         <OrderJourney />
@@ -513,6 +540,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
         </div>
         <FooterWordmark />
       </footer>
+      </>}
       {showMobileCta && <div className="slrx-mobile-cta"><a href="?view=register">Get started</a><a href="?view=request-demo">Request a demo</a></div>}
     </main>
   );

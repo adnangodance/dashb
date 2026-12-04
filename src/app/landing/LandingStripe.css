@@ -1,0 +1,276 @@
+/* Version 1, in the style of stripe.com: a light page ruled by thin guide lines, light-weight
+   headlines with a dark lead and grey continuation, blurple 4px buttons, a silk ribbon in the hero
+   and deep navy panels. It sits on top of the sharp design (LandingSharp.css): it re-points the
+   --sx-* tokens and overrides only what differs. Everything is scoped to .slrx-v-stripe, which
+   LandingPage adds when "Version 1" is chosen in the header's version menu. */
+
+.slrx-landing.slrx-v-stripe {
+  --slrx-display-font: "ScriptLink Landing Inter", "Inter", system-ui, sans-serif;
+  --slrx-interface-font: "ScriptLink Landing Inter", "Inter", system-ui, sans-serif;
+  --st-ink: #061b31;
+  --st-text: #425466;
+  --st-muted: #64748d;
+  --st-blurple: #533afd;
+  --st-blurple-hover: #4032d6;
+  --st-lavender: #d6d9fc;
+  --st-line: #e5edf5;
+  --st-tint: #f8fafd;
+  --st-navy: #0a2540;
+  --st-radius: 6px;
+  --sx-ink: var(--st-ink);
+  --sx-ink-2: var(--st-text);
+  --sx-ink-3: var(--st-muted);
+  --sx-navy: var(--st-navy);
+  --sx-dark: var(--st-navy);
+  --sx-blue: var(--st-blurple);
+  --sx-ice: #c4b9ff;
+  --sx-tile: #f6f9fc;
+  --sx-line: var(--st-line);
+  --sx-line-2: var(--st-lavender);
+  --sx-gut: 0px;
+  --sx-edge: max(var(--sx-pad), calc((100% - 1080px) / 2));
+  --sx-space: clamp(72px, 9vw, 128px);
+  /* Two hairlines just outside the content column, drawn on every section's background. */
+  --st-guides: linear-gradient(90deg,
+    transparent calc(var(--sx-edge) - 25px), var(--st-line) 0 calc(var(--sx-edge) - 24px),
+    transparent 0 calc(100% - var(--sx-edge) + 24px), var(--st-line) 0 calc(100% - var(--sx-edge) + 25px),
+    transparent 0);
+  --vm-ink: var(--st-ink);
+  --vm-muted: var(--st-muted);
+  --vm-line: var(--st-lavender);
+  --vm-tile: #f6f9fc;
+  --vm-accent: var(--st-blurple);
+  --vm-radius: 4px;
+  --vm-shadow: 0 50px 100px -20px #32325d40, 0 30px 60px -30px #0000004d;
+  background: var(--st-guides), #fff;
+  color: var(--st-ink);
+  font-family: var(--slrx-interface-font);
+}
+.slrx-v-stripe :where(a, button):focus-visible { outline-color: var(--st-blurple); }
+.slrx-landing.slrx-v-stripe .sx-gap { display: none; }
+
+/* Sections share the page's guides; alternate ones sit on a pale tint, and hairlines divide them. */
+.slrx-landing.slrx-v-stripe :is(.slrx-trust-section, .slrx-journey, .slrx-comparison, .slrx-specialty-cards-section, .slrx-testimonials-section, .slrx-certifications-section, .slrx-coverage-map-section-section, .slrx-stats-cards-section, .sp-products) {
+  margin: 0;
+  border-top: 1px solid var(--st-line);
+  background: var(--st-guides), #fff;
+  font-family: var(--slrx-interface-font);
+}
+.slrx-landing.slrx-v-stripe :is(.sp-products, .slrx-comparison, .slrx-testimonials-section, .slrx-stats-cards-section) { background: var(--st-guides), var(--st-tint); }
+.slrx-landing.slrx-v-stripe.slrx-sharp .slrx-section-surface > .slrx-journey { margin: 0; background: var(--st-guides), #fff; }
+
+/* Labels and headlines: small blurple labels, light headlines with tight tracking. */
+.slrx-landing.slrx-v-stripe .sx-kick { min-width: 0; margin-bottom: 18px; padding: 0; background: none; color: var(--st-blurple); font: 500 15px/1.4 var(--slrx-interface-font); letter-spacing: 0; text-transform: none; }
+.slrx-landing.slrx-v-stripe .sx-kick::before { content: none; }
+.slrx-landing.slrx-v-stripe :is(.slrx-journey-header h2, .slrx-comparison-header h2, .slrx-specialty-cards-heading, .slrx-lab-header h2, .slrx-testimonials-heading, .slrx-certifications-heading, .slrx-coverage-map-section-heading, .slrx-cta-banner-heading, .sp-heading) {
+  color: var(--st-ink);
+  font-family: var(--slrx-display-font);
+  font-size: clamp(32px, 4.1vw, 52px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+.slrx-landing.slrx-v-stripe .sp-products .sp-heading { max-width: 30ch; margin: 0 0 clamp(36px, 4.4vw, 56px); color: var(--st-muted); font-size: clamp(26px, 2.7vw, 36px); line-height: 1.15; }
+.slrx-v-stripe :is(.sp-hero h1, .sp-heading) .sp-ink { color: var(--st-ink); }
+
+/* Buttons: blurple, 4px corners, a chevron that nudges right on hover. */
+.slrx-landing.slrx-v-stripe :is(.sp-button, .slrx-lab-cta, .slrx-journey-demo, .slrx-cta-banner-btn-white) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 18px 11px 20px;
+  border: 1px solid var(--st-blurple);
+  border-radius: 4px;
+  background: var(--st-blurple);
+  color: #fff;
+  font-family: var(--slrx-interface-font);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.slrx-landing.slrx-v-stripe :is(.sp-button, .slrx-lab-cta, .slrx-journey-demo, .slrx-cta-banner-btn-white)::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 1px;
+  border: 0;
+  border-top: 1.6px solid currentColor;
+  border-right: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .18s;
+}
+.slrx-landing.slrx-v-stripe :is(.sp-button, .slrx-lab-cta, .slrx-journey-demo, .slrx-cta-banner-btn-white):hover { border-color: var(--st-blurple-hover); background: var(--st-blurple-hover); color: #fff; }
+.slrx-landing.slrx-v-stripe :is(.sp-button, .slrx-lab-cta, .slrx-journey-demo, .slrx-cta-banner-btn-white):hover::after { transform: translateX(3px) rotate(45deg); }
+.slrx-landing.slrx-v-stripe .sp-button-quiet { border-color: var(--st-lavender); background: #fff; color: var(--st-blurple); }
+.slrx-landing.slrx-v-stripe .sp-button-quiet:hover { border-color: var(--st-blurple); background: #fff; color: var(--st-blurple); }
+
+/* Header: clear over the ribbon, white once the page scrolls. */
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header { background: transparent; }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header[data-scrolled="true"] { border-color: var(--st-line); background: #ffffffeb; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+main.slrx-v-stripe.slrx-sharp .slrx-float-row { max-width: calc(1080px + 2 * var(--sx-pad)); margin-inline: auto; padding-inline: var(--sx-pad); }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header .slrx-hero-brand { color: var(--st-ink); font-family: var(--slrx-display-font); font-weight: 600; letter-spacing: -.02em; }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header .slrx-hero-desktop-links a { color: var(--st-ink); font-size: 15px; font-weight: 400; }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header .slrx-hero-desktop-links a:hover { color: var(--st-muted); }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header :is(.slrx-hero-login, .slrx-hero-register),
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header[data-scrolled="true"] .slrx-hero-register { border-color: var(--st-blurple); border-radius: 4px; background: var(--st-blurple); color: #fff; font-weight: 500; }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header .slrx-hero-login { border-color: var(--st-lavender); background: #fff; color: var(--st-blurple); }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header .slrx-hero-login:hover { border-color: var(--st-blurple); background: #fff; }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header .slrx-hero-register:hover { border-color: var(--st-blurple-hover); background: var(--st-blurple-hover); }
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header .slrx-hero-menu-toggle,
+main.slrx-v-stripe.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header[data-scrolled="true"] .slrx-hero-menu-toggle { border-color: var(--st-lavender); border-radius: 4px; color: var(--st-ink); }
+
+/* Hero */
+.slrx-v-stripe .sp-hero {
+  --sp-pad-top: calc(64px + env(safe-area-inset-top, 0px) + clamp(72px, 9vw, 136px));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--sp-pad-top) var(--sx-edge) clamp(56px, 7vw, 96px);
+  background: var(--st-guides);
+}
+.slrx-v-stripe .sp-hero-top { position: relative; }
+/* Anchored to the content column: it starts left of the column's middle and runs past its right edge,
+   from behind the header down to the dashboard, fading out before it reaches it. */
+.slrx-v-stripe .sp-ribbon { position: absolute; top: calc(-1 * var(--sp-pad-top)); left: 42%; z-index: -1; width: 80%; height: calc(100% + var(--sp-pad-top) + 48px); -webkit-mask-image: linear-gradient(#000 calc(100% - 180px), transparent); mask-image: linear-gradient(#000 calc(100% - 180px), transparent); }
+.slrx-v-stripe .sp-hero-copy { max-width: 700px; }
+.slrx-v-stripe .sp-eyebrow { margin: 0 0 28px; color: var(--st-ink); font-size: 15px; line-height: 1.4; }
+.slrx-v-stripe .sp-hero h1 {
+  margin: 0;
+  color: var(--st-muted);
+  font-family: var(--slrx-display-font);
+  font-size: clamp(34px, 3.3vw, 48px);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.slrx-v-stripe .sp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+/* Partner logos: one quiet strip between hairlines. */
+.slrx-landing.slrx-v-stripe .slrx-trust-section { padding-block: 32px 28px; }
+.slrx-landing.slrx-v-stripe .slrx-trust-section h2 { margin: 0 0 18px; color: var(--st-muted); font-size: 15px; font-weight: 400; letter-spacing: 0; }
+.slrx-landing.slrx-v-stripe .slrx-trust-viewport { border: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent); }
+.slrx-landing.slrx-v-stripe .slrx-trust-logo-slot { height: 84px; border: 0; }
+.slrx-landing.slrx-v-stripe .slrx-trust-section .slrx-trust-disclaimer { margin-top: 14px; color: var(--st-muted); font: 400 12px/1.5 var(--slrx-interface-font); }
+
+/* 503A / 503B as a two-card bento, each card washed in a warm or cool gradient. */
+.slrx-landing.slrx-v-stripe .sp-products { padding: var(--sx-space) var(--sx-edge); }
+.slrx-landing.slrx-v-stripe .sp-products .injection-features { color: var(--st-ink); font-family: inherit; }
+.slrx-landing.slrx-v-stripe .injection-feature-grid { gap: 16px; max-width: none; }
+.slrx-landing.slrx-v-stripe .injection-feature-card { border: 1px solid var(--st-line); border-radius: var(--st-radius); background: linear-gradient(168deg, #fff 40%, #ffe3cf 62%, #ffab7a 80%, #ff6f91); box-shadow: 0 1px 1px #0a25400a; }
+.slrx-landing.slrx-v-stripe .injection-feature-practice { background: linear-gradient(168deg, #fff 40%, #ebe2ff 62%, #b89cff 80%, #7a5cff); }
+.slrx-landing.slrx-v-stripe .injection-feature-category { min-width: 0; margin-bottom: 14px; padding: 0; background: none; color: var(--st-blurple); font: 500 14px/1.3 var(--slrx-interface-font); letter-spacing: 0; }
+.slrx-landing.slrx-v-stripe .injection-feature-category::before { content: none; }
+.slrx-landing.slrx-v-stripe .injection-feature-card h3 { color: var(--st-ink); font-size: clamp(24px, 2.3vw, 32px); font-weight: 300; letter-spacing: -.025em; }
+.slrx-landing.slrx-v-stripe .injection-feature-card h3 > span { color: var(--st-muted); }
+.slrx-landing.slrx-v-stripe .injection-feature-card .injection-feature-description { color: var(--st-text); font-size: 15px; }
+.slrx-landing.slrx-v-stripe .injection-feature-vial { filter: drop-shadow(10px 18px 18px #0a254026); }
+
+/* Order journey: the stage gets a soft sunrise wash instead of the sunlit wall. */
+.slrx-landing.slrx-v-stripe :is(.slrx-journey-grid, .slrx-comparison-points > div, .slrx-net-panel, .slrx-specialty-cards-card, .slrx-testimonials-card, .slrx-certifications-logos > div, .slrx-coverage-map-section-map-container, .slrx-coverage-map-section-info-card) { border-radius: var(--st-radius); }
+.slrx-landing.slrx-v-stripe .slrx-journey-grid { overflow: hidden; background: #fff; }
+.slrx-landing.slrx-v-stripe :is(.slrx-journey-story-copy h3, .slrx-journey-overview h3) { font-weight: 300; letter-spacing: -.025em; }
+.slrx-landing.slrx-v-stripe .slrx-journey-step-title { font-weight: 500; }
+.slrx-landing.slrx-v-stripe :is(.slrx-journey-counter, .slrx-journey-step-number, .jsc-label) { font-family: var(--slrx-interface-font); }
+.slrx-landing.slrx-v-stripe :is(.slrx-journey-step-icon, .jsc-card, .jsc-chip, .jsc-toast, .jsc-badge, .jsc-note, .jsc-send, .jsc-field, .jsc-avatar, .jsc-chip-icon, .jsc-note-icon) { border-radius: 4px; }
+.slrx-landing.slrx-v-stripe .jsc-stage { background: radial-gradient(90% 70% at 100% 100%, #ff8a3d73, transparent 70%), radial-gradient(70% 60% at 0% 100%, #8b6bff66, transparent 70%), linear-gradient(180deg, #fbfcfe, #f3eefe 55%, #ffe9dd); }
+.slrx-landing.slrx-v-stripe .jsc-stage-grid::before { display: none; }
+.slrx-landing.slrx-v-stripe :is(.jsc-card, .jsc-chip, .jsc-toast, .jsc-badge, .jsc-note) { box-shadow: 0 1px 2px #0a25401a, 0 30px 50px -24px #32325d59; }
+.slrx-landing.slrx-v-stripe .jsc-need > .jsc-orbit { box-shadow: 0 1px 2px #0a25401a, 0 30px 50px -24px #32325d59; }
+.slrx-landing.slrx-v-stripe .jsc-pedestal-ring { background: radial-gradient(closest-side, #32325d59, transparent); }
+.slrx-landing.slrx-v-stripe :is(.jsc-rx-row em, .jsc-timer) { color: var(--st-blurple); }
+
+/* Dark panels move to Stripe's navy with blurple and coral light. */
+.slrx-landing.slrx-v-stripe .slrx-comparison-points h3 { font-weight: 400; }
+.slrx-landing.slrx-v-stripe .slrx-comparison-points > div { border: 1px solid var(--st-line); background: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-comparison-toggle { overflow: hidden; border-radius: var(--st-radius) var(--st-radius) 0 0; background: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-comparison-toggle-thumb { background: var(--sx-tile); }
+.slrx-landing.slrx-v-stripe .slrx-comparison-toggle + .slrx-net .slrx-net-panel { border-radius: 0; }
+.slrx-landing.slrx-v-stripe .slrx-net-panel { background: var(--sx-grid), radial-gradient(640px 420px at 88% 100%, #533afd73, transparent 70%), radial-gradient(520px 360px at 8% 0%, #ff7a5c33, transparent 70%), var(--st-navy); }
+.slrx-landing.slrx-v-stripe .slrx-net-metrics { overflow: hidden; border-radius: 0 0 var(--st-radius) var(--st-radius); background: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-net-metric strong { font-weight: 300; }
+.slrx-landing.slrx-v-stripe :is(.slrx-net-metric-label, .slrx-testimonials-role, .slrx-coverage-selector, .slrx-lab-count, .slrx-lab-report-head, .slrx-lab-result) { font-family: var(--slrx-interface-font); letter-spacing: 0; }
+/* No numbering on the specialty cards in this version. */
+.slrx-landing.slrx-v-stripe .slrx-specialty-cards-card-text::before { content: none; }
+.slrx-landing.slrx-v-stripe .slrx-lab { background: radial-gradient(700px 460px at 50% 72%, #533afd66, transparent 70%), radial-gradient(560px 380px at 90% 0%, #ff7a5c2e, transparent 70%), var(--st-navy); }
+.slrx-landing.slrx-v-stripe .slrx-lab .slrx-lab-header h2 { color: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-lab-kicker { border-radius: 4px; }
+.slrx-landing.slrx-v-stripe .slrx-lab-report { border-radius: var(--st-radius); background: #0d2c4c; }
+.slrx-landing.slrx-v-stripe .slrx-lab-callout { border-radius: 4px; background: var(--st-navy); }
+.slrx-landing.slrx-v-stripe .slrx-lab .slrx-lab-rail { overflow: hidden; border-radius: var(--st-radius); }
+.slrx-landing.slrx-v-stripe .slrx-lab .slrx-lab-name { font-weight: 300; }
+.slrx-landing.slrx-v-stripe .slrx-lab-cta { border-color: #fff; background: #fff; color: var(--st-blurple); }
+.slrx-landing.slrx-v-stripe .slrx-lab-cta:hover { border-color: #fff; background: #f6f9fc; color: var(--st-blurple-hover); }
+
+/* Specialties, testimonials, certifications, coverage */
+.slrx-landing.slrx-v-stripe .slrx-specialty-cards-card { overflow: hidden; border: 1px solid var(--st-line); background: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-specialty-cards-card-title { margin-top: 6px; font-weight: 400; }
+.slrx-landing.slrx-v-stripe .slrx-testimonials-card:nth-child(n) { border: 1px solid var(--st-line); background: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-testimonials-quote { font-weight: 300; letter-spacing: -.01em; }
+.slrx-landing.slrx-v-stripe .slrx-testimonials-name { font-weight: 500; }
+.slrx-landing.slrx-v-stripe .slrx-testimonials-role { text-transform: none; }
+.slrx-landing.slrx-v-stripe :is(.slrx-testimonials-dots, .slrx-testimonials-arrow) { border: 1px solid var(--st-line); border-radius: 4px; background: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-certifications-logos > div { border: 1px solid var(--st-line); background: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-coverage-selector { text-transform: none; }
+.slrx-landing.slrx-v-stripe .slrx-coverage-selector select { border-radius: 4px; }
+.slrx-landing.slrx-v-stripe .slrx-coverage-map-section-map-container { border: 1px solid var(--st-line); background: var(--st-tint); }
+.slrx-landing.slrx-v-stripe .slrx-coverage-map-section-geography { stroke: var(--st-tint); }
+.slrx-landing.slrx-v-stripe .slrx-coverage-map-section-geography[fill="#8fafd0"] { fill: #9d8cff; }
+.slrx-landing.slrx-v-stripe .slrx-coverage-map-section-geography[fill="#b3cde4"] { fill: #c4b9ff; }
+.slrx-landing.slrx-v-stripe .slrx-coverage-map-section-geography[fill="#d6e5f2"] { fill: #e4deff; }
+.slrx-landing.slrx-v-stripe .slrx-coverage-map-section-geography[role="button"]:hover { fill: #7a5cff; }
+.slrx-landing.slrx-v-stripe .slrx-coverage-map-section-marker { fill: #9d8cff; }
+.slrx-landing.slrx-v-stripe .slrx-coverage-map-section-info-card { box-shadow: 0 50px 100px -20px #32325d40, 0 30px 60px -30px #0000004d; }
+.slrx-landing.slrx-v-stripe :is(.slrx-coverage-map-section-info-close, .slrx-coverage-map-section-info-icon) { border-radius: 4px; }
+
+/* Stats: the figure leads, light and large, with its label underneath. */
+.slrx-landing.slrx-v-stripe .slrx-stats-cards-card { min-height: 0; padding: 4px 24px 8px; }
+.slrx-landing.slrx-v-stripe .slrx-stats-cards-card::before { content: none; }
+.slrx-landing.slrx-v-stripe .slrx-stats-cards-card-bottom { order: -1; margin: 0 0 18px; }
+.slrx-landing.slrx-v-stripe .slrx-stats-cards-card-top { margin: 0; }
+.slrx-landing.slrx-v-stripe .slrx-stats-cards-card .slrx-stats-cards-value { font-size: clamp(44px, 4.6vw, 64px); font-weight: 300; letter-spacing: -.03em; }
+.slrx-landing.slrx-v-stripe .slrx-stats-cards-title { font-weight: 500; }
+
+/* Call to action: navy band with blurple and coral light; the photo keeps soft corners. */
+.slrx-landing.slrx-v-stripe .slrx-cta-banner-section { margin: 0; background: radial-gradient(800px 500px at 100% 100%, #533afd8c, transparent 70%), radial-gradient(600px 420px at 0% 0%, #ff7a5c40, transparent 70%), var(--st-navy); }
+.slrx-landing.slrx-v-stripe .slrx-cta-banner-content { padding-inline: var(--sx-edge); background: none; }
+.slrx-landing.slrx-v-stripe .slrx-cta-banner-content .sx-kick { background: none; color: #c4b9ff; }
+/* The shared headline rule outranks a single class (its :is() counts the h2), so dark panels need a longer selector. */
+.slrx-landing.slrx-v-stripe .slrx-cta-banner-section .slrx-cta-banner-heading { color: #fff; }
+.slrx-landing.slrx-v-stripe .slrx-cta-banner-subtitle { color: #c1cbd6; }
+.slrx-landing.slrx-v-stripe .slrx-cta-banner-btn-white { border-color: #fff; background: #fff; color: var(--st-blurple); }
+.slrx-landing.slrx-v-stripe .slrx-cta-banner-btn-white:hover { border-color: #fff; background: #f6f9fc; color: var(--st-blurple-hover); }
+.slrx-landing.slrx-v-stripe .slrx-cta-banner-banner .slrx-cta-banner-banner-image { border-radius: 8px; }
+
+/* Footer: deep navy, plain labels. */
+.slrx-landing.slrx-v-stripe .slrx-footer-footer { background: #061b31; }
+.slrx-landing.slrx-v-stripe .slrx-footer-group-label { padding: 0; background: none; color: #8898aa; font: 500 14px/1.3 var(--slrx-interface-font); letter-spacing: 0; text-transform: none; }
+.slrx-landing.slrx-v-stripe .slrx-footer-link:hover { color: #c4b9ff; }
+.slrx-landing.slrx-v-stripe .slrx-footer-bottom { border-color: #ffffff1f; }
+.slrx-landing.slrx-v-stripe .slrx-footer-back-to-top { font-family: var(--slrx-interface-font); letter-spacing: 0; text-transform: none; }
+
+/* Sticky mobile bar */
+.slrx-landing.slrx-v-stripe .slrx-mobile-cta a { border-radius: 4px; }
+.slrx-landing.slrx-v-stripe .slrx-mobile-cta a:first-child { border-color: var(--st-blurple); background: var(--st-blurple); }
+
+/* Tablet and phone: the ribbon moves above the headline. */
+@media (max-width: 999px) {
+  .slrx-v-stripe .sp-hero { --sp-pad-top: calc(64px + env(safe-area-inset-top, 0px) + 300px); }
+  .slrx-v-stripe .sp-ribbon { left: calc(-1 * var(--sx-pad)); width: calc(100% + 2 * var(--sx-pad)); height: calc(64px + env(safe-area-inset-top, 0px) + 330px); }
+}
+@media (max-width: 760px) {
+  .slrx-v-stripe .sp-hero { --sp-pad-top: calc(64px + env(safe-area-inset-top, 0px) + 220px); }
+  .slrx-v-stripe .sp-ribbon { height: calc(64px + env(safe-area-inset-top, 0px) + 250px); }
+  .slrx-v-stripe .sp-hero h1 { font-size: clamp(30px, 8.4vw, 36px); }
+  .slrx-v-stripe .sp-actions .sp-button { flex: 1 1 150px; min-height: 48px; }
+  .slrx-landing.slrx-v-stripe .slrx-stats-cards-card { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slrx-landing.slrx-v-stripe :is(.sp-button, .slrx-lab-cta, .slrx-journey-demo, .slrx-cta-banner-btn-white),
+  .slrx-landing.slrx-v-stripe :is(.sp-button, .slrx-lab-cta, .slrx-journey-demo, .slrx-cta-banner-btn-white)::after { transition: none; }
+}

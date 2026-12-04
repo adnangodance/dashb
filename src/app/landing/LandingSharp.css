@@ -189,7 +189,7 @@ main.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header[data-scrolled="
 .slrx-sharp .slrx-journey-story, .slrx-sharp .slrx-journey-overview { padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .slrx-sharp .slrx-journey-story { order: 2; }
 .slrx-sharp .slrx-journey-overview { border-right: 1px solid var(--sx-line); }
-.slrx-sharp .slrx-journey-story-copy { min-height: 150px; padding: 26px 28px 30px; background: var(--sx-tile); }
+.slrx-sharp .slrx-journey-story-copy { min-height: 150px; padding: 26px 28px 30px; border-top: 1px solid var(--sx-line); background: #fff; }
 .slrx-sharp :is(.slrx-journey-story-copy h3, .slrx-journey-overview h3) { color: var(--sx-ink); font-size: 28px; font-weight: 400; letter-spacing: -.03em; }
 .slrx-sharp .slrx-journey-story-copy p { color: var(--sx-ink-2); }
 .slrx-sharp .slrx-journey-overview-header { margin: 0; padding: 28px; border-bottom: 1px solid var(--sx-line); }
@@ -209,16 +209,105 @@ main.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header[data-scrolled="
 .slrx-sharp .slrx-journey-step-title { color: var(--sx-ink); font-size: 17px; font-weight: 400; letter-spacing: -.015em; }
 .slrx-sharp .slrx-journey-step-description { color: var(--sx-ink-2); font-size: 13.5px; }
 .slrx-landing.slrx-sharp .slrx-journey-demo { align-self: flex-start; margin: 24px 28px 28px; }
-.slrx-sharp .jsc-stage { --jsc-ink: var(--sx-ink); --jsc-muted: var(--sx-ink-3); --jsc-line: var(--sx-line); --jsc-indigo: var(--sx-blue); --jsc-ice: var(--sx-tile); min-height: 430px; border: 0; border-radius: 0; background: var(--sx-grid), radial-gradient(420px 280px at 85% 100%, #3f5efb5c, transparent 70%), var(--sx-dark); font-family: var(--slrx-interface-font); }
-.slrx-sharp .jsc-stage-grid { display: none; }
-.slrx-sharp .jsc-scene { max-width: 560px; margin-inline: auto; }
+.slrx-sharp .jsc-stage { --jsc-ink: var(--sx-ink); --jsc-muted: var(--sx-ink-3); --jsc-line: var(--sx-line); --jsc-indigo: var(--sx-blue); --jsc-ice: var(--sx-tile); container-type: inline-size; min-height: 430px; border: 0; border-radius: 0; --jsc-sun: -140px; background: linear-gradient(155deg, #e3d3c0, #d2bda6 60%, #c2a98f); font-family: var(--slrx-interface-font); }
+/* A sunlit wall: window light falls through blinds and crosses it as the journey advances. */
+.slrx-sharp .jsc-stage[data-step="2"] { --jsc-sun: -70px; }
+.slrx-sharp .jsc-stage[data-step="3"] { --jsc-sun: 0px; }
+.slrx-sharp .jsc-stage[data-step="4"] { --jsc-sun: 70px; }
+.slrx-sharp .jsc-stage[data-step="5"] { --jsc-sun: 140px; }
+.slrx-sharp .jsc-stage-grid { background: none; -webkit-mask: none; mask: none; }
+.slrx-sharp .jsc-stage-grid::before {
+  content: "";
+  position: absolute;
+  inset: -22% -4%;
+  background: repeating-linear-gradient(#fffaf0 0 30px, transparent 37px 47px, #fffaf0 54px);
+  -webkit-mask: linear-gradient(90deg, transparent 4%, #000 7% 47%, transparent 49% 53%, #000 55% 94%, transparent 97%);
+  mask: linear-gradient(90deg, transparent 4%, #000 7% 47%, transparent 49% 53%, #000 55% 94%, transparent 97%);
+  filter: blur(5px);
+  opacity: .82;
+  transform: translateX(var(--jsc-sun)) rotate(-13deg) skewX(-20deg);
+  transition: transform 1.8s cubic-bezier(.22, 1, .36, 1);
+}
 .slrx-sharp :is(.jsc-card, .jsc-chip, .jsc-toast, .jsc-badge, .jsc-note, .jsc-send, .jsc-field, .jsc-avatar, .jsc-rx-row em, .jsc-flag, .jsc-timer, .jsc-chip-icon, .jsc-note-icon, .jsc-field i, .jsc-qa-row i) { border-radius: 0; }
-.slrx-sharp :is(.jsc-card, .jsc-chip, .jsc-toast, .jsc-badge, .jsc-note) { border: 0; background: #fff; box-shadow: 0 30px 60px -20px #00000080; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.slrx-sharp :is(.jsc-card, .jsc-chip, .jsc-toast, .jsc-badge, .jsc-note) { border: 0; background: #fff; box-shadow: 0 1px 2px #4a331a1f, 0 26px 40px -20px #4a331a80; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .slrx-sharp .jsc-avatar { background: var(--sx-tile); }
 .slrx-sharp :is(.jsc-rx-row em, .jsc-timer) { color: #2b46c9; }
-.slrx-sharp .jsc-orbit small { color: #fff; }
-.slrx-sharp .jsc-pedestal-ring { border-color: #ffffff38; background: radial-gradient(ellipse, #3f5efb66, transparent 70%); }
+.slrx-sharp .jsc-orbit small { color: var(--sx-ink); }
+.slrx-sharp .jsc-pedestal-ring { border-color: transparent; background: radial-gradient(closest-side, #4a331a73, transparent); }
 .slrx-sharp .jsc-label { font: 400 11px/1.3 var(--sx-mono); letter-spacing: .03em; }
+
+/* Journey scenes: one centred column whose pieces share both edges, so the scene holds together
+   at any stage height. Type stays at 500, the heaviest weight this face ships with. */
+.slrx-sharp .jsc-scene { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 12px; padding: 20px max(20px, calc((100% - 480px) / 2)); }
+.slrx-sharp .jsc-scene > :is(.jsc-card, .jsc-chip, .jsc-toast, .jsc-badge, .jsc-orbit, .jsc-stack, .jsc-pedestal) { position: relative; inset: auto; width: auto; translate: none; }
+.slrx-sharp .jsc-scene > .jsc-chip { justify-self: start; }
+.slrx-sharp .jsc-stage :is(strong, em, b, .jsc-avatar, .jsc-chip, .jsc-send, .jsc-timer) { font-weight: 500; }
+.slrx-sharp .jsc-stage strong { font-size: 15px; }
+.slrx-sharp .jsc-stage small { font-size: 12.5px; }
+.slrx-sharp .jsc-stage :is(.jsc-rx-row, .jsc-chip, .jsc-send, .jsc-qa-row, .jsc-field strong) { font-size: 14px; }
+.slrx-sharp .jsc-stage :is(.jsc-rx-row em, .jsc-flag, .jsc-field, .jsc-timer, .jsc-steps span) { font-size: 12.5px; }
+
+.slrx-sharp .jsc-need { grid-template-columns: auto minmax(0, 1fr); }
+.slrx-sharp .jsc-need > .jsc-patient { grid-column: 1 / -1; padding: 22px; }
+.slrx-sharp .jsc-patient-head { padding-bottom: 18px; border-color: var(--sx-line); }
+.slrx-sharp .jsc-rx { gap: 12px; padding-top: 18px; }
+/* The local pharmacy still can't fill it, so the flag stays readable instead of being struck out. */
+.slrx-sharp .is-active .jsc-flag { animation: none; }
+/* White like the chip beside it, so the light never runs behind the label. */
+.slrx-sharp .jsc-need > .jsc-orbit { justify-content: space-between; min-height: 38px; padding: 4px 12px 4px 8px; background: #fff; box-shadow: 0 1px 2px #4a331a1f, 0 26px 40px -20px #4a331a80; }
+.slrx-sharp .jsc-orbit-logos { flex: none; }
+.slrx-sharp .jsc-orbit-logos img { width: 26px; height: 26px; box-shadow: none; }
+.slrx-sharp .jsc-orbit small { margin: 0; white-space: nowrap; }
+
+.slrx-sharp .jsc-submit > .jsc-form { padding: 18px 20px 20px; }
+.slrx-sharp .jsc-field { min-height: 44px; background: var(--sx-tile); }
+.slrx-sharp .jsc-send { height: 44px; }
+.slrx-sharp .jsc-cursor { bottom: 14px; }
+.slrx-sharp .jsc-submit > .jsc-toast { padding: 10px 20px; }
+
+.slrx-sharp .jsc-compound { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); column-gap: 20px; }
+/* The box matches the 3:4 vial image, so the ring can sit under the glass at any width. */
+.slrx-sharp .jsc-compound > .jsc-pedestal { grid-row: 1 / 3; place-self: center; width: 100%; height: auto; max-width: 225px; aspect-ratio: 3 / 4; }
+.slrx-sharp .jsc-pedestal-ring { bottom: 8.5%; height: 9%; }
+.slrx-sharp .jsc-compound > .jsc-badge { grid-column: 2; align-self: end; }
+.slrx-sharp .jsc-compound > .jsc-qa { grid-column: 2; align-self: start; padding: 16px 16px 10px; }
+.slrx-sharp .jsc-qa-row { padding: 10px 0; border-color: var(--sx-line); }
+
+.slrx-sharp .jsc-track > .jsc-map { height: 206px; background: #fff; }
+.slrx-sharp .jsc-map-blocks rect { fill: var(--sx-tile); rx: 0; }
+.slrx-sharp .jsc-route-base { stroke: #a9b7e6; stroke-width: 3.5; }
+.slrx-sharp .jsc-route { stroke-width: 4.5; }
+.slrx-sharp .jsc-steps span:last-child { color: var(--sx-ink-3); }
+.slrx-sharp .jsc-track > .jsc-eta { padding: 16px 20px 18px; }
+
+.slrx-sharp .jsc-stack { gap: 12px; }
+.slrx-sharp .jsc-stack > .jsc-note { margin: 0; padding: 14px 16px; opacity: 1; }
+.slrx-sharp .jsc-note time { font-size: 12px; color: var(--sx-ink-3); }
+
+@container (max-width: 480px) {
+  .slrx-sharp .jsc-scene { gap: 10px; padding: 16px; }
+  .slrx-sharp .jsc-stage strong { font-size: 14px; }
+  .slrx-sharp .jsc-stage small { font-size: 12px; }
+  .slrx-sharp .jsc-stage :is(.jsc-rx-row, .jsc-chip, .jsc-send, .jsc-qa-row, .jsc-field strong) { font-size: 13px; }
+  .slrx-sharp .jsc-stage :is(.jsc-rx-row em, .jsc-flag, .jsc-field, .jsc-timer, .jsc-steps span) { font-size: 11.5px; }
+  .slrx-sharp .jsc-need { grid-template-columns: minmax(0, 1fr); }
+  .slrx-sharp .jsc-need > .jsc-patient { padding: 16px; }
+  .slrx-sharp .jsc-patient-head { padding-bottom: 14px; }
+  .slrx-sharp .jsc-rx { gap: 8px; padding-top: 12px; }
+  .slrx-sharp .jsc-need > .jsc-orbit { justify-self: start; }
+  .slrx-sharp .jsc-submit > .jsc-form { padding: 14px; }
+  .slrx-sharp .jsc-field { min-height: 36px; }
+  .slrx-sharp .jsc-send { height: 40px; }
+  .slrx-sharp .jsc-cursor { bottom: 6px; }
+  .slrx-sharp .jsc-submit > .jsc-toast { padding: 8px 14px; }
+  .slrx-sharp .jsc-compound { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); column-gap: 12px; }
+  .slrx-sharp .jsc-compound > .jsc-pedestal { max-width: 180px; }
+  .slrx-sharp .jsc-badge small { display: none; }
+  .slrx-sharp .jsc-compound > .jsc-badge { padding-right: 8px; }
+  .slrx-sharp .jsc-track > .jsc-map { height: 160px; }
+  .slrx-sharp .jsc-track > .jsc-eta { padding: 14px; }
+  .slrx-sharp .jsc-stack > .jsc-note { padding: 12px 14px; }
+}
 
 /* Comparison: the diagram sits in a dark grid panel */
 .slrx-sharp .slrx-comparison { --cmp-ink: var(--sx-ink); --cmp-text: var(--sx-ink-2); --cmp-muted: var(--sx-ink-3); --cmp-line: var(--sx-line); --cmp-track: var(--sx-tile); --cmp-dots: #ffffff73; --cmp-green: var(--sx-blue); --cmp-amber: #a85a12; --cmp-red: #c8372d; }
@@ -424,11 +513,15 @@ body:has(.slrx-sharp) .landing-menu-layer .slrx-hero-mobile-links a:hover { back
   .slrx-sharp .slrx-testimonials-header { grid-template-columns: 1fr; gap: 20px; }
   .slrx-sharp .slrx-testimonials-header > * { grid-column: 1; justify-self: start; }
 }
+/* Reserve the tallest step's caption so the page below doesn't jump as steps advance. */
+@media (max-width: 1080px) and (min-width: 801px) {
+  .slrx-sharp .slrx-journey-story-copy { min-height: 172px; }
+}
 @media (max-width: 800px) {
   .slrx-sharp .slrx-journey-story { order: 0; }
   .slrx-sharp .slrx-journey-grid { max-width: none; }
   .slrx-sharp .slrx-journey-overview { border-right: 0; }
-  .slrx-sharp .jsc-stage { height: 330px; min-height: 0; }
+  .slrx-sharp .jsc-stage { height: 410px; min-height: 0; }
   .slrx-sharp .slrx-journey-story-copy { padding: 20px; }
   .slrx-sharp .slrx-journey-overview-header { padding: 20px; }
   .slrx-sharp .slrx-journey-timeline button { padding: 14px 20px; }
@@ -462,8 +555,13 @@ body:has(.slrx-sharp) .landing-menu-layer .slrx-hero-mobile-links a:hover { back
   .slrx-sharp .slrx-lab .slrx-lab-name, .slrx-sharp .slrx-lab-nav { justify-content: flex-start; }
 }
 @media (max-width: 520px) {
+  .slrx-sharp .jsc-stage { height: 350px; }
+  .slrx-sharp .slrx-journey-story-copy { min-height: 156px; }
   .slrx-sharp .slrx-stats-cards-grid { grid-template-columns: 1fr; }
   .slrx-sharp .slrx-stats-cards-card { min-height: 210px; }
+}
+@media (max-width: 360px) {
+  .slrx-sharp .slrx-journey-story-copy { min-height: 174px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .slrx-sharp :is(a, button), .slrx-sharp :is(a, button)::after { transition: none !important; }

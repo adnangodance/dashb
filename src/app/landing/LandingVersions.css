@@ -1,0 +1,96 @@
+/* Header menu that switches between landing page versions. It follows the active design through
+   --vm-* properties, which LandingStripe.css overrides for version 1. */
+.slrx-version {
+  --vm-ink: #05070f;
+  --vm-muted: #636c84;
+  --vm-line: #dce2f2;
+  --vm-tile: #eff2fb;
+  --vm-accent: #3f5efb;
+  --vm-radius: 0px;
+  --vm-shadow: 0 24px 48px -24px #0d125166, 0 2px 6px #0d12511a;
+  position: relative;
+  flex: none;
+  font-family: var(--slrx-interface-font, inherit);
+}
+.slrx-version-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--vm-line);
+  border-radius: var(--vm-radius);
+  background: #fff;
+  color: var(--vm-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .18s, background-color .18s;
+}
+.slrx-version-button:hover, .slrx-version[data-open="true"] .slrx-version-button { border-color: var(--vm-accent); }
+.slrx-version-button:focus-visible { outline: 2px solid var(--vm-accent); outline-offset: 2px; }
+.slrx-version-prefix { color: var(--vm-muted); }
+.slrx-version-short { display: none; }
+.slrx-version-button svg { color: var(--vm-muted); transition: transform .18s; }
+.slrx-version[data-open="true"] .slrx-version-button svg { transform: rotate(180deg); }
+
+.slrx-version-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  width: 232px;
+  max-height: min(70vh, 580px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--vm-line);
+  border-radius: calc(var(--vm-radius) * 2);
+  background: #fff;
+  box-shadow: var(--vm-shadow);
+  animation: slrx-version-in .16s ease-out;
+}
+.slrx-version-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--vm-radius);
+  background: none;
+  color: var(--vm-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.slrx-version-item:hover, .slrx-version-item:focus-visible { background: var(--vm-tile); outline: none; }
+.slrx-version-item span { display: grid; gap: 3px; }
+.slrx-version-item strong { font-size: 14px; font-weight: 500; }
+.slrx-version-item small { color: var(--vm-muted); font-size: 12.5px; }
+.slrx-version-item svg { flex: none; color: var(--vm-accent); }
+
+@keyframes slrx-version-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* Narrow headers show "V1" instead of "Version 1". */
+@media (max-width: 1180px) {
+  .slrx-version-prefix, .slrx-version-long { display: none; }
+  .slrx-version-short { display: inline; }
+}
+@media (max-width: 999px) {
+  .slrx-version-button { min-height: 44px; }
+}
+/* Phones: the menu takes the header's "Get started" slot; the hero, sticky bar and menu still offer it. */
+@media (max-width: 480px) {
+  main.slrx-landing .slrx-hero.slrx-hero-centered .slrx-float-header .slrx-hero-account > .slrx-hero-register { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slrx-version-menu { animation: none; }
+  .slrx-version-button, .slrx-version-button svg { transition: none; }
+}
