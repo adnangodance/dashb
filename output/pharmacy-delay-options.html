@@ -1,0 +1,193 @@
+<div id="pharmacy-delay-options" aria-label="Five pharmacy delay notice designs">
+  <style>
+    #pharmacy-delay-options {
+      --ph-surface: light-dark(#ffffff, #191b20);
+      --ph-text: light-dark(#171717, #f3f4f6);
+      --ph-muted: light-dark(#737373, #acafb7);
+      --ph-rule: light-dark(#e9e9ed, #353740);
+      --ph-blue: light-dark(#2563eb, #7aa4ff);
+      --ph-red: light-dark(#b91c1c, #fca5a5);
+      --ph-red-strong: light-dark(#991b1b, #fecaca);
+      --ph-red-fill: light-dark(#fff2f2, #321d23);
+      --ph-red-line: light-dark(#fecaca, #75434b);
+      --ph-radius: 9px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ph-text);
+      display: grid;
+      gap: 26px;
+      padding: 4px 2px 10px;
+      width: 100%;
+      max-width: 736px;
+      margin-inline: auto;
+    }
+    #pharmacy-delay-options * { box-sizing: border-box; }
+    #pharmacy-delay-options .ph-option { min-width: 0; }
+    #pharmacy-delay-options .ph-label {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; margin: 0 0 10px; font-size: 12px; line-height: 18px;
+      font-weight: 500; color: var(--ph-muted);
+    }
+    #pharmacy-delay-options .ph-use {
+      font: inherit; font-weight: 500; color: var(--ph-text);
+      border: 1px solid var(--ph-rule); background: var(--ph-surface);
+      border-radius: 6px; padding: 4px 10px;
+    }
+    #pharmacy-delay-options .ph-use[aria-pressed="true"] {
+      background: var(--ph-text); color: var(--ph-surface); border-color: var(--ph-text);
+    }
+    #pharmacy-delay-options .ph-card {
+      color-scheme: light;
+      color: var(--ph-text);
+      position: relative; border: 2px solid var(--ph-blue); border-radius: var(--ph-radius);
+      background: var(--ph-surface); padding: 16px 18px; min-width: 0;
+    }
+    #pharmacy-delay-options .ph-selected {
+      position: absolute; right: -8px; top: -8px;
+      display: grid; place-items: center; width: 19px; height: 19px;
+      background: var(--ph-blue); color: var(--ph-surface);
+      border: 2px solid var(--ph-surface); border-radius: 50%;
+    }
+    #pharmacy-delay-options .ph-selected svg { width: 11px; height: 11px; stroke-width: 3; }
+    #pharmacy-delay-options .ph-header {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 16px; row-gap: 4px; align-items: baseline;
+    }
+    #pharmacy-delay-options .ph-name,
+    #pharmacy-delay-options .ph-price {
+      font-size: 14px; line-height: 20px; font-weight: 500;
+    }
+    #pharmacy-delay-options .ph-price { text-align: right; font-variant-numeric: tabular-nums; }
+    #pharmacy-delay-options .ph-sub { font-size: 12px; line-height: 18px; color: var(--ph-muted); }
+    #pharmacy-delay-options .ph-usual { text-align: right; }
+    #pharmacy-delay-options .ph-notice {
+      color: var(--ph-red); font-size: 12px; line-height: 18px; margin-top: 14px;
+    }
+    #pharmacy-delay-options .ph-row {
+      display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 16px; row-gap: 6px;
+    }
+    #pharmacy-delay-options .ph-message {
+      display: flex; align-items: center; gap: 7px; min-width: 0;
+    }
+    #pharmacy-delay-options .ph-message svg { width: 16px; height: 16px; flex-shrink: 0; }
+    #pharmacy-delay-options .ph-total {
+      margin-left: auto; flex-shrink: 0; white-space: nowrap;
+      font-weight: 500; color: var(--ph-red-strong); font-variant-numeric: tabular-nums;
+    }
+    #pharmacy-delay-options .ph-inline { padding-top: 12px; border-top: 1px solid var(--ph-rule); }
+    #pharmacy-delay-options .ph-accent { border-left: 3px solid var(--ph-red); padding-left: 12px; }
+    #pharmacy-delay-options .ph-title { font-weight: 500; }
+    #pharmacy-delay-options .ph-accent .ph-row { margin-top: 3px; padding-left: 23px; }
+    #pharmacy-delay-options .ph-footer {
+      margin: 14px -18px -16px; padding: 11px 18px;
+      background: var(--ph-red-fill); border-top: 1px solid var(--ph-red-line);
+      border-radius: 0 0 calc(var(--ph-radius) - 2px) calc(var(--ph-radius) - 2px);
+    }
+    #pharmacy-delay-options .ph-footer .ph-row { margin-top: 3px; padding-left: 23px; }
+    #pharmacy-delay-options .ph-status { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    #pharmacy-delay-options .ph-status-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-weight: 500;
+      border-radius: 5px; background: var(--ph-red-fill); padding: 4px 8px;
+    }
+    #pharmacy-delay-options .ph-status-pill svg { width: 14px; height: 14px; }
+    #pharmacy-delay-options .ph-status-copy { display: flex; flex: 1; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+    #pharmacy-delay-options .ph-breakdown {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ph-rule);
+    }
+    #pharmacy-delay-options .ph-part { display: grid; gap: 2px; }
+    #pharmacy-delay-options .ph-part-value { font-size: 15px; line-height: 20px; font-weight: 500; }
+    #pharmacy-delay-options .ph-part-label { font-size: 11px; line-height: 16px; color: var(--ph-muted); }
+    #pharmacy-delay-options .ph-normal { color: var(--ph-text); }
+    #pharmacy-delay-options .ph-operator { color: var(--ph-muted); font-size: 15px; }
+    #pharmacy-delay-options .ph-part-final { margin-left: auto; text-align: right; }
+    #pharmacy-delay-options .ph-part-final .ph-part-value,
+    #pharmacy-delay-options .ph-part-final .ph-part-label { color: var(--ph-red-strong); }
+    @media (max-width: 430px) {
+      #pharmacy-delay-options .ph-header { column-gap: 8px; }
+      #pharmacy-delay-options .ph-name,
+      #pharmacy-delay-options .ph-price { font-size: 12px; line-height: 18px; }
+      #pharmacy-delay-options .ph-sub { font-size: 11px; line-height: 16px; }
+      #pharmacy-delay-options .ph-breakdown { gap: 10px; }
+    }
+    @media (pointer: coarse) {
+      #pharmacy-delay-options .ph-use { min-height: 44px; }
+    }
+  </style>
+
+  <section class="ph-option" aria-labelledby="ph-option-1">
+    <div class="ph-label"><span id="ph-option-1">01 · Inline notice</span><button type="button" class="ph-use cursor-interaction" data-option="1" aria-pressed="false">Choose 1</button></div>
+    <div class="ph-card">
+      <span class="ph-selected" aria-label="Selected pharmacy"><i data-lucide="check" aria-hidden="true"></i></span>
+      <div class="ph-header"><span class="ph-name">1st Choice Compounding Pharmacy</span><span class="ph-price">$35.88</span><span class="ph-sub">BUD: 90 Days</span><span class="ph-sub ph-usual">Usual: 1–2 days turnaround</span></div>
+      <div class="ph-notice ph-inline ph-row"><span class="ph-message"><i data-lucide="triangle-alert" aria-hidden="true"></i><span>+4-day delay through Sep 30</span></span><span class="ph-total">5–6 days total</span></div>
+    </div>
+  </section>
+
+  <section class="ph-option" aria-labelledby="ph-option-2">
+    <div class="ph-label"><span id="ph-option-2">02 · Left accent</span><button type="button" class="ph-use cursor-interaction" data-option="2" aria-pressed="false">Choose 2</button></div>
+    <div class="ph-card">
+      <span class="ph-selected" aria-label="Selected pharmacy"><i data-lucide="check" aria-hidden="true"></i></span>
+      <div class="ph-header"><span class="ph-name">1st Choice Compounding Pharmacy</span><span class="ph-price">$35.88</span><span class="ph-sub">BUD: 90 Days</span><span class="ph-sub ph-usual">Usual: 1–2 days turnaround</span></div>
+      <div class="ph-notice ph-accent"><span class="ph-message ph-title"><i data-lucide="circle-alert" aria-hidden="true"></i>Processing delay</span><div class="ph-row"><span>+4 days through Sep 30</span><span class="ph-total">5–6 days total</span></div></div>
+    </div>
+  </section>
+
+  <section class="ph-option" aria-labelledby="ph-option-3">
+    <div class="ph-label"><span id="ph-option-3">03 · Integrated footer</span><button type="button" class="ph-use cursor-interaction" data-option="3" aria-pressed="false">Choose 3</button></div>
+    <div class="ph-card">
+      <span class="ph-selected" aria-label="Selected pharmacy"><i data-lucide="check" aria-hidden="true"></i></span>
+      <div class="ph-header"><span class="ph-name">1st Choice Compounding Pharmacy</span><span class="ph-price">$35.88</span><span class="ph-sub">BUD: 90 Days</span><span class="ph-sub ph-usual">Usual: 1–2 days turnaround</span></div>
+      <div class="ph-notice ph-footer"><span class="ph-message ph-title"><i data-lucide="triangle-alert" aria-hidden="true"></i>Temporary processing delay</span><div class="ph-row"><span>+4 days through Sep 30</span><span class="ph-total">5–6 days total</span></div></div>
+    </div>
+  </section>
+
+  <section class="ph-option" aria-labelledby="ph-option-4">
+    <div class="ph-label"><span id="ph-option-4">04 · Status badge</span><button type="button" class="ph-use cursor-interaction" data-option="4" aria-pressed="false">Choose 4</button></div>
+    <div class="ph-card">
+      <span class="ph-selected" aria-label="Selected pharmacy"><i data-lucide="check" aria-hidden="true"></i></span>
+      <div class="ph-header"><span class="ph-name">1st Choice Compounding Pharmacy</span><span class="ph-price">$35.88</span><span class="ph-sub">BUD: 90 Days</span><span class="ph-sub ph-usual">Usual: 1–2 days turnaround</span></div>
+      <div class="ph-notice ph-status"><span class="ph-status-pill"><i data-lucide="circle-alert" aria-hidden="true"></i>+4-day delay</span><span class="ph-status-copy"><span>Through Sep 30</span><span class="ph-total">5–6 days total</span></span></div>
+    </div>
+  </section>
+
+  <section class="ph-option" aria-labelledby="ph-option-5">
+    <div class="ph-label"><span id="ph-option-5">05 · Turnaround breakdown</span><button type="button" class="ph-use cursor-interaction" data-option="5" aria-pressed="false">Choose 5</button></div>
+    <div class="ph-card">
+      <span class="ph-selected" aria-label="Selected pharmacy"><i data-lucide="check" aria-hidden="true"></i></span>
+      <div class="ph-header"><span class="ph-name">1st Choice Compounding Pharmacy</span><span class="ph-price">$35.88</span><span class="ph-sub">BUD: 90 Days</span><span class="ph-sub ph-usual">Usual: 1–2 days turnaround</span></div>
+      <div class="ph-notice"><span class="ph-message ph-title"><i data-lucide="triangle-alert" aria-hidden="true"></i>Processing delay through Sep 30</span><div class="ph-breakdown"><span class="ph-part ph-normal"><span class="ph-part-value">1–2 days</span><span class="ph-part-label">Usual</span></span><span class="ph-operator" aria-hidden="true">+</span><span class="ph-part"><span class="ph-part-value">4 days</span><span class="ph-part-label">Delay</span></span><span class="ph-operator" aria-hidden="true">=</span><span class="ph-part ph-part-final"><span class="ph-part-value">5–6 days</span><span class="ph-part-label">Total turnaround</span></span></div></div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const root = document.getElementById("pharmacy-delay-options");
+      const buttons = [...root.querySelectorAll("button[data-option]")];
+      const names = { 1: "Inline notice", 2: "Left accent", 3: "Integrated footer", 4: "Status badge", 5: "Turnaround breakdown" };
+      function applySelection(selected) {
+        buttons.forEach(button => {
+          const active = button.dataset.option === String(selected);
+          button.setAttribute("aria-pressed", String(active));
+          button.textContent = active ? "Selected " + button.dataset.option : "Choose " + button.dataset.option;
+        });
+      }
+      applySelection(window.openai?.widgetState?.modelContent?.selectedOption);
+      buttons.forEach(button => button.addEventListener("click", () => {
+        const selectedOption = Number(button.dataset.option);
+        applySelection(selectedOption);
+        window.openai?.setWidgetState?.({ modelContent: { selectedOption, design: names[selectedOption] }, privateContent: null })?.catch(() => {});
+      }));
+      window.addEventListener("openai:set_globals", event => {
+        const saved = event.detail?.globals?.widgetState;
+        if (saved) applySelection(saved.modelContent?.selectedOption);
+      });
+      const design = { radius: 9 };
+      const render = () => root.style.setProperty("--ph-radius", design.radius + "px");
+      render();
+      if (globalThis.Tweak) {
+        const tweak = new Tweak({ container: root, onChange: render });
+        tweak.addSlider(design, "radius", { label: "Pharmacy card corners", min: 4, max: 16, unit: "px" });
+      }
+    })();
+  </script>
+</div>

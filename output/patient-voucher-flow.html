@@ -1,0 +1,235 @@
+<div id="patient-voucher-flow" aria-label="Cart with individual patient vouchers">
+  <style>
+    #patient-voucher-flow { --pv-bg: light-dark(#ffffff,#17191c); --pv-panel: light-dark(#f8f8f8,#212328); --pv-text: light-dark(#191919,#f5f5f5); --pv-muted: light-dark(#737373,#adaeb5); --pv-line: light-dark(#e8e8e8,#383b43); --pv-button: light-dark(#171717,#f5f5f5); --pv-button-text: light-dark(#ffffff,#171717); --pv-green: light-dark(#287350,#85d9b2); --pv-green-bg: light-dark(#eef8f2,#1c382b); --pv-red: light-dark(#b42318,#ffa497); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--pv-text); background: var(--pv-bg); border-radius: 14px; font-size: 13px; line-height: 1.5; }
+    #patient-voucher-flow * { box-sizing: border-box; }
+    #patient-voucher-flow button, #patient-voucher-flow input { font: inherit; }
+    #patient-voucher-flow button { cursor: pointer; }
+    #patient-voucher-flow button:disabled { opacity: .4; cursor: default; }
+    #patient-voucher-flow .pv-shell { display: grid; grid-template-columns: 48px minmax(0,1fr); }
+    #patient-voucher-flow .pv-nav { border-right: 1px solid var(--pv-line); display: flex; flex-direction: column; align-items: center; gap: 23px; padding: 24px 5px; color: var(--pv-muted); }
+    #patient-voucher-flow .pv-brand { font-size: 19px; font-weight: 700; color: var(--pv-text); margin-bottom: 18px; }
+    #patient-voucher-flow .pv-nav svg { width: 18px; height: 18px; }
+    #patient-voucher-flow .pv-nav-current { background: var(--pv-panel); border-radius: 8px; padding: 9px; color: var(--pv-text); display: flex; }
+    #patient-voucher-flow .pv-main { padding: 26px; min-width: 0; }
+    #patient-voucher-flow .pv-title { margin: 0 0 6px; font-size: 28px; font-weight: 650; letter-spacing: -.7px; line-height: 1.2; }
+    #patient-voucher-flow .pv-subtitle { color: var(--pv-muted); margin: 0 0 24px; }
+    #patient-voucher-flow .pv-layout { display: grid; grid-template-columns: minmax(0,1fr) 234px; gap: 24px; align-items: start; }
+    #patient-voucher-flow .pv-orders { display: grid; gap: 18px; min-width: 0; }
+    #patient-voucher-flow .pv-pharmacy { border-radius: 11px; background: var(--pv-panel); padding: 12px; }
+    #patient-voucher-flow .pv-pharmacy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 14px; }
+    #patient-voucher-flow .pv-pharmacy-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+    #patient-voucher-flow .pv-shipping { white-space: nowrap; font-size: 11px; color: var(--pv-muted); }
+    #patient-voucher-flow .pv-patient { background: var(--pv-bg); padding: 16px; margin-bottom: 10px; border-radius: 7px; }
+    #patient-voucher-flow .pv-patient:last-of-type { margin-bottom: 0; }
+    #patient-voucher-flow .pv-patient-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+    #patient-voucher-flow .pv-patient-name { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    #patient-voucher-flow .pv-avatar { width: 27px; height: 27px; background: var(--pv-panel); display: grid; place-items: center; border-radius: 50%; font-size: 10px; font-weight: 500; color: var(--pv-muted); flex-shrink: 0; }
+    #patient-voucher-flow .pv-payer { color: var(--pv-muted); font-size: 11px; }
+    #patient-voucher-flow .pv-product { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+    #patient-voucher-flow .pv-product-name { font-size: 12px; font-weight: 500; }
+    #patient-voucher-flow .pv-product-detail { color: var(--pv-muted); font-size: 11px; margin-top: 3px; }
+    #patient-voucher-flow .pv-price { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #patient-voucher-flow .pv-voucher { border-top: 1px solid var(--pv-line); margin-top: 14px; padding-top: 12px; }
+    #patient-voucher-flow .pv-label-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    #patient-voucher-flow .pv-field-label { font-size: 12px; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+    #patient-voucher-flow .pv-field-label svg { width: 14px; height: 14px; color: var(--pv-muted); }
+    #patient-voucher-flow .pv-link { border: 0; background: transparent; color: var(--pv-text); padding: 2px 0; font-size: 12px; font-weight: 500; text-underline-offset: 3px; }
+    #patient-voucher-flow .pv-link:hover { text-decoration: underline; }
+    #patient-voucher-flow .pv-muted-link { color: var(--pv-muted); }
+    #patient-voucher-flow .pv-input-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    #patient-voucher-flow .pv-input { width: 100%; min-width: 0; color: var(--pv-text); background: var(--pv-bg); border: 1px solid var(--pv-line); border-radius: 7px; padding: 8px 10px; height: 36px; }
+    #patient-voucher-flow .pv-input[aria-invalid="true"] { border-color: var(--pv-red); }
+    #patient-voucher-flow .pv-apply { border: 1px solid var(--pv-button); border-radius: 30px; background: var(--pv-button); color: var(--pv-button-text); padding: 7px 17px; height: 36px; font-weight: 500; }
+    #patient-voucher-flow .pv-hint { margin-top: 6px; color: var(--pv-muted); font-size: 11px; }
+    #patient-voucher-flow .pv-error { color: var(--pv-red); font-size: 12px; margin-top: 7px; }
+    #patient-voucher-flow .pv-applied-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+    #patient-voucher-flow .pv-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; background: var(--pv-green-bg); color: var(--pv-green); border-radius: 5px; padding: 5px 8px; }
+    #patient-voucher-flow .pv-chip svg { width: 13px; height: 13px; }
+    #patient-voucher-flow .pv-code-actions { display: flex; gap: 12px; align-items: center; }
+    #patient-voucher-flow .pv-savings { color: var(--pv-green); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    #patient-voucher-flow .pv-pharmacy-foot { padding: 11px 4px 1px; font-size: 11px; color: var(--pv-muted); }
+    #patient-voucher-flow .pv-summary { padding: 0 0 12px; }
+    #patient-voucher-flow .pv-summary h2 { margin: 0 0 4px; font-size: 20px; font-weight: 500; letter-spacing: -.4px; }
+    #patient-voucher-flow .pv-summary-caption { color: var(--pv-muted); font-size: 12px; margin: 0 0 21px; }
+    #patient-voucher-flow .pv-summary-patient { margin: 0 0 16px; }
+    #patient-voucher-flow .pv-summary-line { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 12px; }
+    #patient-voucher-flow .pv-summary-detail { color: var(--pv-muted); font-size: 11px; margin-top: 4px; }
+    #patient-voucher-flow .pv-totals { border-top: 1px solid var(--pv-line); padding-top: 15px; margin-top: 20px; display: grid; gap: 10px; }
+    #patient-voucher-flow .pv-grand-total { border-top: 1px solid var(--pv-line); padding-top: 14px; margin-top: 5px; font-size: 13px; font-weight: 600; }
+    #patient-voucher-flow .pv-note { color: var(--pv-muted); font-size: 11px; line-height: 1.6; margin: 14px 0 19px; }
+    #patient-voucher-flow .pv-checkout { width: 100%; border: 0; background: var(--pv-button); color: var(--pv-button-text); padding: 13px 15px; border-radius: 30px; font-size: 12px; font-weight: 600; }
+    #patient-voucher-flow .pv-review-back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 20px; }
+    #patient-voucher-flow .pv-review-back svg { width: 15px; height: 15px; }
+    #patient-voucher-flow .pv-review-list { margin-top: 25px; display: grid; gap: 12px; }
+    #patient-voucher-flow .pv-review-patient { padding: 20px; border: 1px solid var(--pv-line); border-radius: 10px; }
+    #patient-voucher-flow .pv-review-patient .pv-summary-line { margin-top: 10px; }
+    #patient-voucher-flow .pv-neutral-chip { border-radius: 5px; padding: 4px 7px; background: var(--pv-panel); color: var(--pv-muted); font-size: 11px; }
+    #patient-voucher-flow [hidden] { display: none !important; }
+    @media(max-width: 820px) { #patient-voucher-flow .pv-shell { grid-template-columns: 1fr; } #patient-voucher-flow .pv-nav { display: none; } #patient-voucher-flow .pv-main { padding: 20px; } #patient-voucher-flow .pv-layout { grid-template-columns: minmax(0,1fr) 212px; gap: 18px; } #patient-voucher-flow .pv-pharmacy-head { align-items: flex-start; flex-direction: column; gap: 3px; } }
+    @media(max-width: 620px) { #patient-voucher-flow .pv-layout { grid-template-columns: 1fr; gap: 28px; } #patient-voucher-flow .pv-main { padding: 18px 12px; } #patient-voucher-flow .pv-pharmacy { padding: 10px; } #patient-voucher-flow .pv-patient { padding: 13px; } #patient-voucher-flow .pv-summary { padding: 0 7px; } #patient-voucher-flow .pv-patient-head { flex-wrap: wrap; } }
+    @media(pointer: coarse) { #patient-voucher-flow button { min-height: 44px; } #patient-voucher-flow .pv-input { height: 44px; font-size: 16px; } }
+  </style>
+  <div class="pv-shell">
+    <nav class="pv-nav" aria-label="Application navigation preview">
+      <span class="pv-brand" aria-label="Home">h.</span>
+      <span aria-label="Catalog"><i data-lucide="layout-grid" aria-hidden="true"></i></span>
+      <span aria-label="Patients"><i data-lucide="users" aria-hidden="true"></i></span>
+      <span aria-label="Order history"><i data-lucide="clipboard-list" aria-hidden="true"></i></span>
+      <span class="pv-nav-current" aria-label="Cart, current page"><i data-lucide="shopping-cart" aria-hidden="true"></i></span>
+    </nav>
+    <main class="pv-main">
+      <div id="pv-cart-view">
+        <h1 class="pv-title">Cart</h1>
+        <p class="pv-subtitle">3 patients paying individually · Vouchers apply to one patient only.</p>
+        <div class="pv-layout">
+          <div id="pv-orders" class="pv-orders"></div>
+          <aside class="pv-summary" aria-label="Order total">
+            <h2>Order total</h2>
+            <p class="pv-summary-caption" id="pv-code-count"></p>
+            <div id="pv-patient-totals"></div>
+            <div class="pv-totals" id="pv-totals"></div>
+            <p class="pv-note">Includes shipping split between patients at each pharmacy. Tax is calculated at checkout.</p>
+            <button type="button" class="pv-checkout" id="pv-checkout">Review patient orders</button>
+          </aside>
+        </div>
+      </div>
+      <div id="pv-review-view" hidden>
+        <button type="button" class="pv-link pv-review-back" id="pv-back"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to cart</button>
+        <h1 class="pv-title">Review patient orders</h1>
+        <p class="pv-subtitle">Each patient has a separate voucher, total, and payment status.</p>
+        <div class="pv-review-list" id="pv-review-list"></div>
+      </div>
+      <div id="pv-announcement" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('patient-voucher-flow');
+      const patients = [
+        { id: 'dan', name: 'Dan Rahming', initials: 'DR', product: 'Tirzepatide/Pyridoxine (B6)', details: '10mg/2mg/mL · 1 (0.5mL) vial · Qty 1', subtotal: 35.88, shipping: 35, code: 'DAN10', discount: 10 },
+        { id: 'chad', name: 'Chad Rahming', initials: 'CR', product: 'Semaglutide Flex-Dose 4 mL', details: '2.5 mg/mL · 1 (5mL) vial · Qty 1', subtotal: 35.88, shipping: 17.5, code: 'CHAD5', discount: 5 },
+        { id: 'alex', name: 'Alex Rahming', initials: 'AR', product: 'Semaglutide Flex-Dose 4 mL', details: '2.5 mg/mL · 1 (5mL) vial · Qty 3', subtotal: 107.64, shipping: 17.5, code: 'ALEX15', discount: 15 }
+      ];
+      const groups = [
+        { name: '1st Choice Compounding Pharmacy', ids: ['dan'] },
+        { name: 'Optimal Balance Pharmacy', ids: ['chad', 'alex'] }
+      ];
+      const state = { applied: { dan: false, chad: true, alex: false }, expanded: { dan: true, chad: false, alex: false }, drafts: { dan: '', chad: '', alex: '' }, errors: {}, review: false };
+      const design = { entry: 'On demand', summary: true };
+      const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+      const escapeText = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+      const savings = patient => state.applied[patient.id] ? patient.discount : 0;
+      const due = patient => patient.subtotal + patient.shipping - savings(patient);
+      const icons = () => { if (globalThis.lucide) globalThis.lucide.createIcons({ attrs: { width: 16, height: 16 } }); };
+      function restore(saved) {
+        const data = saved?.privateContent;
+        if (!data || data.version !== 1) return;
+        for (const patient of patients) {
+          const id = patient.id;
+          if (typeof data.applied?.[id] === 'boolean') state.applied[id] = data.applied[id];
+          if (typeof data.expanded?.[id] === 'boolean') state.expanded[id] = data.expanded[id];
+          if (typeof data.drafts?.[id] === 'string') state.drafts[id] = data.drafts[id].slice(0, 40);
+        }
+        state.review = Boolean(data.review);
+        if (data.design?.entry === 'Always visible' || data.design?.entry === 'On demand') design.entry = data.design.entry;
+        if (typeof data.design?.summary === 'boolean') design.summary = data.design.summary;
+        state.errors = {};
+      }
+      function persist() {
+        if (window.openai?.setWidgetState) window.openai.setWidgetState({
+          modelContent: { concept: 'Per-patient discount vouchers', appliedTo: patients.filter(patient => state.applied[patient.id]).map(patient => patient.name), voucherEntry: design.entry, showPatientTotals: design.summary },
+          privateContent: { version: 1, applied: state.applied, expanded: state.expanded, drafts: state.drafts, review: state.review, design }
+        }).catch(() => {});
+      }
+      function voucherMarkup(patient) {
+        const id = patient.id;
+        const expanded = state.expanded[id] || (!state.applied[id] && design.entry === 'Always visible');
+        const error = state.errors[id];
+        if (expanded) return `<form class="pv-voucher" data-patient="${id}" novalidate>
+          <div class="pv-label-line"><label for="pv-code-${id}" class="pv-field-label"><i data-lucide="ticket" aria-hidden="true"></i>Voucher for ${patient.name.split(' ')[0]}</label>${design.entry === 'On demand' || state.applied[id] ? `<button class="pv-link pv-muted-link" type="button" data-action="cancel" data-id="${id}">Cancel</button>` : ''}</div>
+          <div class="pv-input-row"><input class="pv-input" id="pv-code-${id}" name="voucher" value="${escapeText(state.drafts[id])}" placeholder="Enter voucher code" autocomplete="off" spellcheck="false" maxlength="40" aria-invalid="${Boolean(error)}" aria-describedby="pv-help-${id}${error ? ` pv-error-${id}` : ''}"><button type="submit" class="pv-apply" ${state.drafts[id].trim() ? '' : 'disabled'}>${state.applied[id] ? 'Save' : 'Apply'}</button></div>
+          <div class="pv-hint" id="pv-help-${id}">Demo code: ${patient.code} · ${money(patient.discount)} off ${patient.name.split(' ')[0]}’s items</div>
+          ${error ? `<div class="pv-error" id="pv-error-${id}" role="alert">${escapeText(error)}</div>` : ''}
+        </form>`;
+        if (state.applied[id]) return `<div class="pv-voucher"><div class="pv-label-line"><span class="pv-field-label"><i data-lucide="ticket" aria-hidden="true"></i>Patient voucher</span><span class="pv-savings">−${money(patient.discount)}</span></div><div class="pv-applied-row"><span class="pv-chip"><i data-lucide="circle-check" aria-hidden="true"></i>${patient.code} · Applied</span><div class="pv-code-actions"><button type="button" class="pv-link" data-action="edit" data-id="${id}" aria-label="Edit voucher for ${patient.name}">Edit</button><button type="button" class="pv-link pv-muted-link" data-action="remove" data-id="${id}" aria-label="Remove voucher for ${patient.name}">Remove</button></div></div></div>`;
+        return `<div class="pv-voucher pv-label-line"><span class="pv-field-label"><i data-lucide="ticket" aria-hidden="true"></i>Patient voucher <span class="pv-payer">· Optional</span></span><button type="button" class="pv-link" data-action="add" data-id="${id}" aria-label="Add voucher for ${patient.name}">+ Add voucher</button></div>`;
+      }
+      function render() {
+        root.querySelector('#pv-cart-view').hidden = state.review;
+        root.querySelector('#pv-review-view').hidden = !state.review;
+        root.querySelector('#pv-orders').innerHTML = groups.map(group => `<section class="pv-pharmacy" aria-label="${group.name}"><header class="pv-pharmacy-head"><h2>${group.name}</h2><span class="pv-shipping">Shipping ${money(35)}</span></header>${group.ids.map(id => {
+          const patient = patients.find(item => item.id === id);
+          return `<article class="pv-patient" aria-label="Order for ${patient.name}"><header class="pv-patient-head"><div class="pv-patient-name"><span class="pv-avatar" aria-hidden="true">${patient.initials}</span>${patient.name}</div><span class="pv-payer">Paid by patient</span></header><div class="pv-product"><div><div class="pv-product-name">${patient.product}</div><div class="pv-product-detail">${patient.details}</div></div><span class="pv-price">${money(patient.subtotal)}</span></div>${voucherMarkup(patient)}</article>`;
+        }).join('')}<footer class="pv-pharmacy-foot">${group.ids.length > 1 ? 'One shipping fee shared by 2 patients.' : 'Shipping for 1 patient.'}</footer></section>`).join('');
+        const appliedCount = patients.filter(patient => state.applied[patient.id]).length;
+        root.querySelector('#pv-code-count').textContent = `${appliedCount} of 3 patients have a voucher`;
+        root.querySelector('#pv-patient-totals').hidden = !design.summary;
+        root.querySelector('#pv-patient-totals').innerHTML = patients.map(patient => `<div class="pv-summary-patient"><div class="pv-summary-line"><span>${patient.name}</span><span class="pv-price">${money(due(patient))}</span></div><div class="pv-summary-detail">${state.applied[patient.id] ? `<span class="pv-savings">${patient.code} · −${money(patient.discount)}</span>` : 'No voucher applied'}</div></div>`).join('');
+        const discountTotal = patients.reduce((sum, patient) => sum + savings(patient), 0);
+        root.querySelector('#pv-totals').innerHTML = `<div class="pv-summary-line"><span>Subtotal</span><span>${money(179.4)}</span></div><div class="pv-summary-line"><span>Shipping</span><span>${money(70)}</span></div><div class="pv-summary-line"><span>Patient vouchers</span><span class="pv-savings">−${money(discountTotal)}</span></div><div class="pv-summary-line pv-grand-total"><span>Total before tax</span><span>${money(249.4 - discountTotal)}</span></div>`;
+        root.querySelector('#pv-review-list').innerHTML = patients.map(patient => `<article class="pv-review-patient"><div class="pv-patient-head"><span class="pv-patient-name">${patient.name}</span><span class="pv-neutral-chip">Not paid</span></div><div class="pv-summary-line"><span>Items</span><span>${money(patient.subtotal)}</span></div><div class="pv-summary-line"><span>Voucher${state.applied[patient.id] ? ` · ${patient.code}` : ''}</span><span class="${state.applied[patient.id] ? 'pv-savings' : ''}">${state.applied[patient.id] ? `−${money(patient.discount)}` : 'None'}</span></div><div class="pv-summary-line"><span>Shipping</span><span>${money(patient.shipping)}</span></div><div class="pv-summary-line pv-grand-total"><span>Patient total before tax</span><span>${money(due(patient))}</span></div></article>`).join('');
+        icons();
+      }
+      function announce(message) { root.querySelector('#pv-announcement').textContent = message; }
+      function focusInput(id) { root.querySelector(`#pv-code-${id}`)?.focus(); }
+      root.addEventListener('input', event => {
+        const form = event.target.closest('form[data-patient]');
+        if (!form) return;
+        state.drafts[form.dataset.patient] = event.target.value;
+        form.querySelector('button[type="submit"]').disabled = !event.target.value.trim();
+      });
+      root.addEventListener('submit', event => {
+        const form = event.target.closest('form[data-patient]');
+        if (!form) return;
+        event.preventDefault();
+        const id = form.dataset.patient;
+        const patient = patients.find(item => item.id === id);
+        const code = state.drafts[id].trim().toUpperCase();
+        if (code !== patient.code) {
+          const owner = patients.find(item => item.code === code);
+          state.errors[id] = owner ? `This code belongs to ${owner.name.split(' ')[0]}. Enter a voucher for ${patient.name.split(' ')[0]}.` : `This code isn’t valid. Check the code and try again.`;
+          render(); focusInput(id); persist(); return;
+        }
+        state.applied[id] = true; state.expanded[id] = false; delete state.errors[id];
+        render(); announce(`${code} applied to ${patient.name}. Patient total ${money(due(patient))} before tax.`); persist();
+        root.querySelector(`[data-action="edit"][data-id="${id}"]`)?.focus();
+      });
+      root.addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        const id = button.dataset.id;
+        const patient = patients.find(item => item.id === id);
+        if (!patient) return;
+        const action = button.dataset.action;
+        delete state.errors[id];
+        if (action === 'add' || action === 'edit') {
+          state.expanded[id] = true; state.drafts[id] = state.applied[id] ? patient.code : '';
+        } else if (action === 'cancel') {
+          state.expanded[id] = false; state.drafts[id] = '';
+        } else if (action === 'remove') {
+          state.applied[id] = false; state.expanded[id] = false; state.drafts[id] = '';
+        }
+        render(); persist();
+        if (action === 'add' || action === 'edit') focusInput(id);
+        else root.querySelector(`[data-id="${id}"]`)?.focus();
+        if (action === 'remove') announce(`Voucher removed from ${patient.name}. Other patients are unchanged.`);
+      });
+      root.querySelector('#pv-checkout').addEventListener('click', () => {
+        state.review = true; render(); persist(); root.querySelector('#pv-back').focus();
+      });
+      root.querySelector('#pv-back').addEventListener('click', () => {
+        state.review = false; render(); persist(); root.querySelector('#pv-checkout').focus();
+      });
+      restore(window.openai?.widgetState);
+      render();
+      window.addEventListener('openai:set_globals', event => {
+        if (event.detail?.globals?.widgetState) { restore(event.detail.globals.widgetState); render(); }
+      });
+      if (globalThis.Tweak) {
+        const tweaks = new Tweak({ container: root, onChange: () => { render(); persist(); } });
+        tweaks.addSelect(design, 'entry', { label: 'Voucher fields', options: ['On demand', 'Always visible'] });
+        tweaks.addToggle(design, 'summary', { label: 'Patient totals in summary' });
+      }
+    })();
+  </script>
+</div>

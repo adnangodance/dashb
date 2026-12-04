@@ -1,0 +1,153 @@
+<div id="patient-voucher-detail" aria-label="Patient voucher entry preview">
+  <style>
+    #patient-voucher-detail { --vd-bg:light-dark(#fff,#181a1f); --vd-surface:light-dark(#f8f8f9,#24262c); --vd-text:light-dark(#171717,#f5f5f6); --vd-muted:light-dark(#71717a,#b1b1bd); --vd-border:light-dark(#e4e4e7,#41414c); --vd-primary:light-dark(#171717,#f5f5f6); --vd-primary-text:light-dark(#fff,#181a1f); --vd-green:light-dark(#216d47,#8adcaf); --vd-green-bg:light-dark(#edf8f1,#20382a); --vd-red:light-dark(#b42318,#ffb5a9); background:var(--vd-bg); color:var(--vd-text); font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; border-radius:14px; padding:24px; }
+    #patient-voucher-detail * { box-sizing:border-box; }
+    #patient-voucher-detail h2 { margin:0; font-size:23px; font-weight:600; letter-spacing:-.5px; }
+    #patient-voucher-detail .vd-caption { color:var(--vd-muted); margin:5px 0 22px; font-size:13px; }
+    #patient-voucher-detail .vd-patient { padding:18px; background:var(--vd-surface); border-radius:10px; margin-bottom:14px; }
+    #patient-voucher-detail .vd-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:3px; }
+    #patient-voucher-detail h3 { margin:0; font-size:15px; font-weight:600; }
+    #patient-voucher-detail .vd-payer { font-size:12px; color:var(--vd-muted); }
+    #patient-voucher-detail .vd-product { color:var(--vd-muted); font-size:12px; margin-bottom:16px; }
+    #patient-voucher-detail .vd-voucher { border-radius:8px; background:var(--vd-bg); border:1px solid var(--vd-border); padding:14px; }
+    #patient-voucher-detail label { display:block; font-size:13px; font-weight:500; margin-bottom:8px; }
+    #patient-voucher-detail .vd-input-row { display:flex; gap:10px; align-items:center; }
+    #patient-voucher-detail input { color:var(--vd-text); background:var(--vd-bg); width:100%; min-width:0; height:42px; font:inherit; padding:9px 12px; border:1px solid var(--vd-border); border-radius:7px; }
+    #patient-voucher-detail input[aria-invalid="true"] { border-color:var(--vd-red); }
+    #patient-voucher-detail button { cursor:pointer; font:inherit; }
+    #patient-voucher-detail .vd-apply { height:42px; padding:9px 24px; border:0; border-radius:24px; background:var(--vd-primary); color:var(--vd-primary-text); font-size:13px; font-weight:500; }
+    #patient-voucher-detail button:disabled { opacity:.4; cursor:default; }
+    #patient-voucher-detail .vd-hint { margin-top:7px; color:var(--vd-muted); font-size:12px; }
+    #patient-voucher-detail .vd-error { color:var(--vd-red); font-size:12px; margin-top:8px; }
+    #patient-voucher-detail .vd-success { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    #patient-voucher-detail .vd-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; background:var(--vd-green-bg); color:var(--vd-green); border-radius:6px; font-size:13px; font-weight:500; }
+    #patient-voucher-detail .vd-chip svg { width:15px; height:15px; }
+    #patient-voucher-detail .vd-saved { color:var(--vd-green); font-size:13px; }
+    #patient-voucher-detail .vd-actions { display:flex; gap:18px; margin-top:9px; }
+    #patient-voucher-detail .vd-link { background:transparent; border:0; padding:3px 0; color:var(--vd-muted); font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+    #patient-voucher-detail .vd-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:5px 0 0; font-size:13px; }
+    #patient-voucher-detail .vd-footer strong { font-weight:500; }
+    #patient-voucher-detail [hidden] { display:none!important; }
+    @media(max-width:450px) { #patient-voucher-detail { padding:16px 12px; } #patient-voucher-detail .vd-patient { padding:13px; } #patient-voucher-detail .vd-voucher { padding:12px; } #patient-voucher-detail .vd-apply { padding:9px 17px; } }
+    @media(pointer:coarse) { #patient-voucher-detail button { min-height:44px; } #patient-voucher-detail input { height:44px; font-size:16px; } }
+  </style>
+  <h2>Patient vouchers</h2>
+  <p class="vd-caption">Add a separate voucher for each patient’s order.</p>
+  <article class="vd-patient" data-patient="dan">
+    <header class="vd-head"><h3>Dan Rahming</h3><span class="vd-payer">Paid by patient</span></header>
+    <div class="vd-product">Tirzepatide/Pyridoxine (B6) · $35.88</div>
+    <div class="vd-voucher">
+      <label for="vd-code-dan">Voucher code for Dan</label>
+      <form class="vd-form" data-id="dan" novalidate>
+        <div class="vd-input-row"><input id="vd-code-dan" name="voucher" placeholder="Enter voucher code" value="DAN10" aria-describedby="vd-hint-dan" autocomplete="off" spellcheck="false" maxlength="40"><button class="vd-apply" type="submit">Apply</button></div>
+        <div class="vd-hint" id="vd-hint-dan">Example code: DAN10 · $10 off Dan’s items</div>
+        <div class="vd-error" id="vd-error-dan" role="alert" hidden></div>
+      </form>
+      <div class="vd-result" hidden><div class="vd-success"><span class="vd-chip"><i data-lucide="circle-check" aria-hidden="true"></i><span>DAN10 · Applied</span></span><span class="vd-saved">−$10.00</span></div><div class="vd-actions"><button class="vd-link" type="button" data-action="edit" data-id="dan">Edit code</button><button class="vd-link" type="button" data-action="remove" data-id="dan">Remove</button></div></div>
+    </div>
+  </article>
+  <article class="vd-patient" data-patient="chad">
+    <header class="vd-head"><h3>Chad Rahming</h3><span class="vd-payer">Paid by patient</span></header>
+    <div class="vd-product">Semaglutide Flex-Dose 4 mL · $35.88</div>
+    <div class="vd-voucher">
+      <label for="vd-code-chad">Voucher code for Chad</label>
+      <form class="vd-form" data-id="chad" novalidate hidden>
+        <div class="vd-input-row"><input id="vd-code-chad" name="voucher" placeholder="Enter voucher code" value="CHAD5" aria-describedby="vd-hint-chad" autocomplete="off" spellcheck="false" maxlength="40"><button class="vd-apply" type="submit">Apply</button></div>
+        <div class="vd-hint" id="vd-hint-chad">Example code: CHAD5 · $5 off Chad’s items</div>
+        <div class="vd-error" id="vd-error-chad" role="alert" hidden></div>
+      </form>
+      <div class="vd-result"><div class="vd-success"><span class="vd-chip"><i data-lucide="circle-check" aria-hidden="true"></i><span>CHAD5 · Applied</span></span><span class="vd-saved">−$5.00</span></div><div class="vd-actions"><button class="vd-link" type="button" data-action="edit" data-id="chad">Edit code</button><button class="vd-link" type="button" data-action="remove" data-id="chad">Remove</button></div></div>
+    </div>
+  </article>
+  <article class="vd-patient" data-patient="alex">
+    <header class="vd-head"><h3>Alex Rahming</h3><span class="vd-payer">Paid by patient</span></header>
+    <div class="vd-product">Semaglutide Flex-Dose 4 mL · Qty 3 · $107.64</div>
+    <div class="vd-voucher">
+      <label for="vd-code-alex">Voucher code for Alex</label>
+      <form class="vd-form" data-id="alex" novalidate>
+        <div class="vd-input-row"><input id="vd-code-alex" name="voucher" placeholder="Enter voucher code" aria-describedby="vd-hint-alex" autocomplete="off" spellcheck="false" maxlength="40"><button class="vd-apply" type="submit" disabled>Apply</button></div>
+        <div class="vd-hint" id="vd-hint-alex">Optional · Example code: ALEX15</div>
+        <div class="vd-error" id="vd-error-alex" role="alert" hidden></div>
+      </form>
+      <div class="vd-result" hidden><div class="vd-success"><span class="vd-chip"><i data-lucide="circle-check" aria-hidden="true"></i><span>ALEX15 · Applied</span></span><span class="vd-saved">−$15.00</span></div><div class="vd-actions"><button class="vd-link" type="button" data-action="edit" data-id="alex">Edit code</button><button class="vd-link" type="button" data-action="remove" data-id="alex">Remove</button></div></div>
+    </div>
+  </article>
+  <footer class="vd-footer" aria-live="polite"><span id="vd-count">1 of 3 patients has a voucher</span><strong id="vd-total">Total savings: $5.00</strong></footer>
+  <script>
+    (() => {
+      const root = document.getElementById('patient-voucher-detail');
+      const patients = { dan:{name:'Dan',code:'DAN10',amount:10}, chad:{name:'Chad',code:'CHAD5',amount:5}, alex:{name:'Alex',code:'ALEX15',amount:15} };
+      const state = { applied:{dan:false,chad:true,alex:false}, editing:{dan:true,chad:false,alex:true}, drafts:{dan:'DAN10',chad:'CHAD5',alex:''} };
+      function restore(saved) {
+        const data = saved?.privateContent;
+        if (data?.version !== 'detail-1') return;
+        for (const id of Object.keys(patients)) {
+          if (typeof data.applied?.[id] === 'boolean') state.applied[id] = data.applied[id];
+          if (typeof data.editing?.[id] === 'boolean') state.editing[id] = data.editing[id];
+          if (typeof data.drafts?.[id] === 'string') state.drafts[id] = data.drafts[id].slice(0,40);
+        }
+      }
+      function persist() {
+        if (window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{preview:'Expanded per-patient vouchers',appliedTo:Object.keys(patients).filter(id=>state.applied[id]).map(id=>patients[id].name)},privateContent:{version:'detail-1',...state}}).catch(()=>{});
+      }
+      function render() {
+        let count=0,total=0;
+        for (const id of Object.keys(patients)) {
+          const article=root.querySelector(`[data-patient="${id}"]`);
+          article.querySelector('form').hidden=state.applied[id]&&!state.editing[id];
+          article.querySelector('.vd-result').hidden=!state.applied[id]||state.editing[id];
+          const input=article.querySelector('input');
+          input.value=state.drafts[id];
+          input.removeAttribute('aria-invalid');
+          input.setAttribute('aria-describedby',`vd-hint-${id}`);
+          article.querySelector('.vd-apply').disabled=!state.drafts[id].trim();
+          article.querySelector('.vd-apply').textContent=state.applied[id]?'Save':'Apply';
+          article.querySelector('.vd-error').hidden=true;
+          if(state.applied[id]) {count++;total+=patients[id].amount;}
+        }
+        root.querySelector('#vd-count').textContent=`${count} of 3 patients ${count===1?'has':'have'} a voucher`;
+        root.querySelector('#vd-total').textContent=`Total savings: $${total.toFixed(2)}`;
+      }
+      root.addEventListener('input',event=>{
+        const form=event.target.closest('form');
+        if(!form)return;
+        state.drafts[form.dataset.id]=event.target.value;
+        form.querySelector('.vd-apply').disabled=!event.target.value.trim();
+      });
+      function applyVoucher(form){
+        const id=form.dataset.id;
+        const code=state.drafts[id].trim().toUpperCase();
+        if(code!==patients[id].code){
+          const owner=Object.values(patients).find(patient=>patient.code===code);
+          const error=form.querySelector('.vd-error');
+          error.textContent=owner?`This code belongs to ${owner.name}. Enter a voucher for ${patients[id].name}.`:'This code isn’t valid. Check the code and try again.';
+          error.hidden=false;
+          const input=form.querySelector('input');
+          input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',`vd-error-${id}`);input.focus();return;
+        }
+        state.applied[id]=true;state.editing[id]=false;state.drafts[id]=code;
+        render();persist();root.querySelector(`[data-action="edit"][data-id="${id}"]`).focus();
+      }
+      root.querySelectorAll('.vd-apply').forEach(button=>{
+        button.type='button';
+        button.addEventListener('click',()=>applyVoucher(button.closest('form')));
+      });
+      root.addEventListener('keydown',event=>{
+        if(event.key!=='Enter'||event.target.tagName!=='INPUT')return;
+        const form=event.target.closest('form');
+        if(!form)return;
+        event.preventDefault();applyVoucher(form);
+      });
+      root.addEventListener('click',event=>{
+        const button=event.target.closest('button[data-action]');
+        if(!button)return;
+        const id=button.dataset.id;
+        state.editing[id]=true;
+        if(button.dataset.action==='remove'){state.applied[id]=false;state.drafts[id]='';}
+        render();persist();root.querySelector(`#vd-code-${id}`).focus();
+      });
+      restore(window.openai?.widgetState);render();
+      window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState){restore(event.detail.globals.widgetState);render();}});
+    })();
+  </script>
+</div>
