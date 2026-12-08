@@ -1,0 +1,3117 @@
+/* Version 12 — Attio style (.slrx-v-attio)
+   Inspired by attio.com: crisp white architectural canvas with hairline container rails,
+   subtle intersection crosshairs, tight Inter/Geist typography paired with selective
+   Newsreader editorial quotes, tactile 8px buttons, signature #266DF0 cobalt accent,
+   semantic status pills, interactive workspace & workflow canvas UI, and an obsidian
+   #101112 compliance/footer contrast band. All rules are scoped to .slrx-v-attio. */
+
+.slrx-landing.slrx-sharp.slrx-v-attio {
+  --at-bg: #ffffff;
+  --at-bg-subtle: #fbfbfc;
+  --at-surface: #f7f8fa;
+  --at-surface-2: #f1f3f6;
+  --at-ink: #1c1d1f;
+  --at-ink-2: #4b4e56;
+  --at-muted: #6f737e;
+  --at-subtle: #8c919e;
+
+  --at-line: #e6e8ec;
+  --at-line-strong: #d3d7e0;
+  --at-line-soft: #eef0f3;
+
+  --at-cobalt: #266df0;
+  --at-cobalt-hover: #1b5cd6;
+  --at-cobalt-wash: #edf3ff;
+  --at-cobalt-border: #c5daff;
+
+  --at-emerald: #047857;
+  --at-emerald-wash: #ecfdf5;
+  --at-emerald-border: #a7f3d0;
+
+  --at-violet: #6d28d9;
+  --at-violet-wash: #f5f3ff;
+  --at-violet-border: #ddd6fe;
+
+  --at-amber: #b45309;
+  --at-amber-wash: #fffbeb;
+  --at-amber-border: #fde68a;
+
+  --at-rose: #be123c;
+  --at-rose-wash: #fff1f2;
+  --at-rose-border: #fecdd3;
+
+  --at-dark: #101112;
+  --at-dark-2: #16181c;
+  --at-dark-3: #1d2026;
+  --at-dark-line: #252830;
+  --at-dark-line-strong: #343944;
+  --at-dark-ink: #f4f5f7;
+  --at-dark-muted: #989ea9;
+
+  --at-sans: "Geist Variable", "ScriptLink Landing Inter Display", "Inter", system-ui, -apple-system, sans-serif;
+  --at-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --at-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --at-max: 1200px;
+  --at-pad: clamp(18px, 3.2vw, 40px);
+  --at-radius: 10px;
+  --at-radius-sm: 8px;
+  --at-radius-lg: 14px;
+
+  --slrx-display-font: var(--at-sans);
+  --slrx-interface-font: var(--at-sans);
+  --sx-ink: var(--at-ink);
+  --sx-ink-2: var(--at-ink-2);
+  --sx-ink-3: var(--at-muted);
+  --sx-navy: var(--at-dark);
+  --sx-blue: var(--at-cobalt);
+  --sx-tile: var(--at-surface);
+  --sx-line: var(--at-line);
+  --sx-line-2: var(--at-line-strong);
+
+  background: var(--at-bg);
+  color: var(--at-ink);
+  font-family: var(--at-sans);
+  font-size: 15.5px;
+  line-height: 1.55;
+  letter-spacing: -0.011em;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slrx-v-attio *,
+.slrx-v-attio *::before,
+.slrx-v-attio *::after {
+  box-sizing: border-box;
+}
+
+.slrx-v-attio :is(h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+.slrx-v-attio :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.slrx-v-attio a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.slrx-v-attio button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.slrx-v-attio :is(section, #coverage-map) {
+  scroll-margin-top: 84px;
+}
+
+.slrx-v-attio :where(a, button, select, summary):focus-visible {
+  outline: 2px solid var(--at-cobalt);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Layout Container & Signature Attio Vertical Rail Frame
+   ========================================================================== */
+
+.slrx-v-attio .at-wrap {
+  width: min(var(--at-max), calc(100% - var(--at-pad) * 2));
+  margin-inline: auto;
+}
+
+.slrx-v-attio .at-band {
+  position: relative;
+  border-bottom: 1px solid var(--at-line);
+  background: var(--at-bg);
+}
+
+.slrx-v-attio .at-band-subtle {
+  background: var(--at-bg-subtle);
+}
+
+.slrx-v-attio .at-band-dark {
+  background: var(--at-dark);
+  color: var(--at-dark-ink);
+  border-bottom-color: var(--at-dark-line);
+}
+
+.slrx-v-attio .at-frame {
+  position: relative;
+  width: min(var(--at-max), calc(100% - var(--at-pad) * 2));
+  margin-inline: auto;
+  border-inline: 1px solid var(--at-line);
+  padding: clamp(56px, 7vw, 96px) clamp(20px, 3.6vw, 48px);
+}
+
+.slrx-v-attio .at-frame-flush {
+  padding: 0;
+}
+
+.slrx-v-attio .at-frame-compact {
+  padding-block: clamp(32px, 4.5vw, 56px);
+}
+
+.slrx-v-attio .at-band-dark .at-frame {
+  border-inline-color: var(--at-dark-line);
+}
+
+/* Crisp "+" architectural crosshairs at top-left and top-right of framed sections */
+.slrx-v-attio .at-frame::before,
+.slrx-v-attio .at-frame::after {
+  content: "+";
+  position: absolute;
+  top: -10px;
+  font: 400 13px/1 var(--at-mono);
+  color: var(--at-line-strong);
+  user-select: none;
+  pointer-events: none;
+}
+
+.slrx-v-attio .at-frame::before { left: -5px; }
+.slrx-v-attio .at-frame::after { right: -5px; }
+
+.slrx-v-attio .at-band-dark .at-frame::before,
+.slrx-v-attio .at-band-dark .at-frame::after {
+  color: var(--at-dark-line-strong);
+}
+
+/* ==========================================================================
+   Typography & Micro Labels
+   ========================================================================== */
+
+.slrx-v-attio .at-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 12px/1 var(--at-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-kicker-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--at-cobalt-wash);
+  border: 1px solid var(--at-cobalt-border);
+  color: var(--at-cobalt);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.slrx-v-attio .at-band-dark .at-kicker {
+  color: var(--at-dark-muted);
+}
+
+.slrx-v-attio .at-band-dark .at-kicker-num {
+  background: rgba(38, 109, 240, 0.16);
+  border-color: rgba(38, 109, 240, 0.38);
+  color: #79a7ff;
+}
+
+.slrx-v-attio .at-sec-head {
+  max-width: 680px;
+  margin-bottom: clamp(32px, 4.2vw, 48px);
+}
+
+.slrx-v-attio .at-sec-head-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.slrx-v-attio .at-sec-head-split {
+  max-width: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-h2 {
+  margin-top: 14px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  color: var(--at-ink);
+  text-wrap: balance;
+}
+
+.slrx-v-attio .at-band-dark .at-h2 {
+  color: var(--at-dark-ink);
+}
+
+.slrx-v-attio .at-lead {
+  margin-top: 14px;
+  font-size: clamp(15.5px, 1.35vw, 17.5px);
+  line-height: 1.58;
+  color: var(--at-ink-2);
+  max-width: 58ch;
+}
+
+.slrx-v-attio .at-sec-head-center .at-lead {
+  margin-inline: auto;
+}
+
+.slrx-v-attio .at-band-dark .at-lead {
+  color: var(--at-dark-muted);
+}
+
+/* ==========================================================================
+   Tactile Attio Buttons & Semantic Pills
+   ========================================================================== */
+
+.slrx-v-attio .at-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--at-radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+.slrx-v-attio .at-btn-sm {
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 13.5px;
+}
+
+.slrx-v-attio .at-btn-lg {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14.5px;
+}
+
+.slrx-v-attio .at-btn-primary {
+  background: var(--at-ink);
+  color: #ffffff;
+  border: 1px solid #141517;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(16, 17, 18, 0.18);
+}
+
+.slrx-v-attio .at-btn-primary:hover {
+  background: #2b2d31;
+}
+
+.slrx-v-attio .at-btn-cobalt {
+  background: var(--at-cobalt);
+  color: #ffffff;
+  border: 1px solid #1e5fd6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 3px rgba(38, 109, 240, 0.28);
+}
+
+.slrx-v-attio .at-btn-cobalt:hover {
+  background: var(--at-cobalt-hover);
+}
+
+.slrx-v-attio .at-btn-secondary {
+  background: #ffffff;
+  color: var(--at-ink);
+  border: 1px solid var(--at-line-strong);
+  box-shadow: 0 1px 2px rgba(16, 17, 18, 0.04);
+}
+
+.slrx-v-attio .at-btn-secondary:hover {
+  background: var(--at-surface);
+  border-color: #bfc5d0;
+}
+
+.slrx-v-attio .at-btn-dark-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--at-dark-ink);
+  border: 1px solid var(--at-dark-line-strong);
+}
+
+.slrx-v-attio .at-btn-dark-ghost:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: #4c5261;
+}
+
+.slrx-v-attio .at-btn-white {
+  background: #ffffff;
+  color: var(--at-ink);
+  border: 1px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.slrx-v-attio .at-btn-white:hover {
+  background: #f0f2f6;
+}
+
+.slrx-v-attio .at-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font: 500 11.5px/1.2 var(--at-sans);
+  border: 1px solid var(--at-line);
+  background: var(--at-surface);
+  color: var(--at-ink-2);
+  white-space: nowrap;
+}
+
+.slrx-v-attio .at-pill-mono {
+  font-family: var(--at-mono);
+  font-size: 11px;
+}
+
+.slrx-v-attio .at-pill-cobalt {
+  background: var(--at-cobalt-wash);
+  border-color: var(--at-cobalt-border);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-pill-emerald {
+  background: var(--at-emerald-wash);
+  border-color: var(--at-emerald-border);
+  color: var(--at-emerald);
+}
+
+.slrx-v-attio .at-pill-violet {
+  background: var(--at-violet-wash);
+  border-color: var(--at-violet-border);
+  color: var(--at-violet);
+}
+
+.slrx-v-attio .at-pill-amber {
+  background: var(--at-amber-wash);
+  border-color: var(--at-amber-border);
+  color: var(--at-amber);
+}
+
+.slrx-v-attio .at-pill-rose {
+  background: var(--at-rose-wash);
+  border-color: var(--at-rose-border);
+  color: var(--at-rose);
+}
+
+.slrx-v-attio .at-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  flex: none;
+}
+
+/* ==========================================================================
+   Announcement Bar & Sticky Header
+   ========================================================================== */
+
+.slrx-v-attio .at-announce {
+  border-bottom: 1px solid var(--at-line);
+  background: var(--at-surface);
+  font-size: 13px;
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-announce-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px var(--at-pad);
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-announce-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--at-cobalt);
+  font-weight: 500;
+}
+
+.slrx-v-attio .at-announce-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.slrx-v-attio .at-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--at-line);
+}
+
+.slrx-v-attio .at-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  width: min(var(--at-max), calc(100% - var(--at-pad) * 2));
+  margin-inline: auto;
+}
+
+.slrx-v-attio .at-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-brand img {
+  width: 26px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.slrx-v-attio .at-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.slrx-v-attio .at-nav a {
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--at-ink-2);
+  transition: background-color 0.14s, color 0.14s;
+  white-space: nowrap;
+}
+
+.slrx-v-attio .at-nav a:hover {
+  background: var(--at-surface);
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slrx-v-attio .at-login-link {
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--at-ink-2);
+  white-space: nowrap;
+}
+
+.slrx-v-attio .at-login-link:hover {
+  color: var(--at-ink);
+  background: var(--at-surface);
+}
+
+.slrx-v-attio .slrx-version {
+  --vm-ink: var(--at-ink);
+  --vm-muted: var(--at-muted);
+  --vm-line: var(--at-line-strong);
+  --vm-tile: var(--at-surface);
+  --vm-accent: var(--at-cobalt);
+  --vm-radius: 8px;
+  --vm-shadow: 0 18px 36px -14px rgba(16, 17, 18, 0.18), 0 2px 6px rgba(16, 17, 18, 0.06);
+}
+
+.slrx-v-attio .slrx-version-button {
+  min-height: 34px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.slrx-v-attio .at-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--at-line-strong);
+  background: #ffffff;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-mobile-drawer {
+  border-top: 1px solid var(--at-line);
+  background: #ffffff;
+  padding: 16px var(--at-pad) 24px;
+  display: grid;
+  gap: 6px;
+}
+
+.slrx-v-attio .at-mobile-drawer a:not(.at-btn) {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--at-line-soft);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-mobile-drawer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   Section 1 — Hero & Interactive Attio Clinical Workspace
+   ========================================================================== */
+
+.slrx-v-attio .at-hero-band {
+  background:
+    radial-gradient(64% 48% at 50% 0%, rgba(38, 109, 240, 0.065), transparent 72%),
+    var(--at-bg);
+}
+
+.slrx-v-attio .at-hero-frame {
+  padding-top: clamp(44px, 6.2vw, 76px);
+  padding-bottom: clamp(44px, 5.5vw, 72px);
+}
+
+.slrx-v-attio .at-hero-copy {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.slrx-v-attio .at-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--at-line);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 17, 18, 0.04);
+  font-size: 13px;
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-hero-badge-tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--at-cobalt-wash);
+  color: var(--at-cobalt);
+  font: 600 11px/1 var(--at-mono);
+  letter-spacing: 0.03em;
+}
+
+.slrx-v-attio .at-h1 {
+  margin-top: 22px;
+  font-size: clamp(38px, 5.5vw, 66px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.044em;
+  color: var(--at-ink);
+  text-wrap: balance;
+}
+
+.slrx-v-attio .at-h1 em {
+  font-family: var(--at-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-hero-sub {
+  margin: 20px auto 0;
+  max-width: 60ch;
+  font-size: clamp(16px, 1.5vw, 18.5px);
+  line-height: 1.55;
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-hero-ctas {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-hero-meta {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slrx-v-attio .at-hero-meta svg {
+  color: var(--at-cobalt);
+}
+
+/* Interactive Attio-style Clinical Workspace Window */
+.slrx-v-attio .at-workspace-shell {
+  margin-top: clamp(36px, 4.8vw, 56px);
+  border: 1px solid var(--at-line-strong);
+  border-radius: var(--at-radius-lg);
+  background: #ffffff;
+  box-shadow:
+    0 24px 60px -24px rgba(16, 17, 18, 0.14),
+    0 4px 14px -4px rgba(16, 17, 18, 0.06),
+    0 0 0 4px rgba(247, 248, 250, 0.9);
+  overflow: hidden;
+}
+
+.slrx-v-attio .at-ws-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--at-line);
+  background: var(--at-surface);
+}
+
+.slrx-v-attio .at-ws-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slrx-v-attio .at-ws-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #d5d9e2;
+  display: block;
+}
+
+.slrx-v-attio .at-ws-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--at-line);
+  font: 500 12px/1 var(--at-mono);
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-ws-sample-tag {
+  font: 500 11px/1 var(--at-mono);
+  color: var(--at-muted);
+  white-space: nowrap;
+}
+
+.slrx-v-attio .at-ws-body {
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr) 292px;
+  min-height: 432px;
+}
+
+.slrx-v-attio .at-ws-sidebar {
+  border-right: 1px solid var(--at-line);
+  background: #fbfbfc;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.slrx-v-attio .at-ws-org {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid var(--at-line);
+}
+
+.slrx-v-attio .at-ws-org-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--at-ink);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font: 600 11px/1 var(--at-mono);
+  flex: none;
+}
+
+.slrx-v-attio .at-ws-org strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.slrx-v-attio .at-ws-org span {
+  display: block;
+  font-size: 11px;
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-ws-nav-label {
+  padding: 0 8px 6px;
+  font: 600 10.5px/1 var(--at-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--at-subtle);
+}
+
+.slrx-v-attio .at-ws-nav-list {
+  display: grid;
+  gap: 2px;
+}
+
+.slrx-v-attio .at-ws-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--at-ink-2);
+  font-size: 13px;
+  font-weight: 450;
+  text-align: left;
+  transition: background-color 0.14s, color 0.14s;
+}
+
+.slrx-v-attio .at-ws-nav-btn:hover {
+  background: var(--at-surface-2);
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-ws-nav-btn[aria-pressed="true"] {
+  background: var(--at-cobalt-wash);
+  color: var(--at-cobalt);
+  font-weight: 550;
+}
+
+.slrx-v-attio .at-ws-nav-btn > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.slrx-v-attio .at-ws-nav-count {
+  font: 500 11px/1 var(--at-mono);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(16, 17, 18, 0.05);
+  color: inherit;
+}
+
+.slrx-v-attio .at-ws-sidebar-note {
+  margin-top: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--at-line);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-ws-sidebar-note strong {
+  display: block;
+  color: var(--at-ink);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+/* Main Relational Table Area */
+.slrx-v-attio .at-ws-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+}
+
+.slrx-v-attio .at-ws-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--at-line);
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-ws-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-ws-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--at-muted);
+  margin-right: 4px;
+}
+
+.slrx-v-attio .at-state-chip {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--at-line);
+  background: #ffffff;
+  color: var(--at-ink-2);
+  font: 500 12px/1 var(--at-mono);
+  transition: all 0.14s;
+}
+
+.slrx-v-attio .at-state-chip:hover {
+  border-color: var(--at-line-strong);
+  background: var(--at-surface);
+}
+
+.slrx-v-attio .at-state-chip[aria-pressed="true"] {
+  background: var(--at-ink);
+  border-color: var(--at-ink);
+  color: #ffffff;
+}
+
+.slrx-v-attio .at-ws-table-wrap {
+  overflow-x: auto;
+  flex: 1;
+}
+
+.slrx-v-attio .at-ws-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.slrx-v-attio .at-ws-table th {
+  padding: 9px 12px;
+  font: 500 11.5px/1.2 var(--at-sans);
+  color: var(--at-muted);
+  background: #fafbfc;
+  border-bottom: 1px solid var(--at-line);
+  white-space: nowrap;
+}
+
+.slrx-v-attio .at-ws-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--at-line-soft);
+  vertical-align: middle;
+}
+
+.slrx-v-attio .at-ws-row {
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+
+.slrx-v-attio .at-ws-row:hover {
+  background: #f8faff;
+}
+
+.slrx-v-attio .at-ws-row[data-selected="true"] {
+  background: #eff4ff;
+}
+
+.slrx-v-attio .at-ws-prep strong {
+  display: block;
+  font-weight: 550;
+  color: var(--at-ink);
+  line-height: 1.25;
+}
+
+.slrx-v-attio .at-ws-prep span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--at-muted);
+  margin-top: 2px;
+}
+
+.slrx-v-attio .at-ws-price {
+  font: 500 12.5px/1 var(--at-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--at-ink);
+  white-space: nowrap;
+}
+
+/* Right Record Inspector Drawer (Attio side-peek) */
+.slrx-v-attio .at-ws-inspector {
+  border-left: 1px solid var(--at-line);
+  background: #fbfbfc;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slrx-v-attio .at-insp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slrx-v-attio .at-insp-id {
+  font: 600 11.5px/1 var(--at-mono);
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-insp-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--at-ink);
+  line-height: 1.25;
+}
+
+.slrx-v-attio .at-insp-sub {
+  font-size: 12.5px;
+  color: var(--at-muted);
+  margin-top: 3px;
+}
+
+.slrx-v-attio .at-insp-kv {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid var(--at-line);
+}
+
+.slrx-v-attio .at-insp-kv > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.slrx-v-attio .at-insp-kv dt {
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-insp-kv dd {
+  font-weight: 550;
+  color: var(--at-ink);
+  text-align: right;
+}
+
+.slrx-v-attio .at-insp-timeline {
+  display: grid;
+  gap: 10px;
+}
+
+.slrx-v-attio .at-insp-timeline-title {
+  font: 600 11px/1 var(--at-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--at-subtle);
+}
+
+.slrx-v-attio .at-insp-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.slrx-v-attio .at-insp-step-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+  background: var(--at-cobalt-wash);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-insp-step[data-done="true"] .at-insp-step-dot {
+  background: var(--at-emerald-wash);
+  color: var(--at-emerald);
+}
+
+.slrx-v-attio .at-insp-step strong {
+  display: block;
+  font-weight: 550;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-insp-step span {
+  color: var(--at-muted);
+}
+
+/* ==========================================================================
+   Section 2 — Partner Pharmacy Hairline Grid & Proof Strip
+   ========================================================================== */
+
+.slrx-v-attio .at-partners-head {
+  padding: 28px clamp(20px, 3.6vw, 48px) 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--at-line);
+}
+
+.slrx-v-attio .at-partners-head p {
+  font-size: 14px;
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-partners-head strong {
+  color: var(--at-ink);
+  font-weight: 600;
+}
+
+.slrx-v-attio .at-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.slrx-v-attio .at-logo-cell {
+  display: grid;
+  place-items: center;
+  height: 92px;
+  padding: 16px 20px;
+  border-right: 1px solid var(--at-line);
+  border-bottom: 1px solid var(--at-line);
+  background: #ffffff;
+  transition: background-color 0.16s ease;
+}
+
+.slrx-v-attio .at-logo-cell:nth-child(6n) {
+  border-right: 0;
+}
+
+.slrx-v-attio .at-logo-cell:hover {
+  background: var(--at-surface);
+}
+
+.slrx-v-attio .at-logo-cell img {
+  max-width: 118px;
+  max-height: 36px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.72;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+
+.slrx-v-attio .at-logo-cell:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+.slrx-v-attio .at-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--at-bg-subtle);
+}
+
+.slrx-v-attio .at-fact-cell {
+  padding: 24px 26px;
+  border-right: 1px solid var(--at-line);
+}
+
+.slrx-v-attio .at-fact-cell:last-child {
+  border-right: 0;
+}
+
+.slrx-v-attio .at-fact-val {
+  font: 600 28px/1 var(--at-sans);
+  letter-spacing: -0.04em;
+  color: var(--at-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.slrx-v-attio .at-fact-label {
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-fact-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--at-muted);
+}
+
+/* ==========================================================================
+   Section 3 — Interactive Job-Named Platform Workbench (Attio 4-Tab Flow)
+   ========================================================================== */
+
+.slrx-v-attio .at-workbench {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.slrx-v-attio .at-wb-tabs {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.slrx-v-attio .at-wb-tab {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--at-radius);
+  border: 1px solid var(--at-line);
+  background: #ffffff;
+  text-align: left;
+  transition: border-color 0.16s, background-color 0.16s, box-shadow 0.16s;
+}
+
+.slrx-v-attio .at-wb-tab:hover {
+  border-color: var(--at-line-strong);
+  background: var(--at-bg-subtle);
+}
+
+.slrx-v-attio .at-wb-tab[aria-selected="true"] {
+  border-color: var(--at-cobalt-border);
+  background: #ffffff;
+  box-shadow: 0 8px 24px -14px rgba(38, 109, 240, 0.25), 0 0 0 1px var(--at-cobalt-border);
+}
+
+.slrx-v-attio .at-wb-tab-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slrx-v-attio .at-wb-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--at-surface);
+  border: 1px solid var(--at-line);
+  color: var(--at-ink-2);
+  flex: none;
+}
+
+.slrx-v-attio .at-wb-tab[aria-selected="true"] .at-wb-icon {
+  background: var(--at-cobalt-wash);
+  border-color: var(--at-cobalt-border);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-wb-tab strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-wb-tab p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-wb-stage {
+  border: 1px solid var(--at-line-strong);
+  border-radius: var(--at-radius-lg);
+  background:
+    radial-gradient(circle at 1px 1px, #dfe3eb 1px, transparent 0) 0 0 / 20px 20px,
+    var(--at-surface);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.slrx-v-attio .at-wb-card {
+  border: 1px solid var(--at-line);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px -18px rgba(16, 17, 18, 0.14);
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.slrx-v-attio .at-wb-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--at-line);
+  background: #fbfbfc;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-wb-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-wb-card-body {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  flex: 1;
+}
+
+.slrx-v-attio .at-wb-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--at-line);
+  background: #ffffff;
+}
+
+.slrx-v-attio .at-wb-mini-row:hover {
+  border-color: var(--at-cobalt-border);
+  background: #fafcff;
+}
+
+.slrx-v-attio .at-wb-mini-row strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-wb-mini-row span {
+  display: block;
+  font-size: 12px;
+  color: var(--at-muted);
+  margin-top: 2px;
+}
+
+.slrx-v-attio .at-wb-mini-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.slrx-v-attio .at-wb-pay-toggle {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--at-surface-2);
+  border: 1px solid var(--at-line);
+}
+
+.slrx-v-attio .at-wb-pay-toggle button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--at-muted);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.slrx-v-attio .at-wb-pay-toggle button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--at-ink);
+  box-shadow: 0 1px 2px rgba(16, 17, 18, 0.08);
+}
+
+.slrx-v-attio .at-wb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--at-muted);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Section 4 — Attio Workflow Canvas: 503A vs 503B Compliance Routing
+   ========================================================================== */
+
+.slrx-v-attio .at-path-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--at-surface-2);
+  border: 1px solid var(--at-line);
+  gap: 4px;
+}
+
+.slrx-v-attio .at-path-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--at-ink-2);
+  font-size: 13.5px;
+  font-weight: 550;
+  transition: all 0.16s;
+}
+
+.slrx-v-attio .at-path-btn[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--at-ink);
+  box-shadow: 0 2px 6px rgba(16, 17, 18, 0.08);
+}
+
+.slrx-v-attio .at-flow-canvas {
+  border: 1px solid var(--at-line-strong);
+  border-radius: var(--at-radius-lg);
+  background:
+    radial-gradient(circle at 1px 1px, #d9dee8 1px, transparent 0) 0 0 / 22px 22px,
+    #fafbfd;
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.slrx-v-attio .at-flow-nodes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+
+.slrx-v-attio .at-flow-node {
+  position: relative;
+  border: 1px solid var(--at-line-strong);
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 10px 24px -18px rgba(16, 17, 18, 0.16);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.slrx-v-attio .at-flow-node[data-active="true"] {
+  border-color: var(--at-cobalt);
+  box-shadow: 0 14px 28px -16px rgba(38, 109, 240, 0.28);
+}
+
+.slrx-v-attio .at-flow-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slrx-v-attio .at-flow-node-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--at-cobalt-wash);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-flow-node h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-flow-node p {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-flow-rule {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--at-surface);
+  border: 1px solid var(--at-line);
+  font: 500 11.5px/1.35 var(--at-mono);
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-dual-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.slrx-v-attio .at-pathway-card {
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-radius-lg);
+  background: #ffffff;
+  padding: 26px;
+  display: grid;
+  gap: 16px;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.slrx-v-attio .at-pathway-card[data-highlighted="true"] {
+  border-color: var(--at-cobalt-border);
+  box-shadow: 0 12px 28px -18px rgba(38, 109, 240, 0.25);
+}
+
+.slrx-v-attio .at-pathway-card h3 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.slrx-v-attio .at-pathway-card > p {
+  font-size: 14.5px;
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-check-list {
+  display: grid;
+  gap: 9px;
+}
+
+.slrx-v-attio .at-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-check-list svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--at-cobalt);
+}
+
+/* ==========================================================================
+   Section 5 — Old Way vs ScriptLinkRx + Built for Every Practice Model
+   ========================================================================== */
+
+.slrx-v-attio .at-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.slrx-v-attio .at-compare-card {
+  border-radius: var(--at-radius-lg);
+  border: 1px solid var(--at-line);
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.slrx-v-attio .at-compare-card-new {
+  border-color: var(--at-cobalt-border);
+  box-shadow: 0 14px 36px -22px rgba(38, 109, 240, 0.28);
+}
+
+.slrx-v-attio .at-compare-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--at-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--at-surface);
+}
+
+.slrx-v-attio .at-compare-card-new .at-compare-head {
+  background: var(--at-cobalt-wash);
+  border-bottom-color: var(--at-cobalt-border);
+}
+
+.slrx-v-attio .at-compare-head h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.slrx-v-attio .at-compare-rows {
+  display: grid;
+}
+
+.slrx-v-attio .at-compare-row {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px 24px;
+  border-bottom: 1px solid var(--at-line-soft);
+  font-size: 14px;
+  align-items: baseline;
+}
+
+.slrx-v-attio .at-compare-row:last-child {
+  border-bottom: 0;
+}
+
+.slrx-v-attio .at-compare-row span {
+  font: 500 12px/1.3 var(--at-mono);
+  color: var(--at-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.slrx-v-attio .at-compare-row strong {
+  font-weight: 500;
+  color: var(--at-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Persona / Practice Type Switcher (Competitor clarity in Attio UI) */
+.slrx-v-attio .at-persona-block {
+  margin-top: 32px;
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-radius-lg);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.slrx-v-attio .at-persona-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--at-line);
+  background: var(--at-surface);
+}
+
+.slrx-v-attio .at-persona-tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 18px;
+  border: 0;
+  border-right: 1px solid var(--at-line);
+  background: transparent;
+  color: var(--at-muted);
+  font-size: 13.5px;
+  font-weight: 550;
+  text-align: left;
+  transition: background-color 0.14s, color 0.14s;
+}
+
+.slrx-v-attio .at-persona-tab:last-child {
+  border-right: 0;
+}
+
+.slrx-v-attio .at-persona-tab:hover {
+  color: var(--at-ink);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.slrx-v-attio .at-persona-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: var(--at-cobalt);
+  box-shadow: inset 0 -2px 0 var(--at-cobalt);
+}
+
+.slrx-v-attio .at-persona-panel {
+  padding: clamp(22px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.slrx-v-attio .at-persona-panel h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-persona-panel > div:first-child > p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-persona-tags {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slrx-v-attio .at-persona-metrics {
+  border: 1px solid var(--at-line);
+  border-radius: 12px;
+  background: var(--at-bg-subtle);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.slrx-v-attio .at-persona-metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--at-line);
+  font-size: 13.5px;
+}
+
+.slrx-v-attio .at-persona-metric-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.slrx-v-attio .at-persona-metric-row span {
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-persona-metric-row strong {
+  color: var(--at-ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Section 6 — Responsibility Split, Live Journey Preview & 4-Step Onboarding
+   ========================================================================== */
+
+.slrx-v-attio .at-resp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slrx-v-attio .at-resp-card {
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-radius-lg);
+  background: #ffffff;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.slrx-v-attio .at-resp-card-center {
+  border-color: var(--at-cobalt-border);
+  background: linear-gradient(180deg, #f7faff 0%, #ffffff 42%);
+}
+
+.slrx-v-attio .at-resp-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--at-surface);
+  border: 1px solid var(--at-line);
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-resp-card-center .at-resp-icon {
+  background: var(--at-cobalt-wash);
+  border-color: var(--at-cobalt-border);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-resp-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.slrx-v-attio .at-resp-card > p {
+  font-size: 13.5px;
+  color: var(--at-muted);
+}
+
+/* Live Order Journey Stage reusing JourneyScenes */
+.slrx-v-attio .at-journey-panel {
+  margin-top: 28px;
+  border: 1px solid var(--at-line-strong);
+  border-radius: var(--at-radius-lg);
+  background: #ffffff;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.slrx-v-attio .at-journey-visual {
+  padding: 24px;
+  background: linear-gradient(160deg, #f5f8ff 0%, #eef3fc 100%);
+  border-right: 1px solid var(--at-line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 380px;
+}
+
+.slrx-v-attio .at-journey-visual .jsc-stage {
+  width: 100%;
+  min-height: 320px;
+}
+
+.slrx-v-attio .at-journey-steps {
+  padding: 20px;
+  display: grid;
+  gap: 6px;
+  align-content: center;
+}
+
+.slrx-v-attio .at-journey-btn {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  transition: background-color 0.14s, border-color 0.14s;
+}
+
+.slrx-v-attio .at-journey-btn:hover {
+  background: var(--at-surface);
+}
+
+.slrx-v-attio .at-journey-btn[aria-current="step"] {
+  background: var(--at-cobalt-wash);
+  border-color: var(--at-cobalt-border);
+}
+
+.slrx-v-attio .at-journey-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font: 600 11.5px/1 var(--at-mono);
+  background: var(--at-surface);
+  border: 1px solid var(--at-line);
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-journey-btn[aria-current="step"] .at-journey-num {
+  background: var(--at-cobalt);
+  border-color: var(--at-cobalt);
+  color: #ffffff;
+}
+
+.slrx-v-attio .at-journey-btn strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-journey-btn p {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--at-ink-2);
+}
+
+/* 4-Step Fast Onboarding Strip */
+.slrx-v-attio .at-onboard-strip {
+  margin-top: 28px;
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-radius-lg);
+  background: var(--at-bg-subtle);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.slrx-v-attio .at-onboard-step {
+  padding: 20px;
+  border-right: 1px solid var(--at-line);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.slrx-v-attio .at-onboard-step:last-child {
+  border-right: 0;
+}
+
+.slrx-v-attio .at-onboard-step span {
+  font: 600 11px/1 var(--at-mono);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-onboard-step strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-onboard-step p {
+  font-size: 13px;
+  color: var(--at-muted);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Section 7 — Specialty Explorer & Nationwide Coverage Map
+   ========================================================================== */
+
+.slrx-v-attio .at-spec-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.slrx-v-attio .at-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--at-line-strong);
+  background: #ffffff;
+  color: var(--at-ink-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.14s;
+}
+
+.slrx-v-attio .at-spec-pill:hover {
+  border-color: var(--at-ink);
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-spec-pill[aria-pressed="true"] {
+  background: var(--at-ink);
+  border-color: var(--at-ink);
+  color: #ffffff;
+}
+
+.slrx-v-attio .at-spec-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slrx-v-attio .at-vial-card {
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-radius-lg);
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.slrx-v-attio .at-vial-card:hover {
+  border-color: var(--at-line-strong);
+  box-shadow: 0 12px 26px -18px rgba(16, 17, 18, 0.16);
+}
+
+.slrx-v-attio .at-vial-media {
+  height: 168px;
+  padding: 18px;
+  background: linear-gradient(180deg, #f8f9fc 0%, #f1f4fa 100%);
+  border-bottom: 1px solid var(--at-line-soft);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.slrx-v-attio .at-vial-media img {
+  max-height: 132px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.slrx-v-attio .at-vial-media .at-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.slrx-v-attio .at-vial-body {
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.slrx-v-attio .at-vial-body strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-vial-form {
+  font: 500 12px/1.2 var(--at-mono);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-vial-body p {
+  font-size: 13px;
+  color: var(--at-muted);
+  line-height: 1.48;
+  margin-top: 2px;
+}
+
+/* Re-theme LandingCoverage inside Attio */
+.slrx-v-attio .at-coverage-wrap {
+  margin-top: 40px;
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-radius-lg);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.slrx-v-attio .slrx-coverage-map-section-section {
+  padding: 36px 28px 28px;
+  background: transparent;
+}
+
+.slrx-v-attio .slrx-coverage-map-section-container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.slrx-v-attio .slrx-coverage-map-section-section .sx-kick {
+  font: 500 12px/1 var(--at-mono);
+  color: var(--at-cobalt);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.slrx-v-attio .slrx-coverage-map-section-heading {
+  font-family: var(--at-sans);
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .slrx-coverage-map-section-description {
+  color: var(--at-muted);
+  font-size: 14.5px;
+}
+
+.slrx-v-attio .at-coverage-note {
+  padding: 12px 24px;
+  border-top: 1px solid var(--at-line);
+  background: var(--at-surface);
+  font-size: 12.5px;
+  color: var(--at-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Section 8 — Dark Enterprise Compliance, Scale & Testimonials (#101112)
+   ========================================================================== */
+
+.slrx-v-attio .at-dark-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--at-dark-line);
+  border-radius: var(--at-radius-lg);
+  background: var(--at-dark-2);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.slrx-v-attio .at-dark-metric {
+  padding: 24px;
+  border-right: 1px solid var(--at-dark-line);
+}
+
+.slrx-v-attio .at-dark-metric:last-child {
+  border-right: 0;
+}
+
+.slrx-v-attio .at-dark-metric strong {
+  display: block;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.slrx-v-attio .at-dark-metric span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #d6dae2;
+}
+
+.slrx-v-attio .at-dark-metric p {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--at-dark-muted);
+}
+
+.slrx-v-attio .at-compliance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slrx-v-attio .at-compliance-card {
+  border: 1px solid var(--at-dark-line);
+  border-radius: var(--at-radius);
+  background: var(--at-dark-2);
+  padding: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.slrx-v-attio .at-compliance-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(38, 109, 240, 0.16);
+  border: 1px solid rgba(38, 109, 240, 0.36);
+  color: #8ab4ff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.slrx-v-attio .at-compliance-card h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.slrx-v-attio .at-compliance-card p {
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--at-dark-muted);
+}
+
+.slrx-v-attio .at-cert-row {
+  margin-top: 24px;
+  padding: 18px 22px;
+  border: 1px solid var(--at-dark-line);
+  border-radius: var(--at-radius);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-cert-row p {
+  font-size: 13px;
+  color: var(--at-dark-muted);
+  max-width: 52ch;
+}
+
+.slrx-v-attio .at-cert-logos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-cert-pill {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+
+.slrx-v-attio .at-cert-pill img {
+  max-height: 28px;
+  max-width: 112px;
+  object-fit: contain;
+}
+
+/* Editorial Testimonials inside Dark Band */
+.slrx-v-attio .at-quotes-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slrx-v-attio .at-quote-card {
+  border: 1px solid var(--at-dark-line);
+  border-radius: var(--at-radius-lg);
+  background: var(--at-dark-2);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.slrx-v-attio .at-quote-card blockquote {
+  font-family: var(--at-serif);
+  font-size: 18px;
+  line-height: 1.48;
+  color: #edf0f5;
+}
+
+.slrx-v-attio .at-quote-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--at-dark-line);
+}
+
+.slrx-v-attio .at-quote-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--at-dark-3);
+  border: 1px solid var(--at-dark-line-strong);
+  color: #b7c9ff;
+  font: 600 12px/1 var(--at-mono);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.slrx-v-attio .at-quote-author strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.slrx-v-attio .at-quote-author span {
+  display: block;
+  font-size: 12px;
+  color: var(--at-dark-muted);
+}
+
+/* ==========================================================================
+   Section 9 — FAQ Accordion & Clinic Guides
+   ========================================================================== */
+
+.slrx-v-attio .at-faq-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.slrx-v-attio .at-faq-aside {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 20px;
+}
+
+.slrx-v-attio .at-guides-box {
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-radius);
+  background: var(--at-bg-subtle);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.slrx-v-attio .at-guides-box h3 {
+  font: 600 12px/1 var(--at-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--at-muted);
+}
+
+.slrx-v-attio .at-guide-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.slrx-v-attio .at-guide-chip {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--at-line);
+  background: #ffffff;
+  font-size: 12.5px;
+  color: var(--at-ink-2);
+  transition: border-color 0.14s, color 0.14s;
+}
+
+.slrx-v-attio .at-guide-chip:hover {
+  border-color: var(--at-cobalt);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-faq-list {
+  border-top: 1px solid var(--at-line);
+}
+
+.slrx-v-attio .at-faq-item {
+  border-bottom: 1px solid var(--at-line);
+}
+
+.slrx-v-attio .at-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--at-ink);
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  text-align: left;
+}
+
+.slrx-v-attio .at-faq-trigger svg {
+  flex: none;
+  color: var(--at-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.slrx-v-attio .at-faq-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+  color: var(--at-cobalt);
+}
+
+.slrx-v-attio .at-faq-answer {
+  padding: 0 4px 18px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--at-ink-2);
+  max-width: 68ch;
+}
+
+/* ==========================================================================
+   Section 10 — Closing CTA & Structured Attio Dark Footer
+   ========================================================================== */
+
+.slrx-v-attio .at-cta-card {
+  position: relative;
+  border: 1px solid var(--at-cobalt-border);
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 90% at 85% 0%, rgba(38, 109, 240, 0.14), transparent 70%),
+    linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  padding: clamp(32px, 5vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-cta-copy {
+  max-width: 580px;
+}
+
+.slrx-v-attio .at-cta-copy h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-cta-copy p {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--at-ink-2);
+}
+
+.slrx-v-attio .at-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-footer {
+  background: var(--at-dark);
+  color: var(--at-dark-ink);
+}
+
+.slrx-v-attio .at-footer-top {
+  display: grid;
+  grid-template-columns: 280px repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.slrx-v-attio .at-footer-brand {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.slrx-v-attio .at-footer-brand .at-brand {
+  color: #ffffff;
+}
+
+.slrx-v-attio .at-footer-brand .at-brand img {
+  filter: brightness(0) invert(1);
+}
+
+.slrx-v-attio .at-footer-brand p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--at-dark-muted);
+}
+
+.slrx-v-attio .at-footer-col h3 {
+  font: 600 12px/1 var(--at-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.slrx-v-attio .at-footer-col ul {
+  display: grid;
+  gap: 9px;
+}
+
+.slrx-v-attio .at-footer-col a {
+  font-size: 13.5px;
+  color: var(--at-dark-muted);
+  transition: color 0.14s;
+}
+
+.slrx-v-attio .at-footer-col a:hover {
+  color: #ffffff;
+}
+
+.slrx-v-attio .at-footer-bottom {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--at-dark-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--at-dark-muted);
+}
+
+.slrx-v-attio .at-footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.slrx-v-attio .at-footer-meta a:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .slrx-v-attio .at-ws-body {
+    grid-template-columns: 184px minmax(0, 1fr);
+  }
+  .slrx-v-attio .at-ws-inspector {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--at-line);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-workbench {
+    grid-template-columns: 1fr;
+  }
+  .slrx-v-attio .at-flow-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .slrx-v-attio .at-nav,
+  .slrx-v-attio .at-login-link {
+    display: none;
+  }
+  .slrx-v-attio .at-menu-btn {
+    display: inline-flex;
+  }
+  .slrx-v-attio .at-logo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-logo-cell:nth-child(6n) { border-right: 1px solid var(--at-line); }
+  .slrx-v-attio .at-logo-cell:nth-child(4n) { border-right: 0; }
+  .slrx-v-attio .at-facts-strip,
+  .slrx-v-attio .at-dark-metrics,
+  .slrx-v-attio .at-onboard-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-fact-cell:nth-child(2n),
+  .slrx-v-attio .at-dark-metric:nth-child(2n),
+  .slrx-v-attio .at-onboard-step:nth-child(2n) {
+    border-right: 0;
+  }
+  .slrx-v-attio .at-fact-cell,
+  .slrx-v-attio .at-dark-metric,
+  .slrx-v-attio .at-onboard-step {
+    border-bottom: 1px solid var(--at-line);
+  }
+  .slrx-v-attio .at-dark-metric {
+    border-bottom-color: var(--at-dark-line);
+  }
+  .slrx-v-attio .at-dual-grid,
+  .slrx-v-attio .at-compare-grid,
+  .slrx-v-attio .at-persona-panel,
+  .slrx-v-attio .at-journey-panel,
+  .slrx-v-attio .at-resp-grid,
+  .slrx-v-attio .at-spec-cards,
+  .slrx-v-attio .at-compliance-grid,
+  .slrx-v-attio .at-quotes-grid,
+  .slrx-v-attio .at-faq-layout {
+    grid-template-columns: 1fr;
+  }
+  .slrx-v-attio .at-journey-visual {
+    border-right: 0;
+    border-bottom: 1px solid var(--at-line);
+  }
+  .slrx-v-attio .at-persona-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-faq-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .slrx-v-attio .at-frame {
+    border-inline: 0;
+    padding-inline: 0;
+  }
+  .slrx-v-attio .at-frame::before,
+  .slrx-v-attio .at-frame::after {
+    display: none;
+  }
+  .slrx-v-attio .at-ws-body {
+    grid-template-columns: 1fr;
+  }
+  .slrx-v-attio .at-ws-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--at-line);
+  }
+  .slrx-v-attio .at-ws-inspector {
+    grid-template-columns: 1fr;
+  }
+  .slrx-v-attio .at-ws-sample-tag {
+    display: none;
+  }
+  .slrx-v-attio .at-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-logo-cell:nth-child(4n) { border-right: 1px solid var(--at-line); }
+  .slrx-v-attio .at-logo-cell:nth-child(3n) { border-right: 0; }
+  .slrx-v-attio .at-flow-nodes,
+  .slrx-v-attio .at-facts-strip,
+  .slrx-v-attio .at-dark-metrics,
+  .slrx-v-attio .at-onboard-strip,
+  .slrx-v-attio .at-persona-tabs,
+  .slrx-v-attio .at-footer-top {
+    grid-template-columns: 1fr;
+  }
+  .slrx-v-attio .at-fact-cell,
+  .slrx-v-attio .at-dark-metric,
+  .slrx-v-attio .at-onboard-step,
+  .slrx-v-attio .at-persona-tab {
+    border-right: 0;
+  }
+  .slrx-v-attio .at-compare-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .slrx-v-attio .at-header-actions > .at-btn-primary {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slrx-v-attio *,
+  .slrx-v-attio *::before,
+  .slrx-v-attio *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Polish pass — larger Attio-scale type, logo wall with names, open stat rows,
+   two-column coverage block, centred closing statement.
+   ========================================================================== */
+
+/* Type scale closer to attio.com (display 64-80px, section heads 36-56px) */
+.slrx-landing.slrx-sharp.slrx-v-attio .at-h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -0.046em;
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .at-h2 {
+  font-size: clamp(30px, 4.1vw, 50px);
+  font-weight: 550;
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+}
+
+.slrx-v-attio .at-sec-head {
+  max-width: 780px;
+  margin-bottom: clamp(36px, 4.6vw, 60px);
+}
+
+.slrx-v-attio .at-lead {
+  margin-top: 18px;
+  max-width: 60ch;
+}
+
+/* Hero: dotted drafting grid fading out behind the copy */
+.slrx-v-attio .at-hero-band {
+  background:
+    radial-gradient(56% 44% at 50% 0%, rgba(38, 109, 240, 0.09), transparent 72%),
+    var(--at-bg);
+}
+
+.slrx-v-attio .at-hero-frame {
+  padding-top: clamp(52px, 7vw, 96px);
+  isolation: isolate;
+}
+
+.slrx-v-attio .at-hero-copy {
+  position: relative;
+  max-width: 980px;
+}
+
+.slrx-v-attio .at-hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -96px -22% -40px;
+  z-index: -1;
+  background-image: radial-gradient(circle, rgba(28, 29, 31, 0.13) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(58% 62% at 50% 38%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(58% 62% at 50% 38%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+
+.slrx-v-attio .at-hero-sub {
+  margin-top: 24px;
+  max-width: 56ch;
+}
+
+.slrx-v-attio .at-hero-ctas {
+  margin-top: 32px;
+  gap: 10px;
+}
+
+.slrx-v-attio .at-btn-ghost {
+  background: transparent;
+  color: var(--at-ink-2);
+  border: 1px solid transparent;
+}
+
+.slrx-v-attio .at-btn-ghost:hover {
+  background: var(--at-surface-2);
+  color: var(--at-ink);
+}
+
+.slrx-v-attio .at-btn:active {
+  transform: translateY(1px);
+}
+
+.slrx-v-attio .at-btn svg {
+  transition: transform 0.16s ease;
+}
+
+.slrx-v-attio .at-btn:hover svg {
+  transform: translateX(2px);
+}
+
+.slrx-v-attio .at-workspace-shell {
+  margin-top: clamp(40px, 5.4vw, 72px);
+  box-shadow:
+    0 40px 80px -36px rgba(20, 40, 90, 0.26),
+    0 8px 22px -8px rgba(16, 17, 18, 0.08),
+    0 0 0 5px rgba(241, 243, 246, 0.85);
+}
+
+.slrx-v-attio .at-ws-price {
+  font: 500 12px/1 var(--at-mono);
+  color: var(--at-muted);
+  white-space: nowrap;
+}
+
+/* Partner wall: colour mark + name instead of anonymous grey discs */
+.slrx-v-attio .at-partners-head {
+  padding-block: 22px 20px;
+}
+
+.slrx-v-attio .at-logo-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  height: 84px;
+  padding: 14px 18px;
+}
+
+.slrx-v-attio .at-logo-cell img {
+  width: 30px;
+  height: 30px;
+  max-width: none;
+  max-height: none;
+  flex: none;
+  border-radius: 999px;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+}
+
+.slrx-v-attio .at-logo-cell span {
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--at-ink);
+  text-wrap: balance;
+}
+
+.slrx-v-attio .at-facts-strip {
+  background: #ffffff;
+}
+
+.slrx-v-attio .at-fact-cell {
+  padding: 30px 26px 28px;
+}
+
+.slrx-v-attio .at-fact-val {
+  font-size: clamp(30px, 3.2vw, 40px);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+}
+
+.slrx-v-attio .at-fact-label {
+  margin-top: 12px;
+}
+
+/* Coverage: copy and state picker left, map right */
+.slrx-landing.slrx-sharp.slrx-v-attio .at-coverage-wrap {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-section {
+  margin: 0;
+  padding: clamp(24px, 3.2vw, 40px);
+  border: 0;
+  background: transparent;
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-container {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr;
+  column-gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-container > * {
+  grid-column: 1;
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-section .sx-kick {
+  display: inline-block;
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font: 500 12px/1 var(--at-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--at-cobalt);
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-heading {
+  margin-top: 14px;
+  font-family: var(--at-sans);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 550;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-align: left;
+  color: var(--at-ink);
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-heading-line:last-child {
+  color: var(--at-subtle);
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-description {
+  margin-top: 12px !important;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--at-ink-2);
+  text-align: left;
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-selector {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 0;
+  font: 500 11px/1 var(--at-mono);
+  letter-spacing: 0.04em;
+  color: var(--at-muted);
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-selector select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--at-line-strong);
+  border-radius: var(--at-radius-sm);
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 17, 18, 0.04);
+  font: 500 14px/1 var(--at-sans);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--at-ink);
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-map-container {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  max-width: none;
+  margin: 0;
+  padding: clamp(8px, 1.6vw, 20px);
+  border: 1px solid var(--at-line);
+  border-radius: var(--at-radius);
+  background:
+    radial-gradient(circle, rgba(28, 29, 31, 0.09) 1px, transparent 1.4px) 0 0 / 18px 18px,
+    var(--at-bg-subtle);
+}
+
+/* Dark band: open stat row with display numerals, hairline pillar grid */
+.slrx-v-attio .at-band-dark {
+  background:
+    radial-gradient(48% 36% at 18% 0%, rgba(38, 109, 240, 0.2), transparent 70%),
+    var(--at-dark);
+}
+
+.slrx-v-attio .at-dark-metrics {
+  border: 0;
+  border-top: 1px solid var(--at-dark-line-strong);
+  border-radius: 0;
+  background: transparent;
+  margin-bottom: clamp(36px, 4.6vw, 56px);
+}
+
+.slrx-v-attio .at-dark-metric {
+  padding: 26px 24px 4px 0;
+  border-right: 0;
+}
+
+.slrx-v-attio .at-dark-metric + .at-dark-metric {
+  padding-left: 24px;
+  border-left: 1px solid var(--at-dark-line);
+}
+
+.slrx-v-attio .at-dark-metric strong {
+  font-size: clamp(40px, 4.8vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.slrx-v-attio .at-dark-metric span {
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: #ffffff;
+}
+
+.slrx-v-attio .at-dark-metric p {
+  font-size: 13px;
+  color: #a3a9b4;
+  max-width: 30ch;
+}
+
+.slrx-v-attio .at-compliance-grid {
+  gap: 0;
+  border: 1px solid var(--at-dark-line);
+  border-radius: var(--at-radius-lg);
+  background: var(--at-dark-2);
+  overflow: hidden;
+}
+
+.slrx-v-attio .at-compliance-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 26px;
+  box-shadow: 1px 0 0 var(--at-dark-line), 0 1px 0 var(--at-dark-line);
+  transition: background-color 0.18s ease;
+}
+
+.slrx-v-attio .at-compliance-card:hover {
+  background: var(--at-dark-3);
+}
+
+.slrx-v-attio .at-compliance-card p {
+  color: #a3a9b4;
+}
+
+.slrx-v-attio .at-cert-row {
+  margin-top: 16px;
+  border-radius: var(--at-radius-lg);
+}
+
+.slrx-v-attio .at-cert-row p {
+  color: #a3a9b4;
+  max-width: 68ch;
+}
+
+/* Closing statement: centred, on the drafting grid */
+.slrx-v-attio .at-cta-card {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 30px;
+  padding: clamp(44px, 7vw, 92px) clamp(22px, 5vw, 56px);
+  border-color: var(--at-line);
+  border-radius: var(--at-radius-lg);
+  background:
+    radial-gradient(52% 70% at 50% 0%, rgba(38, 109, 240, 0.12), transparent 72%),
+    radial-gradient(circle, rgba(28, 29, 31, 0.1) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 17, 18, 0.04);
+}
+
+.slrx-v-attio .at-cta-copy {
+  max-width: 760px;
+}
+
+.slrx-landing.slrx-sharp.slrx-v-attio .at-cta-copy h2 {
+  font-size: clamp(30px, 4.4vw, 54px);
+  font-weight: 550;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.slrx-v-attio .at-cta-copy p {
+  margin: 18px auto 0;
+  max-width: 52ch;
+  font-size: clamp(15.5px, 1.4vw, 17.5px);
+}
+
+.slrx-v-attio .at-cta-actions {
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .slrx-v-attio .at-logo-cell:nth-child(n) {
+    border-right: 1px solid var(--at-line);
+  }
+  .slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-container {
+    display: block;
+  }
+  .slrx-landing.slrx-sharp.slrx-v-attio .slrx-coverage-map-section-map-container {
+    margin-top: 24px;
+  }
+  .slrx-v-attio .at-dark-metric,
+  .slrx-v-attio .at-dark-metric + .at-dark-metric {
+    padding: 22px 16px 22px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--at-dark-line);
+  }
+  .slrx-v-attio .at-dark-metric:nth-child(2n) {
+    padding-left: 20px;
+    border-left: 1px solid var(--at-dark-line);
+  }
+  .slrx-v-attio .at-compliance-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 680px) {
+  .slrx-v-attio .at-logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-logo-cell {
+    height: 68px;
+    padding: 10px 14px;
+  }
+  .slrx-v-attio .at-logo-cell:nth-child(2n) {
+    border-right: 0;
+  }
+  .slrx-v-attio .at-facts-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-fact-cell {
+    padding: 22px 16px;
+  }
+  .slrx-v-attio .at-fact-cell:nth-child(odd) {
+    border-right: 1px solid var(--at-line);
+  }
+  .slrx-v-attio .at-dark-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-hero-ctas .at-btn {
+    flex: 1 1 100%;
+  }
+  .slrx-v-attio .at-hero-ctas .at-btn-ghost {
+    min-height: 36px;
+  }
+  .slrx-v-attio .at-hero-copy::before {
+    inset-inline: -18px;
+  }
+  .slrx-v-attio .at-cta-actions .at-btn {
+    flex: 1 1 100%;
+  }
+}
+
+.slrx-v-attio .at-hero-badge-tag {
+  white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .slrx-v-attio .at-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phone: a compact product shot instead of the full three-pane workspace */
+@media (max-width: 680px) {
+  .slrx-v-attio .at-announce-inner > span:not(.at-pill) {
+    display: none;
+  }
+  .slrx-v-attio .at-hero-badge {
+    font-size: 12px;
+    text-align: left;
+  }
+  .slrx-v-attio .at-ws-sidebar,
+  .slrx-v-attio .at-ws-url,
+  .slrx-v-attio .at-ws-filter-label {
+    display: none;
+  }
+  .slrx-v-attio .at-ws-sample-tag {
+    display: inline;
+  }
+  .slrx-v-attio .at-ws-table :is(th, td):nth-child(3),
+  .slrx-v-attio .at-ws-table :is(th, td):nth-child(4),
+  .slrx-v-attio .at-ws-table :is(th, td):nth-child(5) {
+    display: none;
+  }
+  .slrx-v-attio .at-ws-table {
+    min-width: 0;
+    width: 100%;
+  }
+  .slrx-v-attio .at-ws-table :is(th, td) {
+    padding-inline: 12px 6px;
+  }
+  .slrx-v-attio .at-ws-toolbar {
+    flex-wrap: nowrap;
+    padding: 10px 12px;
+  }
+  .slrx-v-attio .at-insp-timeline {
+    display: none;
+  }
+  .slrx-v-attio .at-wb-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slrx-v-attio .at-wb-tab {
+    padding: 12px;
+  }
+  .slrx-v-attio .at-wb-tab p {
+    display: none;
+  }
+  .slrx-v-attio .at-wb-tab strong {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .slrx-v-attio .at-wb-stage {
+    padding: 12px;
+  }
+  .slrx-v-attio .at-wb-mini-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .slrx-v-attio .at-wb-mini-row > div:first-child {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .slrx-v-attio .at-footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .slrx-v-attio .at-footer-brand {
+    grid-column: 1 / -1;
+  }
+}

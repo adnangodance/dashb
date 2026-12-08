@@ -18,6 +18,26 @@ import { ParadigmLanding } from "./ParadigmLanding";
 import { BayeslineLanding } from "./BayeslineLanding";
 import { InterfereLanding } from "./InterfereLanding";
 import { PylonLanding } from "./PylonLanding";
+import { CalLanding } from "./CalLanding";
+import { AirtableLanding } from "./AirtableLanding";
+import { AirsheetLanding } from "./AirsheetLanding";
+import { IssuesLanding } from "./IssuesLanding";
+import { PrismLanding } from "./PrismLanding";
+import { AmieLanding } from "./AmieLanding";
+import { DockyardLanding } from "./DockyardLanding";
+import { ClearglassLanding } from "./ClearglassLanding";
+import { MercuryLanding } from "./MercuryLanding";
+import { AttioLanding } from "./AttioLanding";
+import { RampLanding } from "./RampLanding";
+import { LinearLanding } from "./LinearLanding";
+import { VercelLanding } from "./VercelLanding";
+import { RaycastLanding } from "./RaycastLanding";
+import { RetoolLanding } from "./RetoolLanding";
+import { ZapierLanding } from "./ZapierLanding";
+import { RenderLanding } from "./RenderLanding";
+import { AsanaLanding } from "./AsanaLanding";
+import { NeonLanding } from "./NeonLanding";
+import { NotionLanding } from "./NotionLanding";
 import { ScrollableTabs } from "../responsive-ui";
 
 import { LandingPartners, LandingCoverage, useLandingCarousel, partnerCount } from "./LandingInteractions";
@@ -27,6 +47,14 @@ import "./LandingSharp.css";
 import "./LandingStripe.css";
 import "./LandingHeadroom.css";
 import "./LandingPylon.css";
+import "./LandingCal.css";
+import "./LandingAttio.css";
+import "./LandingVercel.css";
+import "./LandingAirtable.css";
+import "./LandingRetool.css";
+import "./LandingZapier.css";
+import "./LandingAsana.css";
+import "./LandingNotion.css";
 
 type Props = { onLoginClick: () => void; onRegisterClick: () => void; onRequestDemoClick: () => void; onCatalogClick: () => void; onSalesClick: () => void };
 
@@ -60,6 +88,26 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
   const isBayesline = version === "bayesline";
   const isInterfere = version === "interfere";
   const isPylon = version === "pylon";
+  const isCal = version === "cal";
+  const isAirtable = version === "airtable";
+  const isAirsheet = version === "airsheet";
+  const isIssues = version === "issues";
+  const isPrism = version === "prism";
+  const isAmie = version === "amie";
+  const isDockyard = version === "dockyard";
+  const isClearglass = version === "clearglass";
+  const isMercury = version === "mercury";
+  const isAttio = version === "attio";
+  const isRamp = version === "ramp";
+  const isLinear = version === "linear";
+  const isVercel = version === "vercel";
+  const isRaycast = version === "raycast";
+  const isRetool = version === "retool";
+  const isZapier = version === "zapier";
+  const isRender = version === "render";
+  const isAsana = version === "asana";
+  const isNotion = version === "notion";
+  const isNeon = version === "neon";
   const [showMobileCta, setShowMobileCta] = useState(false);
   useEffect(() => {
     const hero = pageRef.current?.querySelector("#hero");
@@ -93,8 +141,8 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
   }
 
   return (
-    <main ref={pageRef} className={`slrx-landing slrx-sharp${version === "stripe" ? " slrx-v-stripe" : ""}${isOna ? " slrx-v-ona" : ""}${isMint ? " slrx-v-mint" : ""}${isHoplite ? " slrx-v-hoplite" : ""}${isAccessGrid ? " slrx-v-accessgrid" : ""}${isHeadroom ? " slrx-v-headroom" : ""}${isParadigm ? " slrx-v-paradigm" : ""}${isBayesline ? " slrx-v-bayesline" : ""}${isInterfere ? " slrx-v-interfere" : ""}${isPylon ? " slrx-v-pylon" : ""}`} data-version={version} onClick={handleLinkClick}>
-      {isPylon ? <PylonLanding version={version} onVersionChange={setVersion} /> : isInterfere ? <InterfereLanding version={version} onVersionChange={setVersion} /> : isBayesline ? <BayeslineLanding version={version} onVersionChange={setVersion} /> : isParadigm ? <ParadigmLanding version={version} onVersionChange={setVersion} /> : isHeadroom ? <HeadroomLanding version={version} onVersionChange={setVersion} /> : isOna ? <OnaLanding version={version} onVersionChange={setVersion} /> : isMint ? <MintLanding version={version} onVersionChange={setVersion} /> : isHoplite ? <HopliteLanding version={version} onVersionChange={setVersion} /> : isAccessGrid ? <AccessGridLanding version={version} onVersionChange={setVersion} /> : <>
+    <main ref={pageRef} className={`slrx-landing slrx-sharp${isAmie ? " slrx-v-amie" : ""}${version === "stripe" ? " slrx-v-stripe" : ""}${isOna ? " slrx-v-ona" : ""}${isMint ? " slrx-v-mint" : ""}${isHoplite ? " slrx-v-hoplite" : ""}${isAccessGrid ? " slrx-v-accessgrid" : ""}${isHeadroom ? " slrx-v-headroom" : ""}${isParadigm ? " slrx-v-paradigm" : ""}${isBayesline ? " slrx-v-bayesline" : ""}${isInterfere ? " slrx-v-interfere" : ""}${isPylon ? " slrx-v-pylon" : ""}${isCal ? " slrx-v-cal" : ""}${isAirtable ? " slrx-v-airtable" : ""}${isAirsheet ? " slrx-v-airsheet" : ""}${isIssues ? " slrx-v-issues" : ""}${isPrism ? " slrx-v-prism" : ""}${isDockyard ? " slrx-v-dockyard" : ""}${isClearglass ? " slrx-v-clearglass" : ""}${isMercury ? " slrx-v-mercury" : ""}${isAttio ? " slrx-v-attio" : ""}${isRamp ? " slrx-v-ramp" : ""}${isLinear ? " slrx-v-linear" : ""}${isVercel ? " slrx-v-vercel" : ""}${isRaycast ? " slrx-v-raycast" : ""}${isRetool ? " slrx-v-retool" : ""}${isZapier ? " slrx-v-zapier" : ""}${isRender ? " slrx-v-render" : ""}${isAsana ? " slrx-v-asana" : ""}${isNotion ? " slrx-v-notion" : ""}${isNeon ? " slrx-v-neon" : ""}`} data-version={version} onClick={handleLinkClick}>
+      {isAmie ? <AmieLanding version={version} onVersionChange={setVersion} /> : isNeon ? <NeonLanding version={version} onVersionChange={setVersion} /> : isNotion ? <NotionLanding version={version} onVersionChange={setVersion} /> : isAsana ? <AsanaLanding version={version} onVersionChange={setVersion} /> : isZapier ? <ZapierLanding version={version} onVersionChange={setVersion} /> : isRender ? <RenderLanding version={version} onVersionChange={setVersion} /> : isClearglass ? <ClearglassLanding version={version} onVersionChange={setVersion} /> : isDockyard ? <DockyardLanding version={version} onVersionChange={setVersion} /> : isPrism ? <PrismLanding version={version} onVersionChange={setVersion} /> : isIssues ? <IssuesLanding version={version} onVersionChange={setVersion} /> : isAirsheet ? <AirsheetLanding version={version} onVersionChange={setVersion} /> : isRetool ? <RetoolLanding version={version} onVersionChange={setVersion} /> : isAirtable ? <AirtableLanding version={version} onVersionChange={setVersion} /> : isRaycast ? <RaycastLanding version={version} onVersionChange={setVersion} /> : isVercel ? <VercelLanding version={version} onVersionChange={setVersion} /> : isLinear ? <LinearLanding version={version} onVersionChange={setVersion} /> : isRamp ? <RampLanding version={version} onVersionChange={setVersion} /> : isAttio ? <AttioLanding version={version} onVersionChange={setVersion} /> : isMercury ? <MercuryLanding version={version} onVersionChange={setVersion} /> : isCal ? <CalLanding version={version} onVersionChange={setVersion} /> : isPylon ? <PylonLanding version={version} onVersionChange={setVersion} /> : isInterfere ? <InterfereLanding version={version} onVersionChange={setVersion} /> : isBayesline ? <BayeslineLanding version={version} onVersionChange={setVersion} /> : isParadigm ? <ParadigmLanding version={version} onVersionChange={setVersion} /> : isHeadroom ? <HeadroomLanding version={version} onVersionChange={setVersion} /> : isOna ? <OnaLanding version={version} onVersionChange={setVersion} /> : isMint ? <MintLanding version={version} onVersionChange={setVersion} /> : isHoplite ? <HopliteLanding version={version} onVersionChange={setVersion} /> : isAccessGrid ? <AccessGridLanding version={version} onVersionChange={setVersion} /> : <>
       <div className="slrx-landing-intro slrx-landing-intro-centered">
         <LandingHero version={version} onVersionChange={setVersion} onNavigate={href => {
           const actions: Record<string, () => void> = { "?view=login": onLoginClick, "?view=register": onRegisterClick, "?view=request-demo": onRequestDemoClick, "?view=sales": onSalesClick };
@@ -541,7 +589,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
         <FooterWordmark />
       </footer>
       </>}
-      {showMobileCta && <div className="slrx-mobile-cta"><a href="?view=register">Get started</a><a href="?view=request-demo">Request a demo</a></div>}
+      {showMobileCta && !isZapier && <div className="slrx-mobile-cta"><a href="?view=register">Get started</a><a href="?view=request-demo">Request a demo</a></div>}
     </main>
   );
 }
