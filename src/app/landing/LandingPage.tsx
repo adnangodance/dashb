@@ -24,8 +24,10 @@ import { AirsheetLanding } from "./AirsheetLanding";
 import { IssuesLanding } from "./IssuesLanding";
 import { PrismLanding } from "./PrismLanding";
 import { AmieLanding } from "./AmieLanding";
+import { ClerkLanding } from "./ClerkLanding";
 import { DockyardLanding } from "./DockyardLanding";
 import { ClearglassLanding } from "./ClearglassLanding";
+import { OnadotLanding } from "./OnadotLanding";
 import { MercuryLanding } from "./MercuryLanding";
 import { AttioLanding } from "./AttioLanding";
 import { RampLanding } from "./RampLanding";
@@ -35,6 +37,32 @@ import { RaycastLanding } from "./RaycastLanding";
 import { RetoolLanding } from "./RetoolLanding";
 import { ZapierLanding } from "./ZapierLanding";
 import { RenderLanding } from "./RenderLanding";
+import { PageloopLanding } from "./PageloopLanding";
+import { StriveLanding } from "./StriveLanding";
+import { EmpowerLanding } from "./EmpowerLanding";
+import { AmazonRxLanding } from "./AmazonRxLanding";
+import { VzeroLanding } from "./VzeroLanding";
+import { BoltLanding } from "./BoltLanding";
+import { SunoLanding } from "./SunoLanding";
+import { HingeLanding } from "./HingeLanding";
+import { DoximityLanding } from "./DoximityLanding";
+import { DecagonLanding } from "./DecagonLanding";
+import { GleanLanding } from "./GleanLanding";
+import { LangchainLanding } from "./LangchainLanding";
+import { PineconeLanding } from "./PineconeLanding";
+import { LoopsLanding } from "./LoopsLanding";
+import { VantaLanding } from "./VantaLanding";
+import { ZedLanding } from "./ZedLanding";
+import { TursoLanding } from "./TursoLanding";
+import { PrismaLanding } from "./PrismaLanding";
+import { PaddleLanding } from "./PaddleLanding";
+import { DenoLanding } from "./DenoLanding";
+import { GithubLanding } from "./GithubLanding";
+import { ClayLanding } from "./ClayLanding";
+import { WiseLanding } from "./WiseLanding";
+import { SuperhumanLanding } from "./SuperhumanLanding";
+import { NurxLanding } from "./NurxLanding";
+import { HealthGorillaLanding } from "./HealthGorillaLanding";
 import { AsanaLanding } from "./AsanaLanding";
 import { NeonLanding } from "./NeonLanding";
 import { NotionLanding } from "./NotionLanding";
@@ -94,8 +122,10 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
   const isIssues = version === "issues";
   const isPrism = version === "prism";
   const isAmie = version === "amie";
+  const isClerk = version === "clerk";
   const isDockyard = version === "dockyard";
   const isClearglass = version === "clearglass";
+  const isOnadot = version === "onadot";
   const isMercury = version === "mercury";
   const isAttio = version === "attio";
   const isRamp = version === "ramp";
@@ -105,6 +135,32 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
   const isRetool = version === "retool";
   const isZapier = version === "zapier";
   const isRender = version === "render";
+  const isPageloop = version === "pageloop";
+  const isStrive = version === "strive";
+  const isEmpower = version === "empower";
+  const isAmazonRx = version === "amazonrx";
+  const isVzero = version === "vzero";
+  const isBolt = version === "bolt";
+  const isSuno = version === "suno";
+  const isHinge = version === "hinge";
+  const isDoximity = version === "doximity";
+  const isDecagon = version === "decagon";
+  const isGlean = version === "glean";
+  const isLangchain = version === "langchain";
+  const isPinecone = version === "pinecone";
+  const isLoops = version === "loops";
+  const isVanta = version === "vanta";
+  const isZed = version === "zed";
+  const isTurso = version === "turso";
+  const isPrisma = version === "prisma";
+  const isPaddle = version === "paddle";
+  const isDeno = version === "deno";
+  const isGithub = version === "github";
+  const isClay = version === "clay";
+  const isWise = version === "wise";
+  const isSuperhuman = version === "superhuman";
+  const isNurx = version === "nurx";
+  const isHealthGorilla = version === "healthgorilla";
   const isAsana = version === "asana";
   const isNotion = version === "notion";
   const isNeon = version === "neon";
@@ -141,8 +197,8 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
   }
 
   return (
-    <main ref={pageRef} className={`slrx-landing slrx-sharp${isAmie ? " slrx-v-amie" : ""}${version === "stripe" ? " slrx-v-stripe" : ""}${isOna ? " slrx-v-ona" : ""}${isMint ? " slrx-v-mint" : ""}${isHoplite ? " slrx-v-hoplite" : ""}${isAccessGrid ? " slrx-v-accessgrid" : ""}${isHeadroom ? " slrx-v-headroom" : ""}${isParadigm ? " slrx-v-paradigm" : ""}${isBayesline ? " slrx-v-bayesline" : ""}${isInterfere ? " slrx-v-interfere" : ""}${isPylon ? " slrx-v-pylon" : ""}${isCal ? " slrx-v-cal" : ""}${isAirtable ? " slrx-v-airtable" : ""}${isAirsheet ? " slrx-v-airsheet" : ""}${isIssues ? " slrx-v-issues" : ""}${isPrism ? " slrx-v-prism" : ""}${isDockyard ? " slrx-v-dockyard" : ""}${isClearglass ? " slrx-v-clearglass" : ""}${isMercury ? " slrx-v-mercury" : ""}${isAttio ? " slrx-v-attio" : ""}${isRamp ? " slrx-v-ramp" : ""}${isLinear ? " slrx-v-linear" : ""}${isVercel ? " slrx-v-vercel" : ""}${isRaycast ? " slrx-v-raycast" : ""}${isRetool ? " slrx-v-retool" : ""}${isZapier ? " slrx-v-zapier" : ""}${isRender ? " slrx-v-render" : ""}${isAsana ? " slrx-v-asana" : ""}${isNotion ? " slrx-v-notion" : ""}${isNeon ? " slrx-v-neon" : ""}`} data-version={version} onClick={handleLinkClick}>
-      {isAmie ? <AmieLanding version={version} onVersionChange={setVersion} /> : isNeon ? <NeonLanding version={version} onVersionChange={setVersion} /> : isNotion ? <NotionLanding version={version} onVersionChange={setVersion} /> : isAsana ? <AsanaLanding version={version} onVersionChange={setVersion} /> : isZapier ? <ZapierLanding version={version} onVersionChange={setVersion} /> : isRender ? <RenderLanding version={version} onVersionChange={setVersion} /> : isClearglass ? <ClearglassLanding version={version} onVersionChange={setVersion} /> : isDockyard ? <DockyardLanding version={version} onVersionChange={setVersion} /> : isPrism ? <PrismLanding version={version} onVersionChange={setVersion} /> : isIssues ? <IssuesLanding version={version} onVersionChange={setVersion} /> : isAirsheet ? <AirsheetLanding version={version} onVersionChange={setVersion} /> : isRetool ? <RetoolLanding version={version} onVersionChange={setVersion} /> : isAirtable ? <AirtableLanding version={version} onVersionChange={setVersion} /> : isRaycast ? <RaycastLanding version={version} onVersionChange={setVersion} /> : isVercel ? <VercelLanding version={version} onVersionChange={setVersion} /> : isLinear ? <LinearLanding version={version} onVersionChange={setVersion} /> : isRamp ? <RampLanding version={version} onVersionChange={setVersion} /> : isAttio ? <AttioLanding version={version} onVersionChange={setVersion} /> : isMercury ? <MercuryLanding version={version} onVersionChange={setVersion} /> : isCal ? <CalLanding version={version} onVersionChange={setVersion} /> : isPylon ? <PylonLanding version={version} onVersionChange={setVersion} /> : isInterfere ? <InterfereLanding version={version} onVersionChange={setVersion} /> : isBayesline ? <BayeslineLanding version={version} onVersionChange={setVersion} /> : isParadigm ? <ParadigmLanding version={version} onVersionChange={setVersion} /> : isHeadroom ? <HeadroomLanding version={version} onVersionChange={setVersion} /> : isOna ? <OnaLanding version={version} onVersionChange={setVersion} /> : isMint ? <MintLanding version={version} onVersionChange={setVersion} /> : isHoplite ? <HopliteLanding version={version} onVersionChange={setVersion} /> : isAccessGrid ? <AccessGridLanding version={version} onVersionChange={setVersion} /> : <>
+    <main ref={pageRef} className={`slrx-landing slrx-sharp${isStrive ? " slrx-v-strive" : ""}${isEmpower ? " slrx-v-empower" : ""}${isAmazonRx ? " slrx-v-amazonrx" : ""}${isVzero ? " slrx-v-vzero" : ""}${isBolt ? " slrx-v-bolt" : ""}${isSuno ? " slrx-v-suno" : ""}${isHinge ? " slrx-v-hinge" : ""}${isDoximity ? " slrx-v-doximity" : ""}${isDecagon ? " slrx-v-decagon" : ""}${isGlean ? " slrx-v-glean" : ""}${isLangchain ? " slrx-v-langchain" : ""}${isPinecone ? " slrx-v-pinecone" : ""}${isLoops ? " slrx-v-loops" : ""}${isVanta ? " slrx-v-vanta" : ""}${isZed ? " slrx-v-zed" : ""}${isTurso ? " slrx-v-turso" : ""}${isPrisma ? " slrx-v-prisma" : ""}${isPaddle ? " slrx-v-paddle" : ""}${isDeno ? " slrx-v-deno" : ""}${isGithub ? " slrx-v-github" : ""}${isClay ? " slrx-v-clay" : ""}${isWise ? " slrx-v-wise" : ""}${isSuperhuman ? " slrx-v-superhuman" : ""}${isNurx ? " slrx-v-nurx" : ""}${isHealthGorilla ? " slrx-v-healthgorilla" : ""}${isAmie ? " slrx-v-amie" : ""}${isClerk ? " slrx-v-clerk" : ""}${version === "stripe" ? " slrx-v-stripe" : ""}${isOna ? " slrx-v-ona" : ""}${isMint ? " slrx-v-mint" : ""}${isHoplite ? " slrx-v-hoplite" : ""}${isAccessGrid ? " slrx-v-accessgrid" : ""}${isHeadroom ? " slrx-v-headroom" : ""}${isParadigm ? " slrx-v-paradigm" : ""}${isBayesline ? " slrx-v-bayesline" : ""}${isInterfere ? " slrx-v-interfere" : ""}${isPylon ? " slrx-v-pylon" : ""}${isCal ? " slrx-v-cal" : ""}${isAirtable ? " slrx-v-airtable" : ""}${isAirsheet ? " slrx-v-airsheet" : ""}${isIssues ? " slrx-v-issues" : ""}${isPrism ? " slrx-v-prism" : ""}${isDockyard ? " slrx-v-dockyard" : ""}${isClearglass ? " slrx-v-clearglass" : ""}${isOnadot ? " slrx-v-onadot" : ""}${isMercury ? " slrx-v-mercury" : ""}${isAttio ? " slrx-v-attio" : ""}${isRamp ? " slrx-v-ramp" : ""}${isLinear ? " slrx-v-linear" : ""}${isVercel ? " slrx-v-vercel" : ""}${isRaycast ? " slrx-v-raycast" : ""}${isRetool ? " slrx-v-retool" : ""}${isZapier ? " slrx-v-zapier" : ""}${isRender ? " slrx-v-render" : ""}${isPageloop ? " slrx-v-pageloop" : ""}${isAsana ? " slrx-v-asana" : ""}${isNotion ? " slrx-v-notion" : ""}${isNeon ? " slrx-v-neon" : ""}`} data-version={version} onClick={handleLinkClick}>
+      {isHealthGorilla ? <HealthGorillaLanding version={version} onVersionChange={setVersion} /> : isNurx ? <NurxLanding version={version} onVersionChange={setVersion} /> : isSuperhuman ? <SuperhumanLanding version={version} onVersionChange={setVersion} /> : isWise ? <WiseLanding version={version} onVersionChange={setVersion} /> : isClay ? <ClayLanding version={version} onVersionChange={setVersion} /> : isGithub ? <GithubLanding version={version} onVersionChange={setVersion} /> : isDeno ? <DenoLanding version={version} onVersionChange={setVersion} /> : isPaddle ? <PaddleLanding version={version} onVersionChange={setVersion} /> : isPrisma ? <PrismaLanding version={version} onVersionChange={setVersion} /> : isTurso ? <TursoLanding version={version} onVersionChange={setVersion} /> : isZed ? <ZedLanding version={version} onVersionChange={setVersion} /> : isVanta ? <VantaLanding version={version} onVersionChange={setVersion} /> : isLoops ? <LoopsLanding version={version} onVersionChange={setVersion} /> : isPinecone ? <PineconeLanding version={version} onVersionChange={setVersion} /> : isLangchain ? <LangchainLanding version={version} onVersionChange={setVersion} /> : isGlean ? <GleanLanding version={version} onVersionChange={setVersion} /> : isDecagon ? <DecagonLanding version={version} onVersionChange={setVersion} /> : isDoximity ? <DoximityLanding version={version} onVersionChange={setVersion} /> : isHinge ? <HingeLanding version={version} onVersionChange={setVersion} /> : isSuno ? <SunoLanding version={version} onVersionChange={setVersion} /> : isBolt ? <BoltLanding version={version} onVersionChange={setVersion} /> : isVzero ? <VzeroLanding version={version} onVersionChange={setVersion} /> : isAmazonRx ? <AmazonRxLanding version={version} onVersionChange={setVersion} /> : isEmpower ? <EmpowerLanding version={version} onVersionChange={setVersion} /> : isStrive ? <StriveLanding version={version} onVersionChange={setVersion} /> : isPageloop ? <PageloopLanding version={version} onVersionChange={setVersion} /> : isClerk ? <ClerkLanding version={version} onVersionChange={setVersion} /> : isAmie ? <AmieLanding version={version} onVersionChange={setVersion} /> : isNeon ? <NeonLanding version={version} onVersionChange={setVersion} /> : isNotion ? <NotionLanding version={version} onVersionChange={setVersion} /> : isAsana ? <AsanaLanding version={version} onVersionChange={setVersion} /> : isZapier ? <ZapierLanding version={version} onVersionChange={setVersion} /> : isRender ? <RenderLanding version={version} onVersionChange={setVersion} /> : isOnadot ? <OnadotLanding version={version} onVersionChange={setVersion} /> : isClearglass ? <ClearglassLanding version={version} onVersionChange={setVersion} /> : isDockyard ? <DockyardLanding version={version} onVersionChange={setVersion} /> : isPrism ? <PrismLanding version={version} onVersionChange={setVersion} /> : isIssues ? <IssuesLanding version={version} onVersionChange={setVersion} /> : isAirsheet ? <AirsheetLanding version={version} onVersionChange={setVersion} /> : isRetool ? <RetoolLanding version={version} onVersionChange={setVersion} /> : isAirtable ? <AirtableLanding version={version} onVersionChange={setVersion} /> : isRaycast ? <RaycastLanding version={version} onVersionChange={setVersion} /> : isVercel ? <VercelLanding version={version} onVersionChange={setVersion} /> : isLinear ? <LinearLanding version={version} onVersionChange={setVersion} /> : isRamp ? <RampLanding version={version} onVersionChange={setVersion} /> : isAttio ? <AttioLanding version={version} onVersionChange={setVersion} /> : isMercury ? <MercuryLanding version={version} onVersionChange={setVersion} /> : isCal ? <CalLanding version={version} onVersionChange={setVersion} /> : isPylon ? <PylonLanding version={version} onVersionChange={setVersion} /> : isInterfere ? <InterfereLanding version={version} onVersionChange={setVersion} /> : isBayesline ? <BayeslineLanding version={version} onVersionChange={setVersion} /> : isParadigm ? <ParadigmLanding version={version} onVersionChange={setVersion} /> : isHeadroom ? <HeadroomLanding version={version} onVersionChange={setVersion} /> : isOna ? <OnaLanding version={version} onVersionChange={setVersion} /> : isMint ? <MintLanding version={version} onVersionChange={setVersion} /> : isHoplite ? <HopliteLanding version={version} onVersionChange={setVersion} /> : isAccessGrid ? <AccessGridLanding version={version} onVersionChange={setVersion} /> : <>
       <div className="slrx-landing-intro slrx-landing-intro-centered">
         <LandingHero version={version} onVersionChange={setVersion} onNavigate={href => {
           const actions: Record<string, () => void> = { "?view=login": onLoginClick, "?view=register": onRegisterClick, "?view=request-demo": onRequestDemoClick, "?view=sales": onSalesClick };
