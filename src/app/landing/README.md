@@ -173,3 +173,32 @@ Notes for whoever edits these next:
 - Mock-ups in several versions put real partner logos next to fictional orders, as the Ramp and Pageloop versions already did. v0, Bolt and the Amazon Pharmacy version use "Pharmacy A/B/C" instead.
 
 Versions 24 (`paradigm2`, the refined Paradigm take from an earlier batch), 27 (`sentry`), 28 (`temporal`), 29 (`calendly`), 30 (`olympia`), 32 (`datavant`), 34 (`railway`), 35 (`mistral`), 36 (`brex`), 38 (`monzo`), 39 (`navan`), 42 (`netlify`), 43 (`flyio`), 46 (`clickup`), 47 (`obsidian`), 48 (`mixpanel`), 49 (`amplitude`), 50 (`bun`), 51 (`astro`), 55 (`databricks`), 57 (`onepassword`), 59 (`customerio`), 63 (`sierra`), 65 (`penpot`), 66 (`notable`) and 68 (`maven`) were removed on 2026-12-08 at the user's request; the other versions keep their numbers, so the menu has gaps at those numbers.
+
+## Version 40 variants and the favorites menu (2026-12-09)
+
+Versions 40.1 to 40.5 (`clay1` to `clay5`) are variants of Version 40 (Clay style). Each has ten sections and no section design is shared between them or with Version 40.
+
+| Version | Id | Theme | Files |
+| --- | --- | --- | --- |
+| 40.1 | `clay1` | Bento grid | `Clay1Landing.tsx`, `LandingClay1.css` |
+| 40.2 | `clay2` | Storyline | `Clay2Landing.tsx`, `LandingClay2.css` |
+| 40.3 | `clay3` | Hands-on demos | `Clay3Landing.tsx`, `LandingClay3.css` |
+| 40.4 | `clay4` | Editorial | `Clay4Landing.tsx`, `LandingClay4.css` |
+| 40.5 | `clay5` | Product windows | `Clay5Landing.tsx`, `LandingClay5.css` |
+
+- `ClayKit.tsx` holds what Version 40 and its variants share: the copy, the clay shapes, the hills, the section heading and `ClayShell` (banner, header, footer).
+- A variant's `<main>` carries both `.slrx-v-clay` and `.slrx-v-clay<N>`, so `LandingClay.css` applies to it; its own rules are scoped to `.slrx-v-clay<N>` with classes prefixed `c<N>-`.
+- 40.2, 40.4 and 40.5 have no state map, so `#coverage` in those points at a facts section instead.
+
+"Add favorite versions" is the star button beside the Version menu (`FavoriteVersionsMenu` in `LandingVersions.tsx`). Favorites are kept in `localStorage` under `scriptlinkrx-landing-favorites`, in this browser only.
+
+**Versions 60.1–60.6 — Pinecone variants (`pine1` … `pine6`):** six variants of Version 60 built on December 9, 2026, each with ten sections of its own, all in the Version 60 style. `PineconeKit.tsx` holds the shared shell (Version 60's header and footer, with a `nav` prop), building blocks, reusable visuals and data, copied from `PineconeLanding.tsx` (which is unchanged). Each variant is `Pine<N>Landing.tsx` + `LandingPine<N>.css`, classes prefixed `p<N>-`, scoped to `.slrx-v-pine<N>`; `<main>` also carries `.slrx-v-pinecone` so `LandingPinecone.css` applies. Sample orders that are signed, paid or tracked in a mock-up use a non-controlled product (Sermorelin), because controlled substances are sent from the prescriber's own e-prescribing software; mock-ups show no strengths, doses or prices.
+
+- **60.1 Guided tour (`pine1`):** the product screen by screen — hero tour window, patient, catalog, pharmacy choice, sign, pay, track, records, coverage, closing.
+- **60.2 Before and after (`pine2`):** old way against one login — split hero, the old way for one order, the same order on ScriptLinkRx, the numbers, what changes for the team, what does not change, two kinds of order, after the order, switching, closing.
+- **60.3 By role (`pine3`):** hero with five roles, practice types, prescriber, front desk, owner, patient, pharmacy, where ScriptLinkRx sits, catalog and coverage, closing.
+- **60.4 Network and compliance (`pine4`):** network hero, directory and state map, state licensing, 503A and 503B, who answers for what, what ScriptLinkRx is not, sign-off and controlled substances, records, LegitScript and fine print, closing.
+- **60.5 One order, end to end (`pine5`):** one sample order (ORD-4212) followed with a sticky route rail — hero, need, find, pharmacy, sign, pay, compounding, tracking, follow-up, closing.
+- **60.6 Answers first (`pine6`):** ten buyer questions with a sticky index — what it is, who it is for, what can be ordered, where it ships, how an order works, who pays, who is responsible, 503A vs 503B, audit records, how to start.
+
+**Version 76 — bem (`bem`):** `BemLanding.tsx` and `LandingBem.css` (classes prefixed `bm-`, scoped to `.slrx-v-bem`) take the look and motion of https://bem.ai/ as read on December 9, 2026, and add product-explaining sections that site does not have. Tokens: ink `#0b0e14`, paper `#f7f8f9`, signal blue `#2f6df6` / `#1f56d6`, hairline rules, 2px corners, 12px mono labels, twelve-column section openers (Geist and Geist Mono stand in for bem's typeface). Effects: a flickering cell matrix that turns blue under the pointer, squares travelling along lanes, text resolving from scrambled glyphs, rise-in on scroll, converging lines. Nothing of bem's own (name, copy, artwork, logos) is used. Sections: header; hero (matrix, lanes, order record, patient-state chips); network with the four figures; one login / one workflow / one platform; 17 logins against 1 (added); five steps; coverage tile map with a state-filtered catalog, prices masked (added); sign-and-pay demo, nothing is sent (added); one order followed to delivery (added); 503A against 503B (added); five specialties; who does what with audit records (added); FAQ (added); closing and footer. Sample orders use Sermorelin; no strengths, doses, prices or testimonials. Open via the Version menu or `?view=landing&landing-version=bem`.
