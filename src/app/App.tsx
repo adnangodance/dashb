@@ -11798,42 +11798,57 @@ function SingleSignOnPage({ onBackToLogin }: { onBackToLogin: () => void }) {
     onBackToLogin();
   }
 
+  const mono = "font-['ScriptLink_Geist_Mono',ui-monospace,monospace]";
   return (
-    <main className="public-form-page relative min-h-screen overflow-hidden bg-white font-['Inter',sans-serif] text-[#1a1a1a]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_50%_0%,rgba(197,216,83,0.28),rgba(217,251,244,0.26)_32%,rgba(255,255,255,0)_72%)]" />
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[620px] flex-col items-center px-6 pt-7">
-        <button type="button" onClick={onBackToLogin} className="flex cursor-pointer items-center gap-2.5">
-          <img decoding="async" src={scriptlinkrxLogo} alt="ScriptLinkRx" className="h-[30px] w-9 object-contain" />
-          <span className="font-['Poppins',sans-serif] text-[18px] font-semibold uppercase tracking-wide text-[#183229]">
-            S<span className="lowercase">CRIPTLINKrx</span>
-          </span>
+    <main className="public-form-page relative flex min-h-screen flex-col bg-[#eceff6] font-['ScriptLink_Landing_Inter_Display','Inter',sans-serif] text-[#05070f]">
+      {/* Same system as the login and register pages and the landing page's Current design. */}
+      <header className="mx-3 mt-3 flex h-16 items-center justify-between border border-[#dce2f2] bg-white px-5 sm:px-8">
+        <button type="button" onClick={onBackToLogin} className="flex min-h-[42px] cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-70" aria-label="Back to login">
+          <img decoding="async" src={scriptlinkrxMark} alt="" className="h-[22px] w-auto object-contain" /><span className="text-[19px] font-medium tracking-[-0.04em] text-[#05070f]">Scriptlinkrx</span>
         </button>
+        <button type="button" onClick={onBackToLogin} className={`cursor-pointer ${mono} text-[12px] uppercase tracking-[0.03em] text-[#636c84] transition-colors hover:text-[#3f5efb]`}>
+          ← Back to login
+        </button>
+      </header>
 
-        <section className="mt-12 sm:mt-[110px] w-full max-w-[430px] text-center">
-          <h1 className="text-[clamp(32px,7vw,48px)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#1a1a1a]">
-            Single sign-on
+      <div className="relative flex flex-1 items-start justify-center px-3 py-10 sm:items-center sm:py-14">
+        <section className="w-full max-w-[520px] border border-[#dce2f2] bg-white px-6 py-9 text-left sm:px-10 sm:py-11">
+          <p className={`mb-6 w-fit min-w-[138px] bg-[#05070f] px-2 py-1 ${mono} text-[12px] uppercase leading-[1.3] tracking-[0.03em] text-white`}>
+            <span className="opacity-70">:: </span>Single sign-on
+          </p>
+          <h1 className="text-[clamp(34px,7vw,46px)] font-normal leading-[1.05] tracking-[-0.045em] text-[#05070f]">
+            Log in without<span className="block text-[#636c84]">a password.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[340px] text-[15px] leading-6 text-[#1a1a1a]">
+          <p className="mt-4 max-w-[400px] text-[15px] leading-[1.5] text-[#3c4358]">
             Get a single sign-on link sent to your email to log in without a password.
           </p>
 
-          <form onSubmit={submitSingleSignOn} className="mt-8">
+          <form onSubmit={submitSingleSignOn} className="mt-8 border-t border-[#dce2f2] pt-7">
             <label className="block text-left">
-              <span className="text-[13px] font-medium text-[#1a1a1a]">Email address</span>
+              <span className={`${mono} text-[11px] uppercase tracking-[0.05em] text-[#636c84]`}>Email address</span>
               <input {...inputMetadata("Email address")}
                 type="email"
-                className="mt-2 h-[52px] w-full rounded-[8px] border border-[#1a1a1a] bg-white px-4 text-[13px] font-medium text-[#1a1a1a] outline-none placeholder:text-[#6f7782] focus:border-[#183229]"
+                className="mt-2 h-[50px] w-full rounded-none border border-[#c3cde6] bg-white px-4 text-[14px] text-[#05070f] outline-none placeholder:text-[#636c84] focus:border-[#3f5efb]"
                 placeholder="info@mail.com"
               />
             </label>
-            <button type="submit" className="mt-3 flex h-[46px] w-full items-center justify-center rounded-[999px] bg-[#1a1a1a] text-[13px] font-semibold text-white transition-colors hover:bg-[#183229]">
+            <button type="submit" className="mt-4 flex h-[50px] w-full items-center justify-center rounded-none bg-[#0d1251] text-[14px] font-medium text-white transition-colors hover:bg-[#3f5efb]">
               Send Single Sign-On Link
             </button>
           </form>
 
-          <button type="button" onClick={onBackToLogin} className="mt-8 cursor-pointer text-[12px] font-semibold text-[#1a1a1a] underline underline-offset-4 hover:text-[#183229]">
-            Back to Login
-          </button>
+          <ol className={`mt-8 grid grid-cols-3 border border-[#dce2f2] ${mono} text-[11px] uppercase leading-[1.4] tracking-[0.03em] text-[#05070f]`}>
+            {["Enter your email", "Open the link", "You are logged in"].map((step, index) => <li key={step} className={`bg-[#eff2fb] px-3 py-3 ${index ? "border-l border-[#dce2f2]" : ""}`}>
+              <span className="block text-[#636c84]">0{index + 1}</span>{step}
+            </li>)}
+          </ol>
+
+          <p className="mt-7 text-[14px] text-[#3c4358]">
+            Prefer your password?{" "}
+            <button type="button" onClick={onBackToLogin} className="cursor-pointer font-medium text-[#05070f] underline decoration-[#c3cde6] underline-offset-4 transition-colors hover:text-[#3f5efb] hover:decoration-[#3f5efb]">
+              Back to Login
+            </button>
+          </p>
         </section>
       </div>
     </main>
@@ -11846,83 +11861,89 @@ function RegisterPage({ onBackToLogin }: { onBackToLogin: () => void }) {
     onBackToLogin();
   }
 
-  const inputClass = "mt-2 h-[52px] w-full rounded-[8px] border border-[#1a1a1a] bg-white px-4 text-[13px] font-medium text-[#1a1a1a] outline-none placeholder:text-[#6f7782] focus:border-[#183229]";
+  const inputClass = "mt-2 h-[50px] w-full rounded-none border border-[#c3cde6] bg-white px-4 text-[14px] text-[#05070f] outline-none placeholder:text-[#636c84] focus:border-[#3f5efb]";
   const selectClass = `${inputClass} appearance-none pr-10`;
 
   return (
-    <main className="public-form-page relative min-h-screen overflow-hidden bg-white font-['Inter',sans-serif] text-[#1a1a1a]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_50%_0%,rgba(197,216,83,0.28),rgba(217,251,244,0.26)_32%,rgba(255,255,255,0)_72%)]" />
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[620px] flex-col items-center px-6 pt-7">
-        <button type="button" onClick={onBackToLogin} className="flex cursor-pointer items-center gap-2.5">
-          <img decoding="async" src={scriptlinkrxLogo} alt="ScriptLinkRx" className="h-[30px] w-9 object-contain" />
-          <span className="font-['Poppins',sans-serif] text-[18px] font-semibold uppercase tracking-wide text-[#183229]">
-            S<span className="lowercase">CRIPTLINKrx</span>
-          </span>
+    <main className="public-form-page relative flex min-h-screen flex-col bg-[#eceff6] font-['ScriptLink_Landing_Inter_Display','Inter',sans-serif] text-[#05070f]">
+      {/* Same system as the login page and the landing page's Current design. */}
+      <header className="mx-3 mt-3 flex h-16 items-center justify-between border border-[#dce2f2] bg-white px-5 sm:px-8">
+        <button type="button" onClick={onBackToLogin} className="flex min-h-[42px] cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-70" aria-label="Back to login">
+          <img decoding="async" src={scriptlinkrxMark} alt="" className="h-[22px] w-auto object-contain" /><span className="text-[19px] font-medium tracking-[-0.04em] text-[#05070f]">Scriptlinkrx</span>
         </button>
+        <button type="button" onClick={onBackToLogin} className="cursor-pointer font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[12px] uppercase tracking-[0.03em] text-[#636c84] transition-colors hover:text-[#3f5efb]">
+          ← Back to login
+        </button>
+      </header>
 
-        <section className="mt-12 sm:mt-[88px] w-full max-w-[520px] text-center">
-          <h1 className="text-[clamp(32px,7vw,48px)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#1a1a1a]">
+      <div className="relative flex flex-1 items-start justify-center px-3 py-10 sm:py-14">
+        <section className="w-full max-w-[640px] border border-[#dce2f2] bg-white px-6 py-9 text-left sm:px-10 sm:py-11">
+          <p className="mb-6 w-fit min-w-[138px] bg-[#05070f] px-2 py-1 font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[12px] uppercase leading-[1.3] tracking-[0.03em] text-white">
+            <span className="opacity-70">:: </span>Register
+          </p>
+          <h1 className="text-[clamp(34px,7vw,46px)] font-normal leading-[1.05] tracking-[-0.045em] text-[#05070f]">
             Create account
           </h1>
-          <p className="mx-auto mt-5 max-w-[390px] text-[15px] leading-6 text-[#1a1a1a]">
+          <p className="mt-3 max-w-[440px] text-[15px] leading-[1.5] text-[#3c4358]">
             Join ScriptLinkRx as a provider and tell us where your business operates.
           </p>
 
           <form onSubmit={submitRegister} className="mt-8 text-left">
+            <div className="mb-5 flex items-center gap-3 border-t border-[#dce2f2] pt-6">
+              <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[12px] uppercase tracking-[0.03em] text-[#05070f]"><span className="text-[#636c84]">01 / </span>Your business</span>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-left">
-                <span className="text-[13px] font-medium text-[#1a1a1a]">Business Name <span className="text-[#c7532f]">*</span></span>
+                <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Business Name <span className="text-[#3f5efb]">*</span></span>
                 <input {...inputMetadata("Business Name")} className={inputClass} placeholder="Enter business name" />
               </label>
               <label className="block text-left">
-                <span className="text-[13px] font-medium text-[#1a1a1a]">NPI Number <span className="text-[#8c95a1]">(Optional)</span></span>
+                <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">NPI Number <span className="text-[#9aa3b8]">(Optional)</span></span>
                 <input {...inputMetadata("NPI Number")} className={inputClass} placeholder="1234567890" />
               </label>
               <label className="relative block text-left">
-                <span className="text-[13px] font-medium text-[#1a1a1a]">Business Type <span className="text-[#c7532f]">*</span></span>
+                <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Business Type <span className="text-[#3f5efb]">*</span></span>
                 <select className={selectClass} defaultValue="">
                   <option value="" disabled>Select a type</option>
                   <option>Clinic</option>
                   <option>Prescriber Group</option>
                   <option>Pharmacy</option>
                 </select>
-                <ChevronDown size={15} className="pointer-events-none absolute bottom-4 right-4 text-[#6f7782]" />
+                <ChevronDown size={15} className="pointer-events-none absolute bottom-[17px] right-4 text-[#636c84]" />
               </label>
               <label className="relative block text-left">
-                <span className="text-[13px] font-medium text-[#1a1a1a]">User Type <span className="text-[#c7532f]">*</span></span>
+                <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">User Type <span className="text-[#3f5efb]">*</span></span>
                 <select className={selectClass} defaultValue="">
                   <option value="" disabled>Select user type...</option>
                   <option>Manager</option>
                   <option>Prescriber</option>
                 </select>
-                <ChevronDown size={15} className="pointer-events-none absolute bottom-4 right-4 text-[#6f7782]" />
+                <ChevronDown size={15} className="pointer-events-none absolute bottom-[17px] right-4 text-[#636c84]" />
               </label>
             </div>
 
-            <div className="my-7 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-              <span className="h-px bg-[#1a1a1a]/45" />
-              <span className="text-[12px] text-[#6f7782]">Business address</span>
-              <span className="h-px bg-[#1a1a1a]/45" />
+            <div className="mb-5 mt-9 flex items-center gap-3 border-t border-[#dce2f2] pt-6">
+              <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[12px] uppercase tracking-[0.03em] text-[#05070f]"><span className="text-[#636c84]">02 / </span>Business address</span>
             </div>
 
             <div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-left">
-                  <span className="text-[13px] font-medium text-[#1a1a1a]">Address Line 1 <span className="text-[#c7532f]">*</span></span>
+                  <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Address Line 1 <span className="text-[#3f5efb]">*</span></span>
                   <input {...inputMetadata("Address Line 1")} className={inputClass} placeholder="Start typing address..." />
                 </label>
                 <label className="block text-left">
-                  <span className="text-[13px] font-medium text-[#1a1a1a]">Address Line 2</span>
+                  <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Address Line 2</span>
                   <input {...inputMetadata("Address Line 2")} className={inputClass} placeholder="Apt, suite, floor (optional)" />
                 </label>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-3">
                 <label className="block text-left">
-                  <span className="text-[13px] font-medium text-[#1a1a1a]">City <span className="text-[#c7532f]">*</span></span>
+                  <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">City <span className="text-[#3f5efb]">*</span></span>
                   <input {...inputMetadata("City")} className={inputClass} placeholder="City" />
                 </label>
                 <label className="relative block text-left">
-                  <span className="text-[13px] font-medium text-[#1a1a1a]">State <span className="text-[#c7532f]">*</span></span>
+                  <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">State <span className="text-[#3f5efb]">*</span></span>
                   <select className={selectClass} defaultValue="">
                     <option value="" disabled>Select state</option>
                     <option>New York</option>
@@ -11930,32 +11951,32 @@ function RegisterPage({ onBackToLogin }: { onBackToLogin: () => void }) {
                     <option>Texas</option>
                     <option>Florida</option>
                   </select>
-                  <ChevronDown size={15} className="pointer-events-none absolute bottom-4 right-4 text-[#6f7782]" />
+                  <ChevronDown size={15} className="pointer-events-none absolute bottom-[17px] right-4 text-[#636c84]" />
                 </label>
                 <label className="block text-left">
-                  <span className="text-[13px] font-medium text-[#1a1a1a]">Zip Code <span className="text-[#c7532f]">*</span></span>
+                  <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Zip Code <span className="text-[#3f5efb]">*</span></span>
                   <input {...inputMetadata("Zip Code")} className={inputClass} placeholder="12345" />
                 </label>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <label className="block text-left">
-                  <span className="text-[13px] font-medium text-[#1a1a1a]">Business Phone <span className="text-[#c7532f]">*</span></span>
+                  <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Business Phone <span className="text-[#3f5efb]">*</span></span>
                   <input {...inputMetadata("Business Phone")} className={inputClass} placeholder="(555) 123-4567" />
                 </label>
                 <label className="block text-left">
-                  <span className="text-[13px] font-medium text-[#1a1a1a]">Business Fax</span>
+                  <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Business Fax</span>
                   <input {...inputMetadata("Business Fax")} className={inputClass} placeholder="(555) 123-4567" />
                 </label>
               </div>
             </div>
 
-            <button type="submit" className="mt-6 flex h-[46px] w-full items-center justify-center rounded-[999px] bg-[#1a1a1a] text-[13px] font-semibold text-white transition-colors hover:bg-[#183229]">
+            <button type="submit" className="mt-8 flex h-[50px] w-full items-center justify-center rounded-none bg-[#0d1251] text-[14px] font-medium text-white transition-colors hover:bg-[#3f5efb]">
               Continue registration
             </button>
 
-            <div className="mt-7 text-center text-[12px] font-medium text-[#6f7782]">
+            <div className="mt-8 border-t border-[#dce2f2] pt-6 text-[13px] text-[#636c84]">
               Already have an account?{" "}
-              <button type="button" onClick={onBackToLogin} className="cursor-pointer font-semibold text-[#1a1a1a] underline underline-offset-4 hover:text-[#183229]">
+              <button type="button" onClick={onBackToLogin} className="cursor-pointer text-[13px] font-medium text-[#05070f] underline decoration-[#c3cde6] underline-offset-4 transition-colors hover:text-[#3f5efb]">
                 Back to login
               </button>
             </div>
