@@ -16,6 +16,7 @@ import thesis from "@/assets/pharmacies/thesis.png";
 import vios from "@/assets/pharmacies/vios.png";
 import wells from "@/assets/pharmacies/wells.png";
 import "./PlatformComparison.css";
+import "./PlatformComparisonCurrent.css";
 
 type Mode = "old" | "connected";
 type Point = { x: number; y: number };
@@ -98,7 +99,17 @@ function useLayout() {
 
 const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 
-export function PlatformComparison() {
+// `points`: the three "One catalog / One checkout / One dashboard" cards under the heading. The
+// Current design turns them off (the user asked to remove them there on 2026-12-11).
+// `squareDots`: the signals travelling along the lines are small squares turned to face the way they
+// go, instead of round dots, and they take 1.6 times as long to run their lines (the Current design, where
+// the user asked for both on 2026-12-11).
+export function PlatformComparison({ points = true, squareDots = false }: { points?: boolean; squareDots?: boolean }) {
+  // One signal: a round dot, or a square that follows its line's direction.
+  const Signal = squareDots ? "rect" : "circle";
+  const signalShape = squareDots ? { x: -3, y: -3, width: 6, height: 6 } : { r: 3.2 };
+  const signalTurn = squareDots ? "auto" : undefined;
+  const slow = squareDots ? 1.6 : 1; // how much longer a signal takes to run its line
   const layout = useLayout();
   const mobile = layout === MOBILE;
   const [mode, setMode] = useState<Mode>("connected");
@@ -159,12 +170,12 @@ export function PlatformComparison() {
       <header className="slrx-comparison-header">
         <p className="sx-kick">Old vs new</p>
         <h2 id="slrx-comparison-heading">One connection. Every pharmacy.</h2>
-        <div className="slrx-comparison-points">
+        {points && <div className="slrx-comparison-points">
           {POINTS.map(point => <div key={point.title}>
             <h3>{point.title}</h3>
             <p>{point.body}</p>
           </div>)}
-        </div>
+        </div>}
         <div className="slrx-comparison-toggle" role="group" aria-label="Compare workflows">
           <span className="slrx-comparison-toggle-thumb" aria-hidden="true" />
           <button type="button" aria-pressed={!connected} onClick={() => choose("old")}>The old way</button>
@@ -183,12 +194,12 @@ export function PlatformComparison() {
               <path id="slrx-net-trunk" d={trunk} className="slrx-net-dots" />
               {nodes.map((n, i) => <path key={i} id={`slrx-net-b${i}`} d={branch(n)} className="slrx-net-dots" />)}
               {!reduced && <>
-                {[0, 1].map(k => <circle key={`t${k}`} r="3.2" fill="#1a1a1a">
-                  <animateMotion dur="2s" begin={`${k}s`} repeatCount="indefinite"><mpath href="#slrx-net-trunk" /></animateMotion>
-                </circle>)}
-                {nodes.map((_, i) => <circle key={`p${i}`} r="3.2" fill={DOT_COLORS[i % DOT_COLORS.length]}>
-                  <animateMotion dur={mobile ? `${1.8 + Math.floor(i / 2) * .3}s` : "2.8s"} begin={`${(i * .41) % 2.8}s`} repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"><mpath href={`#slrx-net-b${i}`} /></animateMotion>
-                </circle>)}
+                {[0, 1].map(k => <Signal key={`t${k}`} {...signalShape} fill="#1a1a1a">
+                  <animateMotion dur={`${2 * slow}s`} begin={`${k * slow}s`} repeatCount="indefinite" rotate={signalTurn}><mpath href="#slrx-net-trunk" /></animateMotion>
+                </Signal>)}
+                {nodes.map((_, i) => <Signal key={`p${i}`} {...signalShape} fill={DOT_COLORS[i % DOT_COLORS.length]}>
+                  <animateMotion dur={`${(mobile ? 1.8 + Math.floor(i / 2) * .3 : 2.8) * slow}s`} begin={`${((i * .41) % 2.8) * slow}s`} repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1" rotate={signalTurn}><mpath href={`#slrx-net-b${i}`} /></animateMotion>
+                </Signal>)}
               </>}
             </g>
           </svg>

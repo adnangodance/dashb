@@ -220,3 +220,6 @@
   .slrx-net-metric strong { font-size: 30px; }
   .slrx-comparison .slrx-net-note { margin-top: 18px; font-size: 13.5px; }
 }
+
+/* Without the three point cards (Current), the toggle keeps its distance from the heading */
+.slrx-comparison-header h2 + .slrx-comparison-toggle { margin-top: clamp(36px, 4.4vw, 60px); }

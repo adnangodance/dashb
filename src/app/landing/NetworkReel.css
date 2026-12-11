@@ -1,0 +1,59 @@
+/* The scene sits after "Trusted by" (which the user wanted directly under the hero), then a gap.
+   2026-12-11: the user did not want a fade when scrolling in, so the scene no longer overlaps the
+   hero or dissolves it: it scrolls into view like any section, already drawn, and then pins. The
+   notes below about holding and fading the hero (.00–.07) describe what was removed.
+   NetworkReel.tsx: a scroll-pinned, full-width white scene for the Current design. The section is
+   pulled up over the hero's last screen (margin-top: -100svh), with no pointer events, so nothing
+   shows until the hero's bottom reaches the bottom of the window. From there script writes --p:
+   .00–.07  the hero is held still (script moves its content by the scroll), shrinks back a little and
+            blurs while white closes over it (--fade); the label and scroll hint follow (--late)
+   Current timeline (440vh): .00–.365 PortalRails.tsx, moving as Version 25's story does (pharmacies
+   on rails drift, then part and fade); .37–.45 both sentences rise in together, unlit; .46–.90 they
+   light up letter by letter; the last words turn blue at .93 */
+.slrx-landing.slrx-sharp .slrx-nr {
+  --p: 0;
+  --fade: 1;
+  --late: 1;
+  --nr-accent: var(--sx-blue);
+  position: relative;
+  z-index: 20;
+  height: 440vh;
+  margin: 0;
+  color: var(--sx-ink);
+  font-family: var(--slrx-interface-font);
+  pointer-events: none;
+}
+.slrx-landing.slrx-sharp .slrx-nr-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; }
+
+.slrx-landing.slrx-sharp .slrx-nr-kick { position: absolute; z-index: 3; left: var(--sx-edge); top: clamp(84px, 11vh, 120px); width: fit-content; min-width: 138px; margin: 0; padding: 4px 8px; background: var(--sx-ink); color: #fff; font: 400 12px/1.3 var(--sx-mono); letter-spacing: .03em; text-transform: uppercase; opacity: var(--late); }
+.slrx-landing.slrx-sharp .slrx-nr-kick::before { content: ":: "; opacity: .7; }
+
+
+
+/* Both sentences fill one screen together; their letters light up in reading order */
+.slrx-landing.slrx-sharp .slrx-nr-lines { --in: clamp(0, calc((var(--p) - .37) / .08), 1); --q: clamp(0, calc((var(--p) - .46) / .44), 1); position: absolute; z-index: 3; inset: 0; display: grid; align-content: center; gap: .6em; padding: 76px var(--sx-edge) 36px; font: 400 clamp(30px, min(4.4vw, 6.6vh), 68px)/1.04 var(--slrx-display-font); letter-spacing: -.04em; text-align: center; opacity: var(--in); transform: translateY(calc((1 - var(--in)) * 48px)); }
+.slrx-landing.slrx-sharp .slrx-nr-lines > p { max-width: 17em; margin: 0 auto; color: var(--sx-ink); text-wrap: balance; }
+.slrx-landing.slrx-sharp .slrx-nr-word { display: inline-block; margin-right: .22em; white-space: nowrap; }
+.slrx-landing.slrx-sharp .slrx-nr-word > span { opacity: clamp(.12, calc((var(--q) * (var(--n) + 6) - var(--i)) / 3), 1); }
+.slrx-landing.slrx-sharp .slrx-nr-word[data-accent] > span { color: color-mix(in srgb, var(--nr-accent) calc(clamp(0, calc((var(--p) - .93) * 20), 1) * 100%), var(--sx-ink)); }
+
+.slrx-landing.slrx-sharp .slrx-nr-hint { position: absolute; z-index: 3; left: 50%; bottom: 22px; display: grid; justify-items: center; gap: 8px; margin: 0; color: var(--sx-ink-3); font: 400 10px/1 var(--sx-mono); letter-spacing: .2em; text-transform: uppercase; opacity: calc(var(--late) * (1 - clamp(0, calc((var(--p) - .14) * 12), 1))); transform: translateX(-50%); }
+.slrx-landing.slrx-sharp .slrx-nr-hint i { width: 1px; height: 28px; background: linear-gradient(transparent, var(--sx-ink)); animation: slrx-nr-hint 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes slrx-nr-hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .slrx-landing.slrx-sharp .slrx-nr { height: 440vh; }
+  .slrx-landing.slrx-sharp .slrx-nr-lines { font-size: min(8.2vw, 5vh); }
+}
+
+/* Reduced motion: no pinning; the label and both sentences sit on white. */
+.slrx-landing.slrx-sharp .slrx-nr[data-still="true"] { height: auto; margin-top: 0; }
+.slrx-landing.slrx-sharp .slrx-nr[data-still="true"] .slrx-nr-pin { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; position: relative; display: flex; flex-direction: column; gap: clamp(40px, 6vw, 72px); height: auto; padding: var(--sx-space) var(--sx-edge); }
+.slrx-landing.slrx-sharp .slrx-nr[data-still="true"] :is(.slrx-nr-kick, .slrx-nr-lines) { position: static; inset: auto; opacity: 1; transform: none; }
+.slrx-landing.slrx-sharp .slrx-nr[data-still="true"] .slrx-nr-lines { display: grid; gap: .9em; padding: 0; }
+.slrx-landing.slrx-sharp .slrx-nr[data-still="true"] .slrx-nr-word > span { opacity: 1; }
+.slrx-landing.slrx-sharp .slrx-nr[data-still="true"] .slrx-nr-word[data-accent] > span { color: var(--nr-accent); }
+.slrx-landing.slrx-sharp .slrx-nr[data-still="true"] .slrx-nr-hint { display: none; }
+
+/* The counter sits where the scroll hint was; the scene now scrolls in by itself, so no hint. */
+.slrx-landing.slrx-sharp .slrx-nr-hint { display: none; }

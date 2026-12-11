@@ -31,6 +31,8 @@
   color: var(--sx-ink);
 }
 .slrx-sharp :where(a, button):focus-visible { outline-color: var(--sx-blue); }
+/* Current design only: a calm solid field instead of the dot grid, so the white panels read as cards. */
+.slrx-landing.slrx-sharp[data-version="current"] { background: #eceff6; }
 
 /* Panels */
 .slrx-sharp :is(.slrx-trust-section, .slrx-journey, .slrx-comparison, .slrx-specialty-cards-section, .slrx-lab, .slrx-testimonials-section, .slrx-certifications-section, .slrx-coverage-map-section-section, .slrx-stats-cards-section, .slrx-cta-banner-section) {
@@ -152,9 +154,10 @@ main.slrx-sharp .slrx-hero.slrx-hero-centered .slrx-float-header[data-scrolled="
   font-family: var(--slrx-interface-font);
 }
 .slrx-sharp .injection-experience::before { display: none; }
-.slrx-sharp .sx-glass { position: absolute; inset: 0; z-index: -1; display: block; background: linear-gradient(153deg, #fff 44%, #c7d6ff 58%, #3f5efb 73%, #0d1251 90%); }
+.slrx-sharp .sx-glass { position: absolute; inset: 0; z-index: -1; display: block; background: linear-gradient(28deg, #fff 38%, #bcc9ff 50%, #3f5efb 60%, #213095 70%, #f4f6fb 82%); }
 .slrx-sharp .sx-glass canvas { display: block; width: 100%; height: 100%; }
 .slrx-sharp .sx-glass canvas[hidden] { display: none; }
+
 .slrx-sharp .injection-heading { container-type: inline-size; max-width: none; margin: 0; text-align: left; }
 .slrx-sharp .injection-heading h1 { max-width: none; color: var(--sx-ink); font-size: min(8.6cqi, 108px); font-weight: 400; line-height: 1.02; letter-spacing: -.036em; white-space: nowrap; overflow-wrap: normal; }
 .slrx-sharp .injection-heading .sx-lede { display: block; max-width: 38ch; margin-top: clamp(20px, 2.6vw, 38px); color: var(--sx-ink); font-size: 16px; line-height: 1.45; }

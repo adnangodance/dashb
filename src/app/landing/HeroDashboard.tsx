@@ -1,89 +1,93 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef } from "react";
 import {
-  ArrowLeft, ArrowRight, ArrowUp, Building2, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ClipboardList,
-  Copy, FileText, MessageCircle, MoreHorizontal, Package, PanelLeft, Plus, Printer, RefreshCw, Send, Settings, ShieldCheck, SquarePen,
-  ThumbsUp, Truck,
+  CircleCheck, ClipboardList, Ellipsis, FlaskConical, Heart, History, Info, MessageSquare, MoreVertical, Package, PanelLeft, Plus,
+  ChevronDown, ChevronsUpDown, Search, ShoppingCart, SlidersHorizontal, Snowflake, UsersRound, BadgeCheck, ArrowUpRight,
 } from "lucide-react";
+import { landingAsset } from "./assets";
+import testosteroneCypionate from "../../assets/landing-reference/testosterone-cypionate-503b.png";
+import testosteroneCypionatePropionate from "../../assets/landing-reference/testosterone-cypionate-propionate-503b.png";
+import glutathione from "../../assets/landing-reference/Product-image-6.png";
+import triMix from "../../assets/landing-reference/Product-image-2.png";
+import firstChoice from "../../assets/pharmacies/first-choice.png";
+import dca from "../../assets/pharmacies/dca.png";
+import optimalBalance from "../../assets/pharmacies/optimal-balance.png";
+import thesis from "../../assets/pharmacies/thesis.png";
+import rush from "../../assets/pharmacies/rush.png";
 import "./HeroDashboard.css";
 
-// Version 1 hero: a product shot of the ordering dashboard, drawn in HTML. A desktop window in a glass
-// frame shows one order's activity, and a phone beside it shows the same order being tracked. It is laid
-// out at a fixed design size and scaled to fit; narrow screens show the phone alone. All names and
-// values are fictional.
+// A product shot of the ordering dashboard, drawn in HTML to look like the dashboard itself (the
+// user asked for that on 2026-12-11): the warm sidebar with New Order, the main menu, support and
+// the account, and the Products catalog in its white panel; the phone beside it shows the mobile
+// Catalog with its tab bar. It is laid out at a fixed design size and scaled to fit; narrow screens
+// show the phone alone. Names, counts and prices are illustrative.
 
 const FULL = { width: 1120, height: 672 };
 const PHONE = { width: 290, height: 600 };
 
-function Avatar({ tone, children }: { tone: "amber" | "violet" | "green" | "blue" | "rose"; children: ReactNode }) {
-  return <b className={`hd-tag hd-tag-${tone}`}>{children}</b>;
-}
+type Product = { name: string; strength: string; image: string; partners: string[] };
+const products: Product[] = [
+  { name: "Testosterone Cypionate", strength: "200mg/mL", image: testosteroneCypionate, partners: [firstChoice, dca] },
+  { name: "Glutathione", strength: "200mg/mL", image: glutathione, partners: [optimalBalance, firstChoice, dca] },
+  { name: "Tri-Mix", strength: "1mg/mL", image: triMix, partners: [dca, firstChoice, thesis, rush] },
+  { name: "Testosterone Cypionate/Propionate", strength: "200mg/mL", image: testosteroneCypionatePropionate, partners: [thesis, firstChoice, dca] },
+  { name: "Testosterone Cypionate/Propionate", strength: "100mg/mL", image: testosteroneCypionatePropionate, partners: [rush, dca] },
+  { name: "Tri-Mix Forte", strength: "2mg/mL", image: triMix, partners: [firstChoice] },
+  { name: "Glutathione Plus", strength: "400mg/mL", image: glutathione, partners: [dca, thesis] },
+  { name: "Testosterone Cypionate", strength: "100mg/mL", image: testosteroneCypionate, partners: [rush] },
+];
+const pharmacies = [["All Pharmacies", 200], ["1st Choice Compounding Pharmacy", 37], ["Optimal Balance Pharmacy", 59], ["DCA Pharmacy", 51], ["Thesis Pharmacy", 53]] as const;
 
-function Toggle({ on, children }: { on?: boolean; children: ReactNode }) {
-  return <span className="hd-toggle" data-on={on ? "true" : undefined}><i />{children}</span>;
+function Card({ product, compact }: { product: Product; compact?: boolean }) {
+  return <li className="hd-card">
+    <span className="hd-cold"><Snowflake size={compact ? 10 : 11} /></span>
+    {compact && <Heart size={14} className="hd-heart" />}
+    <img className="hd-vial" src={product.image} alt="" />
+    <span className="hd-partners">{product.partners.map((logo, index) => <img key={index} src={logo} alt="" />)}</span>
+    <strong>{product.name}</strong>
+    <span className="hd-price">$35.88</span>
+    <small>{compact ? product.strength : "1 (5mL) Vial"} <i>·</i> Injection</small>
+  </li>;
 }
 
 function Desktop() {
   return <div className="hd-frame">
     <div className="hd-window">
       <aside className="hd-side">
-        <div className="hd-chrome"><i /><i /><i /><span><ArrowLeft size={14} /><ArrowRight size={14} /><PanelLeft size={14} /></span></div>
-        <div className="hd-menu">
-          <span><SquarePen size={15} />New order</span>
-          <span><ClipboardList size={15} />Orders</span>
-          <span><RefreshCw size={15} />Refills</span>
-        </div>
-        <ul className="hd-list">
-          <li className="is-active"><div><strong>Testosterone Cyp. 200 mg/mL</strong><small><Avatar tone="amber">AM</Avatar>Alex M.</small></div><span className="hd-meta"><i className="hd-spin" /><time>4m</time></span></li>
-          <li><div><strong>Semaglutide / B12 · 2.5 mg</strong><small><Avatar tone="violet">JR</Avatar>Jordan R.</small></div><span className="hd-meta"><CheckCircle2 size={12} className="hd-ok" /><time>3h</time></span></li>
-          <li><div><strong>NAD+ injection · 10 mL</strong><small><Avatar tone="green">SK</Avatar>Sam K.</small></div><span className="hd-meta"><CheckCircle2 size={12} className="hd-ok" /><time>6h</time></span></li>
+        <div className="hd-brand"><img src={landingAsset("new_logo.svg")} alt="" /><strong>Scriptlinkrx</strong><PanelLeft size={13} /></div>
+        <div className="hd-new"><Plus size={14} /><strong>New Order</strong><kbd>⌘</kbd><kbd>K</kbd></div>
+        <p className="hd-label">Main menu</p>
+        <ul className="hd-nav">
+          <li className="is-active"><FlaskConical size={14} />Catalog<b>503A</b></li>
+          <li><Package size={14} />Catalog<b>503B</b></li>
+          <li><ClipboardList size={14} />Orders<em>4</em></li>
+          <li><History size={14} />Order History</li>
+          <li><CircleCheck size={14} />Pending Approvals</li>
+          <li><ShoppingCart size={14} />Cart</li>
         </ul>
-        <p className="hd-group">In transit <span>2</span></p>
-        <ul className="hd-list hd-list-quiet">
-          <li><div><strong>Tri-Mix · 5 mL vial</strong><small><Avatar tone="blue">LP</Avatar>Lee P.</small></div><span className="hd-meta"><Truck size={12} /><time>12m</time></span></li>
-          <li><div><strong>Glutathione 200 mg/mL</strong><small><Avatar tone="rose">DW</Avatar>Dana W.</small></div><span className="hd-meta"><Truck size={12} /><time>18m</time></span></li>
+        <p className="hd-label hd-label-line">Customer support</p>
+        <ul className="hd-support">
+          <li><span className="hd-face hd-face-a">S</span><div><strong>Shayne <small>917-555-0148</small></strong><small>Head Operator</small></div></li>
+          <li><span className="hd-face hd-face-b">Z</span><div><strong>Zee <small>(646) 555-0181</small></strong><small>CEO</small></div></li>
         </ul>
-        <p className="hd-group">Delivered</p>
-        <div className="hd-user"><span className="hd-avatar">CL</span><div><strong>Dr. Casey Lee</strong><small>Northside Clinic</small></div><ChevronsUpDown size={14} /><Settings size={15} /></div>
+        <div className="hd-account"><div><strong>Northside Clinic <em>2</em></strong><small>Switch account</small></div><ChevronsUpDown size={13} /></div>
+        <div className="hd-alert"><strong>EPCS sync required</strong><p>Complete and verify your profile before syncing to DoseSpot.</p><span>Review profile <ArrowUpRight size={11} /></span></div>
+        <div className="hd-user"><span className="hd-avatar">C</span><div><strong>Hi, Casey Lee, NP</strong><small><BadgeCheck size={11} />User Verified</small></div><MoreVertical size={14} /></div>
       </aside>
 
       <section className="hd-main">
-        <header className="hd-bar"><i className="hd-spin" /><strong>Testosterone Cypionate 200 mg/mL</strong><span className="hd-chip"><MessageCircle size={13} />Activity</span><MoreHorizontal size={16} className="hd-push" /></header>
-        <div className="hd-feed">
-          <p className="hd-faint"><FileText size={13} />Prescription received</p>
-          <p>Alex needs <code>200 mg/mL</code> in grapeseed oil. It isn't stocked locally, so we checked the network for a pharmacy that can compound it.</p>
-          <p className="hd-fold"><MoreHorizontal size={14} />Checked 16 pharmacies, 3 matches<ChevronDown size={13} /></p>
-          <ul className="hd-steps">
-            <li><ShieldCheck size={13} />Verified prescriber <code>NPI</code> <code>DEA</code></li>
-            <li><Building2 size={13} />Matched 3 partners <em>+3</em> <s>−13</s></li>
-            <li><Send size={13} />Sent via EPCS to <code>503A · TX</code></li>
-            <li><Truck size={13} />Ship to patient · 2-day</li>
-          </ul>
-          <p>Order placed. Compounding starts today, and the batch is checked for sterility and sourcing before it ships. Estimated delivery <strong>Thursday</strong>.</p>
-          <p>Refills set to <code>every 28 days</code>. Order <strong><Package size={13} /> #4821</strong>.</p>
-          <div className="hd-acts"><Copy size={13} /><ThumbsUp size={13} /><Printer size={13} /></div>
+        <div className="hd-panel">
+          <h4>Products</h4>
+          <div className="hd-tools">
+            <span className="hd-search"><Search size={13} />Search stock or Orders<kbd>⌘ + F</kbd></span>
+            {["Shipping State", "Area of Treatment", "Dosage"].map(label => <span key={label} className="hd-field"><small>{label}</small><span>{label}<ChevronsUpDown size={12} /></span></span>)}
+            <span className="hd-field"><span><Info size={12} />Legend<ChevronDown size={12} /></span></span>
+          </div>
+          <div className="hd-chips">{pharmacies.map(([name, count], index) => <span key={name} className={index === 0 ? "is-on" : undefined}>{name}<em>{count}</em></span>)}</div>
+          <h5>Popular Products</h5>
+          <ul className="hd-grid">{products.map((product, index) => <Card key={index} product={product} />)}</ul>
         </div>
-        <div className="hd-composer">
-          <span>Add a note for the pharmacy…</span>
-          <div><Plus size={15} /><span className="hd-select"><Truck size={13} />2-day shipping</span><i className="hd-spin hd-push" /><b className="hd-send"><ArrowUp size={14} /></b></div>
-        </div>
+        <span className="hd-fab"><MessageSquare size={15} /></span>
       </section>
-
-      <aside className="hd-detail">
-        <header className="hd-bar"><span className="hd-chip hd-chip-green"><Package size={13} />#4821</span><Plus size={15} /></header>
-        <div className="hd-detail-body">
-          <h4>Testosterone Cypionate 200 mg/mL</h4>
-          <p className="hd-by"><Avatar tone="amber">AM</Avatar><strong>Alex M.</strong>ordered 4m ago</p>
-          <p className="hd-route">10 mL vial <ArrowRight size={12} /> 503A partner · TX</p>
-          <div className="hd-seg"><span className="is-on">Summary</span><span>Shipping <em>2-day</em></span></div>
-          <div className="hd-row"><small>Quality checks <ChevronRight size={12} /></small><div className="hd-bars">{Array.from({ length: 10 }, (_, i) => <i key={i} data-done={i < 8 || undefined} />)}</div></div>
-          <div className="hd-row"><small>Pharmacy</small><p>Confirmed, compounding</p></div>
-          <div className="hd-row"><small>Refills</small><p>2 remaining</p></div>
-        </div>
-        <footer className="hd-foot">
-          <div className="hd-toggles"><Toggle on>Auto-refill</Toggle><Toggle>Ship to clinic</Toggle></div>
-          <div className="hd-cta"><span><Send size={14} />Approve and send</span><ChevronDown size={14} /></div>
-        </footer>
-      </aside>
     </div>
   </div>;
 }
@@ -92,25 +96,19 @@ function Phone() {
   return <div className="hd-phone">
     <div className="hd-screen">
       <div className="hd-status"><time>9:41</time><i className="hd-island" /><span><i /><i /><i /></span></div>
-      <header className="hd-phone-head"><ChevronLeft size={16} /><div><strong>Testosterone Cypionate</strong><small><i />In transit · arriving Thu</small></div></header>
-      <div className="hd-seg"><span>Order</span><span className="is-on"><Truck size={12} />Tracking</span></div>
-      <h4>Arriving Thursday</h4>
-      <p className="hd-by"><Avatar tone="amber">AM</Avatar><strong>Alex M.</strong>shipped 2h ago</p>
-      <p className="hd-route">503A partner · TX <ArrowRight size={11} /> Austin, TX</p>
-      <div className="hd-file">
-        <p className="hd-file-head">Batch QA report</p>
-        <div className="hd-file-body">
-          <p><FileText size={13} /><strong>batch-0412-qa.pdf</strong><small>2.1 MB</small></p>
-          <i className="hd-file-bar" />
-          <p><CheckCircle2 size={13} className="hd-ok" />Passed</p>
-        </div>
-      </div>
-      <div className="hd-row"><small>Quality checks</small><p><CheckCircle2 size={12} className="hd-muted" />All 10 passed</p></div>
-      <div className="hd-row"><small>Refills</small><p>2 remaining</p></div>
-      <footer className="hd-foot">
-        <div className="hd-toggles"><Toggle on>Auto-refill</Toggle><Toggle>Notify patient</Toggle></div>
-        <div className="hd-cta"><span><MessageCircle size={14} />Message patient</span><ChevronDown size={14} /></div>
-      </footer>
+      <h4>Catalog</h4>
+      <div className="hd-tools"><span className="hd-search"><Search size={13} />Search products</span><span className="hd-filter"><SlidersHorizontal size={14} /></span></div>
+      <div className="hd-chips"><span className="is-on">All Pharmacies<em>200</em></span><span className="hd-all">See All Pharmacies <ChevronDown size={11} /></span></div>
+      <h5>Popular Products</h5>
+      <ul className="hd-grid">{products.slice(0, 4).map((product, index) => <Card key={index} product={product} compact />)}</ul>
+      <span className="hd-fab"><MessageSquare size={14} /></span>
+      <nav className="hd-tabs">
+        <span className="is-on"><FlaskConical size={15} />Catalog</span>
+        <span><ClipboardList size={15} /><em>4</em>Orders</span>
+        <span><ShoppingCart size={15} />Cart</span>
+        <span><UsersRound size={15} />Patients</span>
+        <span><Ellipsis size={15} />More</span>
+      </nav>
       <i className="hd-home" />
     </div>
   </div>;
@@ -134,7 +132,7 @@ export function HeroDashboard() {
   }, []);
 
   return <div className="sp-showcase">
-    <div ref={ref} className="hd" role="img" aria-label="The ScriptLinkRx ordering dashboard on desktop and phone, showing a compounded order from prescription to delivery">
+    <div ref={ref} className="hd" role="img" aria-label="The ScriptLinkRx dashboard on desktop and phone, showing the product catalog from every partner pharmacy">
       <div className="hd-stage">
         <Desktop />
         <Phone />

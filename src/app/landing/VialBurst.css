@@ -1,0 +1,15 @@
+/* The 3D stage covers the whole card (placed from script, from inside the photograph's slot), under
+   the card's text, like the photograph it replaces. */
+.vial-burst-stage { position: absolute; pointer-events: none; }
+.vial-burst-stage[hidden] { display: none; }
+.vial-burst-stage canvas { display: block; }
+.vial-burst-photo { transition: opacity .35s ease; }
+/* The photograph (and its shadow) leaves in a short fade as the vial shoots up, not in one frame. */
+.vial-burst-photo.is-replaced { opacity: 0; transition: opacity .16s ease; }
+/* The soft patch on the floor under a card's vials goes while any of them is in the air, and comes
+   back once the last one has landed. */
+.injection-feature-vials::after { transition: opacity .5s ease; }
+.injection-feature-card:has(.vial-burst-photo.is-replaced) .injection-feature-vials::after { opacity: 0; transition-duration: .2s; }
+/* Current: the 503B card's front vial sits in its own slot, which had no shadow; it wears the same one as the others. */
+[data-version="current"] .injection-practice-vial-image { filter: drop-shadow(10px 18px 14px #4268791a); }
+.vial-burst-filters { position: absolute; width: 0; height: 0; overflow: hidden; }

@@ -1,0 +1,169 @@
+/* Version 60's orders board, "who does what" table and FAQ, redrawn for the Current design
+   (CurrentSections.tsx). Tokens come from LandingSharp.css (--sx-*). */
+
+/* Panel, header and buttons, matching Current's other sections */
+.slrx-landing.slrx-sharp .slrx-cs { margin: 0 var(--sx-gut); padding: var(--sx-space) var(--sx-edge); background: #fff; color: var(--sx-ink); font-family: var(--slrx-interface-font); scroll-margin-top: 64px; }
+.slrx-landing.slrx-sharp .slrx-cs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin: 0 0 clamp(36px, 4.4vw, 60px); }
+.slrx-landing.slrx-sharp .slrx-cs-head h2 { margin: 0; color: var(--sx-ink); font-family: var(--slrx-display-font); font-size: clamp(36px, 5.1vw, 72px); font-weight: 400; line-height: 1.04; letter-spacing: -.034em; text-wrap: balance; }
+.slrx-landing.slrx-sharp .slrx-cs-lede { max-width: 58ch; margin: 20px 0 0; color: var(--sx-ink-2); font-size: 16px; line-height: 1.5; }
+.slrx-landing.slrx-sharp .slrx-cs-head > .slrx-cs-button { flex: none; }
+.slrx-landing.slrx-sharp .slrx-cs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.slrx-landing.slrx-sharp .slrx-cs-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; min-width: 180px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--sx-navy); background: var(--sx-navy); color: #fff; font: 400 15px/1.2 var(--slrx-interface-font); text-decoration: none; transition: background-color .18s, border-color .18s, color .18s; }
+.slrx-landing.slrx-sharp .slrx-cs-button::after { content: ""; border: 4px solid transparent; border-right: 0; border-left: 6px solid currentColor; transition: transform .18s; }
+.slrx-landing.slrx-sharp .slrx-cs-button:hover { border-color: var(--sx-blue); background: var(--sx-blue); color: #fff; }
+.slrx-landing.slrx-sharp .slrx-cs-button:hover::after { transform: translateX(3px); }
+.slrx-landing.slrx-sharp .slrx-cs-button-line { border-color: var(--sx-line-2); background: #fff; color: var(--sx-ink); }
+.slrx-landing.slrx-sharp .slrx-cs-button-line:hover { border-color: var(--sx-line-2); background: var(--sx-tile); color: var(--sx-ink); }
+
+/* ---------- Orders board ---------- */
+.slrx-landing.slrx-sharp .slrx-ob { margin: 0; border: 1px solid var(--sx-line); background: #fff; font-size: 13px; }
+.slrx-landing.slrx-sharp .slrx-ob-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--sx-line); background: var(--sx-tile); color: var(--sx-ink-2); font: 400 11px/1 var(--sx-mono); letter-spacing: .06em; text-transform: uppercase; }
+.slrx-landing.slrx-sharp .slrx-ob-app { display: grid; grid-template-columns: 176px minmax(0, 1fr) 280px; min-height: 452px; }
+
+.slrx-landing.slrx-sharp .slrx-ob-side { padding: 18px 10px; border-right: 1px solid var(--sx-line); background: #fbfcfe; }
+.slrx-landing.slrx-sharp .slrx-ob-side p { margin: 0 8px 8px; color: var(--sx-ink-3); font: 400 10.5px/1 var(--sx-mono); letter-spacing: .08em; text-transform: uppercase; }
+.slrx-landing.slrx-sharp .slrx-ob-side ul { margin: 0 0 22px; padding: 0; list-style: none; }
+.slrx-landing.slrx-sharp .slrx-ob-side li { position: relative; display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 8px; color: var(--sx-ink-2); }
+.slrx-landing.slrx-sharp .slrx-ob-side li[data-on="true"] { background: var(--sx-tile); color: var(--sx-blue); }
+.slrx-landing.slrx-sharp .slrx-ob-side li[data-on="true"]::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--sx-blue); }
+
+.slrx-landing.slrx-sharp .slrx-ob-main { min-width: 0; padding: 18px 20px 20px; }
+.slrx-landing.slrx-sharp .slrx-ob-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.slrx-landing.slrx-sharp .slrx-ob-head strong { font-size: 17px; font-weight: 400; letter-spacing: -.01em; }
+.slrx-landing.slrx-sharp .slrx-ob-head strong span { color: var(--sx-ink-3); }
+.slrx-landing.slrx-sharp .slrx-ob-new { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: var(--sx-navy); color: #fff; font-size: 12.5px; }
+.slrx-landing.slrx-sharp .slrx-ob-tabs { display: inline-flex; margin: 14px 0 12px; border: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-ob-tabs button { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border: 0; border-radius: 0; background: #fff; color: var(--sx-ink-2); font: 400 12.5px/1 var(--slrx-interface-font); cursor: pointer; transition: background-color .18s, color .18s; }
+.slrx-landing.slrx-sharp .slrx-ob-tabs button + button { border-left: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-ob-tabs button:hover { background: #f6f8fd; }
+.slrx-landing.slrx-sharp .slrx-ob-tabs button[aria-pressed="true"] { background: var(--sx-ink); color: #fff; }
+.slrx-landing.slrx-sharp .slrx-ob-tabs em { color: inherit; font: 400 11px/1 var(--sx-mono); font-style: normal; opacity: .6; }
+
+.slrx-landing.slrx-sharp .slrx-ob-row { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.4fr) 54px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-radius: 0; background: none; color: var(--sx-ink); font: inherit; text-align: left; }
+.slrx-landing.slrx-sharp .slrx-ob-th { padding-block: 8px; border-top: 1px solid var(--sx-line); border-bottom: 1px solid var(--sx-line); color: var(--sx-ink-3); font: 400 10.5px/1 var(--sx-mono); letter-spacing: .08em; text-transform: uppercase; }
+.slrx-landing.slrx-sharp .slrx-ob-list { margin: 0; padding: 0; list-style: none; }
+.slrx-landing.slrx-sharp .slrx-ob-list li { border-bottom: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-ob-list button { position: relative; cursor: pointer; transition: background-color .18s; }
+.slrx-landing.slrx-sharp .slrx-ob-list button:hover { background: #f6f8fd; }
+.slrx-landing.slrx-sharp .slrx-ob-list button[aria-pressed="true"] { background: var(--sx-tile); }
+.slrx-landing.slrx-sharp .slrx-ob-list button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--sx-blue); }
+.slrx-landing.slrx-sharp .slrx-ob-product { display: grid; gap: 3px; min-width: 0; }
+.slrx-landing.slrx-sharp .slrx-ob-product b { overflow: hidden; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
+.slrx-landing.slrx-sharp .slrx-ob-product small { overflow: hidden; color: var(--sx-ink-3); font: 400 11px/1.2 var(--sx-mono); white-space: nowrap; text-overflow: ellipsis; }
+.slrx-landing.slrx-sharp .slrx-ob-stage { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--sx-ink-2); white-space: nowrap; }
+.slrx-landing.slrx-sharp .slrx-ob-stage i { flex: none; width: 7px; height: 7px; background: var(--stage, var(--sx-ink-3)); }
+.slrx-landing.slrx-sharp .slrx-ob-stage[data-stage="0"] { --stage: #9aa3b8; }
+.slrx-landing.slrx-sharp .slrx-ob-stage[data-stage="1"] { --stage: #e0a325; }
+.slrx-landing.slrx-sharp .slrx-ob-stage[data-stage="2"] { --stage: var(--sx-blue); }
+.slrx-landing.slrx-sharp .slrx-ob-stage[data-stage="3"] { --stage: var(--sx-navy); }
+.slrx-landing.slrx-sharp .slrx-ob-stage[data-stage="4"] { --stage: #1f9d63; }
+.slrx-landing.slrx-sharp .slrx-ob-kind { justify-self: start; padding: 3px 5px; border: 1px solid var(--sx-line); color: var(--sx-ink-2); font: 400 10.5px/1 var(--sx-mono); }
+.slrx-landing.slrx-sharp .slrx-ob-ships { overflow: hidden; color: var(--sx-ink-2); white-space: nowrap; text-overflow: ellipsis; }
+
+.slrx-landing.slrx-sharp .slrx-ob-detail { min-width: 0; padding: 20px; border-left: 1px solid var(--sx-line); background: #fbfcfe; }
+.slrx-landing.slrx-sharp .slrx-ob-id { margin: 0; color: var(--sx-ink-3); font: 400 11px/1 var(--sx-mono); letter-spacing: .04em; }
+.slrx-landing.slrx-sharp .slrx-ob-detail > strong { display: block; margin-top: 10px; font: 400 20px/1.2 var(--slrx-display-font); letter-spacing: -.02em; }
+.slrx-landing.slrx-sharp .slrx-ob-detail dl { margin: 18px 0 0; border-top: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-ob-detail dl > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-ob-detail dt { color: var(--sx-ink-3); }
+.slrx-landing.slrx-sharp .slrx-ob-detail dd { margin: 0; color: var(--sx-ink); }
+.slrx-landing.slrx-sharp .slrx-ob-track { position: relative; display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.slrx-landing.slrx-sharp .slrx-ob-track::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-ob-track li { position: relative; display: flex; align-items: center; gap: 10px; color: var(--sx-ink-3); }
+.slrx-landing.slrx-sharp .slrx-ob-track i { display: grid; place-items: center; flex: none; width: 15px; height: 15px; border: 1px solid var(--sx-line-2); background: #fff; color: #fff; }
+.slrx-landing.slrx-sharp .slrx-ob-track li[data-state="done"] { color: var(--sx-ink); }
+.slrx-landing.slrx-sharp .slrx-ob-track li[data-state="done"] i { border-color: var(--sx-blue); background: var(--sx-blue); }
+.slrx-landing.slrx-sharp .slrx-ob-track li[data-state="now"] { color: var(--sx-blue); }
+.slrx-landing.slrx-sharp .slrx-ob-track li[data-state="now"] i { border-color: var(--sx-blue); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 8px var(--sx-blue); animation: slrx-ob-pulse 1.8s ease-in-out infinite; }
+@keyframes slrx-ob-pulse { 50% { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 8px var(--sx-blue), 0 0 0 4px #3f5efb26; } }
+
+.slrx-landing.slrx-sharp .slrx-ob figcaption { padding: 10px 16px; border-top: 1px solid var(--sx-line); color: var(--sx-ink-3); font: 400 11px/1.4 var(--sx-mono); }
+
+/* ---------- Who does what ---------- */
+.slrx-landing.slrx-sharp .slrx-wd { overflow-x: auto; border: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-wd table { width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; }
+.slrx-landing.slrx-sharp .slrx-wd thead th { height: 104px; padding: 16px 12px; border-bottom: 1px solid var(--sx-line); color: var(--sx-ink); font-size: 15px; font-weight: 400; text-align: center; vertical-align: bottom; }
+.slrx-landing.slrx-sharp .slrx-wd thead th:first-child { width: 44%; padding-left: 24px; text-align: left; }
+.slrx-landing.slrx-sharp .slrx-wd-label { color: var(--sx-ink-3); font: 400 11px/1 var(--sx-mono); letter-spacing: .08em; text-transform: uppercase; }
+.slrx-landing.slrx-sharp .slrx-wd-icon { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 10px; border: 1px solid var(--sx-line); background: #fff; color: var(--sx-ink-2); }
+.slrx-landing.slrx-sharp .slrx-wd-short { display: none; }
+.slrx-landing.slrx-sharp .slrx-wd :is(th, td):not(:first-child) { border-left: 1px solid var(--sx-line); }
+/* The platform's column is tinted, so ScriptLinkRx's own part reads as the middle band. */
+.slrx-landing.slrx-sharp .slrx-wd :is(th, td):nth-child(3) { background: #f7f9fe; }
+.slrx-landing.slrx-sharp .slrx-wd tbody th { padding: 15px 16px 15px 24px; color: var(--sx-ink); font-size: 15.5px; font-weight: 400; text-align: left; }
+.slrx-landing.slrx-sharp .slrx-wd tbody td { text-align: center; vertical-align: middle; }
+.slrx-landing.slrx-sharp .slrx-wd tbody tr + tr { border-top: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-wd tbody tr[data-group-start] { border-top-color: var(--sx-line-2); }
+.slrx-landing.slrx-sharp .slrx-wd tbody tr { transition: background-color .18s; }
+.slrx-landing.slrx-sharp .slrx-wd tbody tr:hover { background: #fafbfe; }
+.slrx-landing.slrx-sharp .slrx-wd-yes { display: inline-grid; place-items: center; width: 20px; height: 20px; background: var(--sx-blue); color: #fff; }
+.slrx-landing.slrx-sharp .slrx-wd-no { display: inline-block; width: 4px; height: 4px; background: var(--sx-line-2); }
+
+/* ---------- FAQ ---------- */
+/* Two columns: the heading and a contact card stay in view on the left while the questions scroll
+   on the right. The open question is a tinted panel with a blue edge; answers open smoothly. */
+.slrx-landing.slrx-sharp .slrx-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.slrx-landing.slrx-sharp .slrx-faq-aside { position: sticky; top: 96px; display: grid; gap: clamp(28px, 3.4vw, 44px); }
+.slrx-landing.slrx-sharp .slrx-faq-aside .slrx-cs-head { margin: 0; }
+.slrx-landing.slrx-sharp .slrx-faq-aside .slrx-cs-head h2 { font-size: clamp(34px, 3.7vw, 54px); }
+.slrx-landing.slrx-sharp .slrx-faq-card { display: grid; justify-items: start; gap: 14px; max-width: 400px; padding: 22px; background: var(--sx-tile); }
+.slrx-landing.slrx-sharp .slrx-faq-card p { margin: 0; color: var(--sx-ink-2); font-size: 15px; line-height: 1.5; }
+.slrx-landing.slrx-sharp .slrx-faq-card .slrx-faq-card-title { color: var(--sx-ink); font: 400 20px/1.2 var(--slrx-display-font); letter-spacing: -.02em; }
+.slrx-landing.slrx-sharp .slrx-faq-card .slrx-cs-button { margin-top: 6px; }
+.slrx-landing.slrx-sharp .slrx-faq-card p a { display: inline; min-height: 0; color: var(--sx-blue); text-decoration: underline; text-decoration-color: #3f5efb59; text-underline-offset: 3px; }
+.slrx-landing.slrx-sharp .slrx-faq-card p a:hover { text-decoration-color: currentColor; }
+.slrx-landing.slrx-sharp .slrx-faq-list { border-top: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-faq-item { position: relative; border-bottom: 1px solid var(--sx-line); transition: background-color .3s; }
+.slrx-landing.slrx-sharp .slrx-faq-item::before { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 2px; background: var(--sx-blue); transform: scaleY(0); transform-origin: 50% 0; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.slrx-landing.slrx-sharp .slrx-faq-item[data-open="true"] { background: var(--sx-tile); }
+.slrx-landing.slrx-sharp .slrx-faq-item[data-open="true"]::before { transform: none; }
+.slrx-landing.slrx-sharp .slrx-faq-item h3 { margin: 0; font: inherit; }
+.slrx-landing.slrx-sharp .slrx-faq-item button { display: grid; grid-template-columns: 34px minmax(0, 1fr) 30px; align-items: baseline; gap: 12px; width: 100%; padding: 22px 18px; border: 0; border-radius: 0; background: none; color: var(--sx-ink); font: 400 clamp(17px, 1.4vw, 20px)/1.35 var(--slrx-interface-font); letter-spacing: -.01em; text-align: left; cursor: pointer; transition: background-color .2s; }
+.slrx-landing.slrx-sharp .slrx-faq-item:not([data-open="true"]) button:hover { background: #f6f8fd; }
+.slrx-landing.slrx-sharp .slrx-faq-number { color: var(--sx-ink-3); font: 400 12px/1 var(--sx-mono); transition: color .3s; }
+.slrx-landing.slrx-sharp .slrx-faq-item[data-open="true"] .slrx-faq-number { color: var(--sx-blue); }
+.slrx-landing.slrx-sharp .slrx-faq-toggle { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--sx-line-2); background: #fff; color: var(--sx-ink-2); align-self: center; transition: background-color .18s, border-color .18s, color .18s; }
+.slrx-landing.slrx-sharp .slrx-faq-toggle svg { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.slrx-landing.slrx-sharp .slrx-faq-item button:hover .slrx-faq-toggle { border-color: var(--sx-ink); color: var(--sx-ink); }
+.slrx-landing.slrx-sharp .slrx-faq-item[data-open="true"] .slrx-faq-toggle { border-color: var(--sx-blue); background: var(--sx-blue); color: #fff; }
+.slrx-landing.slrx-sharp .slrx-faq-item[data-open="true"] .slrx-faq-toggle svg { transform: rotate(45deg); }
+.slrx-landing.slrx-sharp .slrx-faq-answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s cubic-bezier(.2, .7, .2, 1), visibility 0s .4s; }
+.slrx-landing.slrx-sharp .slrx-faq-item[data-open="true"] .slrx-faq-answer { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+.slrx-landing.slrx-sharp .slrx-faq-answer > div { min-height: 0; overflow: hidden; }
+.slrx-landing.slrx-sharp .slrx-faq-answer p { max-width: 62ch; margin: 0; padding: 0 60px 26px 64px; color: var(--sx-ink-2); font-size: 16px; line-height: 1.6; opacity: 0; transition: opacity .3s; }
+.slrx-landing.slrx-sharp .slrx-faq-item[data-open="true"] .slrx-faq-answer p { opacity: 1; transition: opacity .4s .12s; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .slrx-landing.slrx-sharp .slrx-ob-app { grid-template-columns: minmax(0, 1fr) 260px; }
+  .slrx-landing.slrx-sharp .slrx-ob-side { display: none; }
+}
+@media (max-width: 860px) {
+  .slrx-landing.slrx-sharp .slrx-cs-head { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .slrx-landing.slrx-sharp .slrx-ob-app { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .slrx-landing.slrx-sharp .slrx-ob-detail { border-top: 1px solid var(--sx-line); border-left: 0; }
+  .slrx-landing.slrx-sharp .slrx-faq { grid-template-columns: minmax(0, 1fr); }
+  /* One column: heading, then the questions, then the contact card */
+  .slrx-landing.slrx-sharp .slrx-faq-aside { display: contents; }
+  .slrx-landing.slrx-sharp .slrx-faq-list { order: 2; }
+  .slrx-landing.slrx-sharp .slrx-faq-card { order: 3; max-width: none; }
+}
+@media (max-width: 600px) {
+  .slrx-landing.slrx-sharp .slrx-ob-main { padding: 14px 12px 16px; }
+  .slrx-landing.slrx-sharp .slrx-ob-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .slrx-landing.slrx-sharp .slrx-ob-row > :is(.slrx-ob-kind, .slrx-ob-ships), .slrx-landing.slrx-sharp .slrx-ob-th > :nth-child(n+3) { display: none; }
+  .slrx-landing.slrx-sharp .slrx-wd table { min-width: 0; }
+  .slrx-landing.slrx-sharp .slrx-wd thead th { height: 84px; padding: 12px 4px; font-size: 12.5px; }
+  .slrx-landing.slrx-sharp .slrx-wd thead th:first-child { width: 46%; padding-left: 12px; }
+  .slrx-landing.slrx-sharp .slrx-wd-long { display: none; }
+  .slrx-landing.slrx-sharp .slrx-wd-short { display: inline; }
+  .slrx-landing.slrx-sharp .slrx-wd tbody th { padding: 13px 8px 13px 12px; font-size: 14px; }
+  .slrx-landing.slrx-sharp .slrx-faq-item button { grid-template-columns: 26px minmax(0, 1fr) 28px; gap: 8px; padding: 16px 12px; }
+  .slrx-landing.slrx-sharp .slrx-faq-answer p { padding: 0 14px 20px 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slrx-landing.slrx-sharp :is(.slrx-ob-track li[data-state="now"] i) { animation: none; }
+  .slrx-landing.slrx-sharp :is(.slrx-faq-answer, .slrx-faq-answer p, .slrx-faq-item, .slrx-faq-item::before) { transition: none; }
+  .slrx-landing.slrx-sharp :is(.slrx-cs-button, .slrx-cs-button::after, .slrx-faq-toggle, .slrx-faq-toggle svg, .slrx-ob-list button, .slrx-ob-tabs button, .slrx-wd tbody tr) { transition: none; }
+}

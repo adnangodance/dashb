@@ -1,0 +1,139 @@
+/* PortalRails.tsx: the opening beat of NetworkReel's pinned scene, on Current only, with the look
+   and the motion of Version 25's story (.pl-story in LandingPageloop.css; the user asked for the
+   same effect on 2026-12-11). V25's numbers are kept, rescaled from its 460vh of travel to this
+   scene's 340vh. It reads the section's --p (written by NetworkReel.tsx):
+   .00      rails and pharmacies are already in place when the scene scrolls into view
+   .00–.16  the line of text lights up word by word (--hw); the pharmacies drift with the scroll
+   .27–.365 as in V25 (--ax): pharmacies part to the sides and fade, rails fade, the line lifts and blurs
+   then NetworkReel's two sentences come in */
+.slrx-landing.slrx-sharp .slrx-pr {
+  --hwr: clamp(0, calc((var(--p) + .054) / .214), 1);
+  --hw: calc(var(--hwr) * var(--hwr) * (3 - 2 * var(--hwr)));
+  --axr: clamp(0, calc((var(--p) - .27) / .095), 1);
+  --ax: calc(var(--axr) * var(--axr) * (3 - 2 * var(--axr)));
+  --drift: 310px;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  container-type: size;
+  font-family: var(--slrx-interface-font);
+}
+
+/* Rails: one hairline behind each pharmacy; its blue stretch travels with the scroll and a short
+   signal runs down it on its own. They stay where they are and fade out with the pharmacies. */
+.slrx-landing.slrx-sharp .slrx-pr-rails i {
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: calc(var(--x) * 1%);
+  width: 1px;
+  background: linear-gradient(180deg, #b9c9f200, #b9c9f2 30%, #5f86e0 50%, #b9c9f2 70%, #b9c9f200) 0 calc(var(--p) * 352%) / 100% 220%;
+  opacity: calc(1 - var(--ax));
+  overflow: hidden;
+}
+.slrx-landing.slrx-sharp .slrx-pr-rails i::after {
+  content: "";
+  position: absolute;
+  left: -1.5px;
+  top: 0;
+  width: 4px;
+  height: 44px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1d58c800, #1d58c8);
+  animation: slrx-pr-signal 3.2s cubic-bezier(.5, 0, .5, 1) infinite;
+}
+.slrx-landing.slrx-sharp .slrx-pr-rails i:nth-child(2n)::after { animation-delay: -1.1s; animation-duration: 4s; }
+.slrx-landing.slrx-sharp .slrx-pr-rails i:nth-child(3n)::after { animation-delay: -2.3s; }
+@keyframes slrx-pr-signal { from { transform: translateY(-50px); } to { transform: translateY(100cqh); } }
+
+/* Pharmacies: round white pills, as in Version 25 */
+.slrx-landing.slrx-sharp .slrx-pr-pills { position: absolute; z-index: 1; inset: 0; margin: 0; padding: 0; list-style: none; }
+.slrx-landing.slrx-sharp .slrx-pr-pills li {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: max-content;
+  opacity: calc(1 - var(--ax));
+  transform: translate(calc(-50% + var(--ax) * var(--side) * 140px), calc((.16 - var(--p)) * var(--s) * var(--drift))) scale(calc(1 - var(--ax) * .15));
+  will-change: transform, opacity;
+}
+.slrx-landing.slrx-sharp .slrx-pr-pills li > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 7px 8px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 18px #0a0a0a14, 0 0 0 1px #0a0a0a0f;
+  color: var(--sx-ink);
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.slrx-landing.slrx-sharp .slrx-pr-pills img { width: 22px; height: 22px; border-radius: 50%; }
+.slrx-landing.slrx-sharp .slrx-pr-pills strong { font-weight: 600; }
+.slrx-landing.slrx-sharp .slrx-pr-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #fdf1d3;
+  color: #8a5a00;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* The line in the middle: grey words, the count in ink, each word coming up from faint */
+.slrx-landing.slrx-sharp .slrx-pr-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100% - 40px, 760px);
+  margin: 0;
+  color: #8c8c8c;
+  font: 400 clamp(30px, 4.3vw, 52px)/1.15 var(--slrx-display-font);
+  letter-spacing: -.025em;
+  text-align: center;
+  text-wrap: balance;
+  opacity: calc(1 - var(--ax));
+  filter: blur(calc(var(--ax) * 6px));
+  transform: translate(-50%, calc(-50% - var(--ax) * 40px));
+}
+.slrx-landing.slrx-sharp .slrx-pr-line br { display: none; }
+.slrx-landing.slrx-sharp .slrx-pr-line > span { display: inline-block; margin-inline: .11em; white-space: nowrap; opacity: clamp(.16, calc(var(--hw) * 8 - var(--i)), 1); }
+.slrx-landing.slrx-sharp .slrx-pr-line > span[data-accent] { color: var(--sx-ink); }
+
+/* Narrow desktops: smaller pills so the outer ones stay on the stage */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .slrx-landing.slrx-sharp .slrx-pr-pills li > div { gap: 6px; padding: 6px 8px 6px 7px; font-size: 12.5px; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills img { width: 18px; height: 18px; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills span { font-size: 10.5px; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(3) { --x: 14 !important; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(4) { --x: 84 !important; }
+}
+
+/* Phones: six pharmacies in two bands, clear of the text; the tag keeps only its key */
+@media (max-width: 900px) {
+  .slrx-landing.slrx-sharp .slrx-pr { --drift: 150px; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(n + 7) { display: none; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills li > div { gap: 6px; padding: 6px 8px 6px 7px; font-size: 12.5px; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills img { width: 18px; height: 18px; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills span { padding: 4px; font-size: 0; gap: 0; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(1) { --x: 34 !important; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(2) { --x: 66 !important; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(3) { --x: 30 !important; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(4) { --x: 62 !important; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(5) { --x: 36 !important; }
+  .slrx-landing.slrx-sharp :is(.slrx-pr-pills li, .slrx-pr-rails i):nth-child(6) { --x: 68 !important; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills li:nth-child(1) { --y: 21 !important; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills li:nth-child(2) { --y: 29 !important; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills li:nth-child(3) { --y: 37 !important; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills li:nth-child(4) { --y: 65 !important; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills li:nth-child(5) { --y: 73 !important; }
+  .slrx-landing.slrx-sharp .slrx-pr-pills li:nth-child(6) { --y: 81 !important; }
+  .slrx-landing.slrx-sharp .slrx-pr-line { font-size: min(7.6vw, 5.4vh); }
+}
+
+/* Reduced motion: the scene is not pinned, so this beat is left out. */
+.slrx-landing.slrx-sharp .slrx-nr[data-still="true"] .slrx-pr { display: none; }

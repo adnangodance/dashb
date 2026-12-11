@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { Star } from "lucide-react";
 import { landingAsset } from "./assets";
 import { LandingHero } from "./LandingHero";
 import { LandingSection, useLandingSectionMotion } from "./LandingSection";
 import { FooterWordmark } from "./FooterWordmark";
 import { OrderJourney } from "./OrderJourney";
 import { PlatformComparison } from "./PlatformComparison";
-import { QualitySection } from "./QualitySection";
+// import { QualitySection } from "./QualitySection";
 import { StripeProducts } from "./StripeHero";
 import { useLandingVersion } from "./LandingVersions";
 import { OnaLanding } from "./OnaLanding";
@@ -37,7 +36,8 @@ import { RaycastLanding } from "./RaycastLanding";
 import { RetoolLanding } from "./RetoolLanding";
 import { ZapierLanding } from "./ZapierLanding";
 import { RenderLanding } from "./RenderLanding";
-import { PageloopLanding } from "./PageloopLanding";
+import { PageloopLanding, PageloopStory, PageloopWalk } from "./PageloopLanding";
+import { HeroDashboard } from "./HeroDashboard";
 import { StriveLanding } from "./StriveLanding";
 import { EmpowerLanding } from "./EmpowerLanding";
 import { AmazonRxLanding } from "./AmazonRxLanding";
@@ -81,6 +81,8 @@ import { NotionLanding } from "./NotionLanding";
 import { ScrollableTabs } from "../responsive-ui";
 
 import { LandingPartners, LandingCoverage, useLandingCarousel, partnerCount } from "./LandingInteractions";
+import { LandingTrustGrid } from "./LandingTrustGrid";
+import { LandingFaq } from "./CurrentSections";
 import "./LandingPage.css";
 import "./LandingResponsive.css";
 import "./LandingSharp.css";
@@ -105,7 +107,7 @@ function Gap() {
 
 function TestimonialRating() {
   return <span className="slrx-testimonials-rating" role="img" aria-label="5 star rating">
-    {Array.from({ length: 5 }, (_, index) => <Star key={index} size={16} fill="currentColor" strokeWidth={1} aria-hidden="true" />)}
+    {Array.from({ length: 5 }, (_, index) => <svg key={index} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2.5 14.25,9.41 21.51,9.41 15.63,13.68 17.88,20.59 12,16.32 6.12,20.59 8.37,13.68 2.49,9.41 9.75,9.41" /></svg>)}
   </span>;
 }
 
@@ -230,14 +232,15 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
           else requestAnimationFrame(() => document.getElementById(href.slice(1))?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
         }} />
       </div>
-      <LandingPartners />
+      {version === "current" ? <LandingTrustGrid /> : <LandingPartners />}
+      {version === "current" && <><Gap /><div className="slrx-v-pageloop pl-embed"><PageloopStory count={partnerCount} app={<HeroDashboard />} /></div></>}
       {version === "stripe" && <StripeProducts />}
       <Gap />
-      <LandingSection tone="journey">
-        <OrderJourney />
-      </LandingSection>
+      {version === "current"
+        ? <div className="slrx-v-pageloop pl-embed"><PageloopWalk count={partnerCount} id="how-it-works" tone="brand" timed={4} header={<header className="pl-walk-head"><p className="sx-kick">How it works</p><h2>From your practice<br />to your patient’s door.</h2><p>One connected journey, in four steps.</p></header>} /></div>
+        : <LandingSection tone="journey"><OrderJourney /></LandingSection>}
       <Gap />
-      <PlatformComparison />
+      <PlatformComparison points={version !== "current"} squareDots={version === "current"} />
       <Gap />
       <section id="specialty-services" className="slrx-specialty-cards-section">
         <p className="sx-kick">Specialties</p>
@@ -323,8 +326,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
         </div>
       </section>
       <Gap />
-      <QualitySection />
-      <Gap />
+      {/* Quality lab section hidden for now. To restore: re-enable the import and <QualitySection /> followed by <Gap /> here. */}
       <section id="feedback" className="slrx-testimonials-section">
         <div className="slrx-testimonials-header">
           <p className="sx-kick">Feedback</p>
@@ -445,7 +447,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
       </section>
       <Gap />
       <div>
-        <LandingCoverage />
+        <LandingCoverage selector={version !== "current"} />
       </div>
       <Gap />
       <section className="slrx-stats-cards-section" id="stats">
@@ -514,6 +516,7 @@ export function LandingPage({ onLoginClick, onRegisterClick, onRequestDemoClick,
         </div>
       </section>
       <Gap />
+      {version === "current" && <><LandingFaq /><Gap /></>}
       <section className="slrx-cta-banner-section" id="cta">
         <div className="slrx-cta-banner-banner">
           <img alt="" loading="lazy" decoding="async" className="slrx-cta-banner-banner-image" style={{"position": "absolute", "height": "100%", "width": "100%", "left": "0", "top": "0", "right": "0", "bottom": "0"}} src={landingAsset("cta-banner.png")} />

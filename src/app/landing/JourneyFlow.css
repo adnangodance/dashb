@@ -1,0 +1,70 @@
+/* "How it works" for the Current design (JourneyFlow.tsx): Version 2's journey card layout in
+   Current's sharp style. The section panel, kicker, headline and button come from LandingSharp.css
+   (.slrx-journey, .slrx-journey-header, .slrx-journey-demo); this file lays out the card. */
+.slrx-landing.slrx-sharp .slrx-flow-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4.6vw, 72px);
+  padding: clamp(14px, 2.4vw, 36px);
+  border: 1px solid var(--sx-line);
+  background: #fff;
+}
+
+/* The scene tile: the stage is a size container, so it is told to fill the tile. */
+.slrx-landing.slrx-sharp .slrx-flow-scene { position: relative; display: flex; min-width: 0; min-height: clamp(360px, 33vw, 470px); overflow: hidden; }
+.slrx-landing.slrx-sharp .slrx-flow-scene .jsc-stage { flex: 1 1 100%; width: 100%; min-height: 0; }
+
+.slrx-landing.slrx-sharp .slrx-flow-copy { min-width: 0; padding: 8px clamp(0px, 1.2vw, 16px) 8px 0; }
+.slrx-landing.slrx-sharp .slrx-flow-copy h3 { margin: 0; color: var(--sx-ink); font: 400 clamp(24px, 2.2vw, 30px)/1.1 var(--slrx-display-font); letter-spacing: -.03em; }
+/* Room for the longest description, so the list below does not jump between steps. */
+.slrx-landing.slrx-sharp .slrx-flow-detail { max-width: 46ch; min-height: 4.5em; margin: 14px 0 0; color: var(--sx-ink-2); font-size: 16px; line-height: 1.5; }
+.slrx-landing.slrx-sharp .slrx-flow-detail > span { display: block; }
+
+.slrx-landing.slrx-sharp .slrx-flow-rows { margin: 26px 0 0; padding: 0; border-top: 1px solid var(--sx-line); list-style: none; }
+.slrx-landing.slrx-sharp .slrx-flow-rows li { border-bottom: 1px solid var(--sx-line); }
+.slrx-landing.slrx-sharp .slrx-flow-rows button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sx-ink);
+  font: 400 16px/1.3 var(--slrx-interface-font);
+  letter-spacing: -.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .18s, color .18s;
+}
+.slrx-landing.slrx-sharp .slrx-flow-rows button > svg { flex: none; color: var(--sx-ink-3); transition: color .18s; }
+.slrx-landing.slrx-sharp .slrx-flow-rows small { margin-left: auto; color: var(--sx-ink-3); font: 400 12px/1 var(--sx-mono); font-variant-numeric: tabular-nums; }
+.slrx-landing.slrx-sharp .slrx-flow-rows button:hover { background: #f6f8fd; }
+.slrx-landing.slrx-sharp .slrx-flow-rows button[aria-pressed="true"] { background: var(--sx-tile); color: var(--sx-blue); }
+.slrx-landing.slrx-sharp .slrx-flow-rows button[aria-pressed="true"] :is(svg, small) { color: var(--sx-blue); }
+/* Active row: a blue edge on the left and a line along the bottom that fills until the next step. */
+.slrx-landing.slrx-sharp .slrx-flow-rows button::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--sx-blue); opacity: 0; }
+.slrx-landing.slrx-sharp .slrx-flow-rows button[aria-pressed="true"]::before { opacity: 1; }
+.slrx-landing.slrx-sharp .slrx-flow-rows button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--sx-blue); transform: scaleX(0); transform-origin: left; }
+.slrx-landing.slrx-sharp .slrx-flow-rows button[aria-pressed="true"]::after { transform: scaleX(var(--flow-progress, 0)); }
+
+.slrx-landing.slrx-sharp .slrx-flow .slrx-journey-demo { align-self: auto; margin: 28px 0 0; }
+
+@media (max-width: 960px) {
+  .slrx-landing.slrx-sharp .slrx-flow-card { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .slrx-landing.slrx-sharp .slrx-flow-scene { min-height: 0; }
+  .slrx-landing.slrx-sharp .slrx-flow-scene .jsc-stage { flex: none; height: clamp(300px, 56vw, 420px); }
+  .slrx-landing.slrx-sharp .slrx-flow-copy { padding: 0 4px 6px; }
+}
+@media (max-width: 480px) {
+  .slrx-landing.slrx-sharp .slrx-flow-detail { min-height: 6em; font-size: 15px; }
+  .slrx-landing.slrx-sharp .slrx-flow-rows button { padding-inline: 10px; font-size: 15px; }
+  .slrx-landing.slrx-sharp .slrx-flow .slrx-journey-demo { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slrx-landing.slrx-sharp .slrx-flow-rows button { transition: none; }
+}

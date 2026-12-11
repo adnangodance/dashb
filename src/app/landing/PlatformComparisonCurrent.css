@@ -1,0 +1,64 @@
+/* "Old vs new" stage on the Current design only, redrawn in the look of Current's newer scenes
+   (the story and the walkthrough from Version 25, see .pl-story / .pl-embed in LandingPageloop.css):
+   a light dotted field instead of the dark grid, square white rows with a hairline ring for pharmacies,
+   pale blue rails with blue signals, small tinted tags ("Own login" amber, "Connected" blue), and
+   a lifted white card with a blue halo for the clinic. Layout and behaviour are unchanged; other
+   versions keep the dark stage from LandingSharp.css. */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison { --cmp-rail: #b9c9f2; --cmp-signal: #1d58c8; --cmp-tag-warn-bg: #fdf1d3; --cmp-tag-warn: #8a5a00; --cmp-tag-bad: #a33a22; }
+
+/* Field */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-panel {
+  border: 1px solid var(--sx-line);
+  background: radial-gradient(720px 460px at 41% 50%, #3f5efb14, transparent 70%), radial-gradient(#d5daea 1px, transparent 1.2px) 0 0 / 16px 16px, #f6f7fb;
+  transition: background-color .6s;
+}
+
+/* Rails and signals */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-dots { stroke: var(--cmp-rail); stroke-width: 1; stroke-dasharray: none; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-new :is(circle, rect) { fill: var(--cmp-signal); filter: drop-shadow(0 0 3px #1d58c880); }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-tangle { stroke: #d9896f; stroke-opacity: .8; stroke-width: 1; stroke-dasharray: 3 5; }
+
+/* Clinic: a lifted white card with a blue halo, as the walkthrough's active frame */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-clinic { border: 1px solid var(--sx-line-2); border-radius: 0; box-shadow: 0 30px 70px -28px #3f5efb59, 0 10px 24px -14px #0d125126, 0 0 0 6px #3f5efb0d; transition: border-color .4s, box-shadow .5s; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-clinic-icon { border-radius: 0; color: var(--sx-blue); }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-clinic-text small { width: fit-content; padding: 2px 6px; border-radius: 0; background: #e8edff; color: #2a45d6; font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison[data-mode="old"] .slrx-net-clinic { border-color: #ead9c4; box-shadow: 0 10px 24px -14px #0d125126, 0 0 0 6px #8a5a000a; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison[data-mode="old"] .slrx-net-clinic-icon { color: var(--sx-ink-3); }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison[data-mode="old"] .slrx-net-clinic-text small { background: var(--cmp-tag-warn-bg); color: var(--cmp-tag-warn); }
+
+/* Hub: the blue mark with a soft ring that pings, as the story's dot */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-hub { border-radius: 0; box-shadow: 0 0 0 7px #3f5efb1f, 0 18px 34px -14px #3f5efb99; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-hub::after { content: ""; position: absolute; inset: -7px; border: 1px solid var(--sx-blue); border-radius: 0; animation: slrx-net-ping 2.2s cubic-bezier(.2, .7, .2, 1) infinite; pointer-events: none; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison[data-paused] .slrx-net-hub::after { animation-play-state: paused; }
+@keyframes slrx-net-ping { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
+
+/* Pharmacies: white pills with a hairline ring */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-card { border-radius: 0; box-shadow: 0 2px 8px #0a0a0a0d, 0 0 0 1px #0a0a0a0f; transition: box-shadow .4s ease, transform .5s var(--cmp-ease); transition-delay: calc(var(--i) * 20ms); }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-card-text { align-items: center; }
+/* Pharmacy names: the display face at medium weight, a size up and slightly tightened, in full ink. */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-card-text strong { color: var(--sx-ink); font: 500 clamp(12px, 1.25cqw, 15px)/1.25 var(--slrx-display-font); letter-spacing: -.012em; font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-card-text small { padding: 2px 6px; border-radius: 0; background: #e8edff; color: #2a45d6; font-size: 11.5px; font-weight: 500; line-height: 1.3; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-check { border-radius: 50%; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison[data-mode="old"] .slrx-net-card { box-shadow: 0 2px 8px #0a0a0a0d, 0 0 0 1px #8a5a0026; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison[data-mode="old"] .slrx-net-card-text small { background: var(--cmp-tag-warn-bg); color: var(--cmp-tag-warn); }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison[data-mode="old"] .slrx-net-check { box-shadow: inset 0 0 0 1.5px #d9dbe3; }
+
+/* Mode title: ink, with the second line in grey (blue when connected, red for the old way) */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-caption strong { color: var(--sx-ink); letter-spacing: -.025em; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-caption strong span { color: var(--sx-blue); }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-comparison[data-mode="old"] .slrx-net-caption strong span { color: var(--cmp-tag-bad); }
+
+/* Pause control */
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-pause { border: 0; border-radius: 50%; background: #fff; color: var(--sx-ink-2); box-shadow: 0 2px 8px #0a0a0a0d, 0 0 0 1px #0a0a0a14; }
+.slrx-landing.slrx-sharp[data-version="current"] .slrx-net-pause:hover { background: var(--sx-tile); }
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .slrx-landing.slrx-sharp[data-version="current"] .slrx-net-card-text small { padding: 1px 5px; font-size: 10px; }
+  .slrx-landing.slrx-sharp[data-version="current"] .slrx-net-clinic-text small { font-size: 10.5px; }
+}
+/* Phones: cards are two lines tall, so soft corners instead of full pills */
+@media (max-width: 760px) {
+  .slrx-landing.slrx-sharp[data-version="current"] .slrx-net-card { border-radius: 0; }
+  .slrx-landing.slrx-sharp[data-version="current"] .slrx-net-card-text strong { font-size: 12px; line-height: 1.15; }
+  .slrx-landing.slrx-sharp[data-version="current"] .slrx-net-card-text small { width: fit-content; padding: 1px 5px; font-size: 10px; }
+}

@@ -79,17 +79,25 @@ export const landingVersions = [
 
 export type LandingVersion = (typeof landingVersions)[number]["id"];
 
+// The other versions are hidden for now (2026-12-11): the page always shows Current, whatever the
+// address or a saved choice says, and the header's version and favorites menus are not drawn. The
+// versions themselves are untouched; set this to false to bring them all back.
+const ONLY_CURRENT = true;
+
 const STORAGE_KEY = "scriptlinkrx-landing-version";
 const isVersion = (value: string | null): value is LandingVersion => landingVersions.some(version => version.id === value);
 
 export function useLandingVersion() {
   const [version, setVersion] = useState<LandingVersion>(() => {
+    if (ONLY_CURRENT) return "current";
     const requested = new URLSearchParams(window.location.search).get("landing-version");
     if (isVersion(requested)) return requested;
     const saved = window.localStorage.getItem(STORAGE_KEY);
     return isVersion(saved) ? saved : "current";
   });
   useEffect(() => {
+    // While the versions are hidden, the saved choice and the address are left as they are.
+    if (ONLY_CURRENT) return;
     window.localStorage.setItem(STORAGE_KEY, version);
     const url = new URL(window.location.href);
     // Keep the address in step with the version on screen, so a copied link opens the same one.
@@ -98,7 +106,7 @@ export function useLandingVersion() {
       window.history.replaceState(window.history.state, "", url);
     }
   }, [version]);
-  return [version, setVersion] as const;
+  return [ONLY_CURRENT ? "current" : version, setVersion] as const;
 }
 
 const FAVORITES_KEY = "scriptlinkrx-landing-favorites";
@@ -154,7 +162,11 @@ function useHeaderMenu(itemSelector: string) {
   return { open, setOpen, rootRef, buttonRef, onKeyDown };
 }
 
-export function VersionMenu({ value, onChange }: { value: LandingVersion; onChange: (version: LandingVersion) => void }) {
+export function VersionMenu(props: { value: LandingVersion; onChange: (version: LandingVersion) => void }) {
+  return ONLY_CURRENT ? null : <VersionMenus {...props} />;
+}
+
+function VersionMenus({ value, onChange }: { value: LandingVersion; onChange: (version: LandingVersion) => void }) {
   const { open, setOpen, rootRef, buttonRef, onKeyDown } = useHeaderMenu('[role="menuitemradio"]');
   const current = landingVersions.find(version => version.id === value) ?? landingVersions[0];
 

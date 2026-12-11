@@ -117,7 +117,8 @@ const mapClass = (name: string) => `slrx-coverage-map-section-${name}`;
 type MapState = typeof coverage.states[number];
 type Selection = { state: MapState; x: number; y: number };
 
-export function LandingCoverage() {
+/** `selector` shows the "Find pharmacy coverage" state list above the map; the map itself is always selectable. */
+export function LandingCoverage({ selector = true }: { selector?: boolean }) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [inView, setInView] = useState(false);
@@ -168,7 +169,7 @@ export function LandingCoverage() {
       <p className="sx-kick">Coverage</p>
       <h2 className={mapClass("heading")}><span className={mapClass("heading-line")}>Proudly serving</span><span className={mapClass("heading-line")}>nationwide.</span></h2>
       <p className={mapClass("description")}>Select a state to view licensed pharmacy partners.</p>
-      <label className="slrx-coverage-selector">Find pharmacy coverage
+      {selector && <label className="slrx-coverage-selector">Find pharmacy coverage
         <select value={selection?.state.id ?? ""} onChange={event => {
           const state = coverage.states.find(state => state.id === event.target.value);
           setSelection(state ? { state, x: 12, y: 12 } : null);
@@ -176,7 +177,7 @@ export function LandingCoverage() {
           <option value="">Choose a state</option>
           {coverage.states.filter(state => state.id).slice().sort((a, b) => a.name.localeCompare(b.name)).map(state => <option key={state.id} value={state.id}>{state.name} · {state.partners.length} pharmacies</option>)}
         </select>
-      </label>
+      </label>}
       <div className={mapClass("map-container")}>
         <div ref={contentRef} className={mapClass("map-content")} onClick={() => setSelection(null)}>
           <div className={`${mapClass("map")} ${inView ? mapClass("map-in-view") : ""}`}>
