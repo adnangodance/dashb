@@ -1,10 +1,13 @@
-import testosteroneCypionate from "../../assets/landing-reference/testosterone-cypionate-503b.png";
-import testosteroneCypionatePropionate from "../../assets/landing-reference/testosterone-cypionate-propionate-503b.png";
-import glutathione from "../../assets/landing-reference/Product-image-6.png";
-import triMix from "../../assets/landing-reference/Product-image-2.png";
-import testosteroneCypionatePropionateLabel from "../../assets/testosterone-vial/labels/testosterone-cypionate-propionate.jpg";
-import glutathioneLabel from "../../assets/testosterone-vial/labels/glutathione.jpg";
-import triMixLabel from "../../assets/testosterone-vial/labels/tri-mix.jpg";
+import testosteroneCypionate from "../../assets/landing-reference/testosterone-cypionate-503b-mg.png";
+import triMix from "../../assets/landing-reference/tri-mix-503b-mg.png";
+import anastrozole from "../../assets/landing-reference/anastrozole-mg.png";
+import estradiol from "../../assets/landing-reference/estradiol-mg.png";
+import triMixLabel from "../../assets/testosterone-vial/labels/tri-mix-503b.jpg";
+import anastrozoleLabel from "../../assets/testosterone-vial/labels/anastrozole.jpg";
+import estradiolLabel from "../../assets/testosterone-vial/labels/estradiol.jpg";
+
+// The shots are the product photographs with "/ML" taken off their strength line (the user asked for
+// mg only on 2026-12-11; see assets/testosterone-vial/remove_ml.py). Size and framing are unchanged.
 
 /**
  * What leaves the open neck: oil (a jet and drops), or solid pieces. `colours` are the pieces' looks,
@@ -35,7 +38,7 @@ export type VialSpec = {
   seed: number;
 };
 
-export type VialName = "testosterone-cypionate" | "testosterone-cypionate-propionate" | "glutathione" | "tri-mix";
+export type VialName = "testosterone-cypionate" | "tri-mix" | "anastrozole" | "estradiol";
 
 export const VIALS: Record<VialName, VialSpec> = {
   "testosterone-cypionate": {
@@ -52,10 +55,10 @@ export const VIALS: Record<VialName, VialSpec> = {
     delay: 0.45,
     seed: 7,
   },
-  "testosterone-cypionate-propionate": {
-    photo: testosteroneCypionatePropionate,
-    alt: "Testosterone Cypionate / Propionate vial",
-    label: testosteroneCypionatePropionateLabel,
+  "tri-mix": {
+    photo: triMix,
+    alt: "Tri-Mix vial",
+    label: triMixLabel,
     shot: { width: 423, height: 581, x0: 213.87, xScale: 264.37, y0: 272.96, yScale: 262.62 },
     cap: { left: 100, right: 322.1, top: 29, bottom: 112 },
     neck: {
@@ -68,10 +71,10 @@ export const VIALS: Record<VialName, VialSpec> = {
     delay: 0.15,
     seed: 23,
   },
-  glutathione: {
-    photo: glutathione,
-    alt: "Glutathione vial",
-    label: glutathioneLabel,
+  anastrozole: {
+    photo: anastrozole,
+    alt: "Anastrozole vial",
+    label: anastrozoleLabel,
     shot: { width: 480, height: 640, x0: 243.03, xScale: 271.17, y0: 313.02, yScale: 259.45 },
     cap: { left: 126.9, right: 355, top: 72, bottom: 154 },
     neck: {
@@ -84,10 +87,10 @@ export const VIALS: Record<VialName, VialSpec> = {
     delay: 0,
     seed: 41,
   },
-  "tri-mix": {
-    photo: triMix,
-    alt: "Tri-Mix vial",
-    label: triMixLabel,
+  "estradiol": {
+    photo: estradiol,
+    alt: "Estradiol vial",
+    label: estradiolLabel,
     shot: { width: 960, height: 1280, x0: 483.76, xScale: 526.61, y0: 630.43, yScale: 524.7 },
     cap: { left: 264.9, right: 695, top: 143, bottom: 308.9 },
     neck: {

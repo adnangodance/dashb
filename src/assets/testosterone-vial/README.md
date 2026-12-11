@@ -34,3 +34,24 @@ To add a vial from a straight-on product shot (needs Pillow and numpy):
 2. `python3 build_vial_glb.py ../nad-bottle/NAD_Bottle.glb <shot.png> labels/<name>.jpg <ax> <bx> <ay> <by>`
    writes the aligned photograph.
 3. Add the vial to `VIALS` with those constants and the photograph.
+
+## Strength line in mg only
+
+The cards show each vial's strength as "200MG" / "1MG": `remove_ml.py` paints "/ML" out of a shot
+(writing `../landing-reference/*-mg.png`), and the model and `labels/*.jpg` are built from those
+copies, so the 3D vials and the photographs agree. The original shots are untouched, and
+`measure_shot.py` still measures against the original reference shot (the silhouette is the same).
+Rebuild the model with `../landing-reference/testosterone-cypionate-503b-mg.png` as the shot.
+
+## A different product name
+
+The back vial of the 503A card reads ANASTROZOLE: `rename_shot.py` repaints the name on the
+Glutathione shot (`../landing-reference/anastrozole-mg.png`), and `labels/anastrozole.jpg` is built
+from that with the Glutathione shot's alignment (`0.41913 12.314 0.39438 44.788`), since the bottle
+and framing are the same. `labels/glutathione.jpg` and `glutathione-mg.png` are no longer used.
+
+The 503A front vial reads ESTRADIOL (from the Tri-Mix shot: `estradiol-mg.png`, `labels/estradiol.jpg`,
+alignment `0.81394 35.722 0.79759 87.966`) and the 503B back vial reads TRI-MIX (from the
+Cypionate / Propionate shot: `tri-mix-503b-mg.png`, `labels/tri-mix-503b.jpg`, widest 172, alignment
+`0.40862 -11.063 0.3992 1.455`). A longer name is set smaller with `rename_shot.py`'s last argument.
+A name of several lines is given with `|` between them (for example `"NANDROLONE|DECANOATE"`).

@@ -108,6 +108,7 @@ import landingGlutathione from "@/assets/landing-glutathione.png";
 import imgProduct452 from "@/imports/ScriptlinkrxProductPage/a7404d4186f9383142485474193c8c2ca1b2259c.png";
 import scriptlinkrxLogo from "@/assets/scriptlinkrx-logo.svg";
 import maxrxLogo from "@/assets/maxrx-logo.svg";
+import scriptlinkrxMark from "@/assets/landing-reference/new_logo.svg";
 import supportShayne from "@/assets/support-shayne.png";
 import supportZee from "@/assets/support-zee.png";
 import userVerifiedIcon from "@/assets/user-verified.svg";
@@ -11377,84 +11378,93 @@ function LoginPage({ onLogin, onRegister, onSingleSignOn, onBackToLanding }: { o
   }
 
   return (
-    <main className="public-form-page relative min-h-screen overflow-hidden bg-white font-['Inter',sans-serif] text-[#1a1a1a]">
-      <div className={`pointer-events-none absolute inset-0 ${loginRole === "pharmacy" ? "bg-[radial-gradient(ellipse_72%_82%_at_50%_0%,#ffe1e5_0%,#ffedf0_30%,#fff5f6_52%,#fffafa_70%,#ffffff_88%)]" : "bg-[radial-gradient(ellipse_72%_82%_at_50%_0%,#dce9ff_0%,#eaf2ff_30%,#f4f8ff_52%,#fbfdff_70%,#ffffff_88%)]"}`} />
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[620px] flex-col items-center px-6 pt-7">
-        <button type="button" onClick={onBackToLanding} className="flex min-h-[42px] cursor-pointer items-center gap-2.5 rounded-[8px] px-2 py-1 transition-opacity hover:opacity-70" aria-label="Return to landing page">
+    <main className="public-form-page relative flex min-h-screen flex-col bg-[#eceff6] font-['ScriptLink_Landing_Inter_Display','Inter',sans-serif] text-[#05070f]">
+      {/* Same system as the landing page's Current design: a calm field, white square panels, hairline rules, mono label chips, navy actions. */}
+      <header className="mx-3 mt-3 flex h-16 items-center justify-between border border-[#dce2f2] bg-white px-5 sm:px-8">
+        <button type="button" onClick={onBackToLanding} className="flex min-h-[42px] cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-70" aria-label="Return to landing page">
           {loginRole === "pharmacy" ? (
-            <img decoding="async" src={maxrxLogo} alt="MaxRx" className="h-[38px] w-auto object-contain" />
+            <img decoding="async" src={maxrxLogo} alt="MaxRx" className="h-[34px] w-auto object-contain" />
           ) : (
-            <><img decoding="async" src={scriptlinkrxLogo} alt="ScriptLinkRx" className="h-[30px] w-9 object-contain" /><span className="font-['Poppins',sans-serif] text-[18px] font-semibold uppercase tracking-wide text-[#183229]">S<span className="lowercase">CRIPTLINKrx</span></span></>
+            <><img decoding="async" src={scriptlinkrxMark} alt="" className="h-[22px] w-auto object-contain" /><span className="text-[19px] font-medium tracking-[-0.04em] text-[#05070f]">Scriptlinkrx</span></>
           )}
         </button>
+        <button type="button" onClick={onBackToLanding} className="cursor-pointer font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[12px] uppercase tracking-[0.03em] text-[#636c84] transition-colors hover:text-[#3f5efb]">
+          ← Back to site
+        </button>
+      </header>
 
-        <section className="mt-12 sm:mt-[110px] w-full max-w-[430px] text-center">
-          <h1 className="text-[clamp(32px,7vw,48px)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#1a1a1a]">
+      <div className="relative flex flex-1 items-center justify-center px-3 py-10 sm:py-16">
+        <section className="w-full max-w-[480px] border border-[#dce2f2] bg-white px-6 py-9 text-left sm:px-10 sm:py-11">
+          <p className="mb-6 w-fit min-w-[138px] bg-[#05070f] px-2 py-1 font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[12px] uppercase leading-[1.3] tracking-[0.03em] text-white">
+            <span className="opacity-70">:: </span>{loginRole === "pharmacy" ? "MaxRx log in" : "Log in"}
+          </p>
+          <h1 className="text-[clamp(34px,7vw,46px)] font-normal leading-[1.05] tracking-[-0.045em] text-[#05070f]">
             Welcome back
           </h1>
-          <p className="mt-5 text-[15px] text-[#1a1a1a]">Let’s get you logged in.</p>
+          <p className="mt-3 text-[15px] leading-[1.5] text-[#3c4358]">Let’s get you logged in.</p>
 
           <form onSubmit={submitLogin} className="mt-8">
             <label className="block text-left">
-              <span className="text-[13px] font-medium text-[#1a1a1a]">Email address</span>
+              <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Email address</span>
               <input {...inputMetadata("Email address")}
                 type="email"
                 value={loginRole === "provider" ? "demo@scriptlinkrx.com" : "pharmacy@scriptlinkrx.com"}
                 readOnly
-                className="mt-2 h-[52px] w-full rounded-[8px] border border-[#1a1a1a] bg-white px-4 text-[13px] font-medium text-[#1a1a1a] outline-none placeholder:text-[#6f7782] focus:border-[#183229]"
+                className="mt-2 h-[50px] w-full rounded-none border border-[#c3cde6] bg-[#eff2fb] px-4 text-[14px] text-[#05070f] outline-none placeholder:text-[#636c84] focus:border-[#3f5efb]"
                 placeholder="Email"
               />
             </label>
-            <label className="mt-4 block text-left">
-              <span className="text-[13px] font-medium text-[#1a1a1a]">Password</span>
-              <div className="mt-2 flex h-[52px] items-center rounded-[8px] border border-[#1a1a1a] bg-white px-4 focus-within:border-[#183229]">
+            <label className="mt-5 block text-left">
+              <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Password</span>
+              <div className="mt-2 flex h-[50px] items-center rounded-none border border-[#c3cde6] bg-white px-4 focus-within:border-[#3f5efb]">
                 <input {...inputMetadata("Password")}
                   type="password"
                   value={password}
                   onChange={event => { setPassword(event.target.value); if (loginError) setLoginError(""); }}
-                  className="min-w-0 flex-1 bg-transparent text-[13px] font-medium text-[#1a1a1a] outline-none placeholder:text-[#6f7782]"
+                  className="min-w-0 flex-1 bg-transparent text-[14px] text-[#05070f] outline-none placeholder:text-[#636c84]"
                   placeholder="Password"
                 />
-                <Eye size={17} className="text-[#6f7782]" />
+                <Eye size={17} className="text-[#636c84]" />
               </div>
             </label>
-            {loginError && <p className="mt-2 text-left text-[11px] font-medium text-[#c94f43]">{loginError}</p>}
-            <button type="submit" className="mt-3 flex h-[46px] w-full items-center justify-center rounded-[999px] bg-[#1a1a1a] text-[13px] font-semibold text-white transition-colors hover:bg-[#121212]">
+            {loginError && <p className="mt-2 text-left text-[12px] font-medium text-[#c0392b]">{loginError}</p>}
+            <button type="submit" className="mt-5 flex h-[50px] w-full items-center justify-center rounded-none bg-[#0d1251] text-[14px] font-medium text-white transition-colors hover:bg-[#3f5efb]">
               Continue to log in
             </button>
           </form>
 
-          <div className="my-8 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-            <span className="h-px bg-[#1a1a1a]/45" />
-            <span className="text-[12px] text-[#6f7782]">Or other log-in options</span>
-            <span className="h-px bg-[#1a1a1a]/45" />
+          <div className="my-7 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+            <span className="h-px bg-[#dce2f2]" />
+            <span className="font-['ScriptLink_Geist_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.05em] text-[#636c84]">Or</span>
+            <span className="h-px bg-[#dce2f2]" />
           </div>
 
           <button
             onClick={onSingleSignOn}
-            className="flex h-[48px] w-full items-center justify-center gap-5 rounded-[999px] border border-[#cfd6d2] bg-white text-[14px] font-semibold text-[#1a1a1a] transition-colors hover:border-[#183229]/50 hover:bg-[#fbfaf8]"
+            className="flex h-[50px] w-full items-center justify-center gap-5 rounded-none border border-[#c3cde6] bg-white text-[14px] font-medium text-[#05070f] transition-colors hover:border-[#3f5efb] hover:text-[#3f5efb]"
           >
             Sign in with Single-Sign-On Link
           </button>
 
-          <div className="mt-7 space-y-3 text-[12px] font-medium text-[#6f7782]">
+          <div className="mt-8 space-y-2.5 border-t border-[#dce2f2] pt-6 text-[13px] text-[#636c84]">
             <p>
               Don't have an account?{" "}
-              <button type="button" onClick={onRegister} className="inline cursor-pointer align-baseline text-[12px] font-medium leading-none text-[#6f7782] transition-colors hover:text-[#1a1a1a]">
+              <button type="button" onClick={onRegister} className="inline cursor-pointer align-baseline text-[13px] font-medium leading-none text-[#05070f] underline decoration-[#c3cde6] underline-offset-4 transition-colors hover:text-[#3f5efb]">
                 Register here
               </button>
             </p>
             <p>
               Are you a MaxRx user?{" "}
-              <button type="button" onClick={() => setLoginRole("pharmacy")} className="inline cursor-pointer align-baseline text-[12px] font-medium leading-none text-[#6f7782] transition-colors hover:text-[#1a1a1a]">
+              <button type="button" onClick={() => setLoginRole("pharmacy")} className="inline cursor-pointer align-baseline text-[13px] font-medium leading-none text-[#05070f] underline decoration-[#c3cde6] underline-offset-4 transition-colors hover:text-[#3f5efb]">
                 Login here
               </button>
             </p>
+            <p>
+              <button type="button" className="cursor-pointer text-[13px] font-medium leading-none text-[#05070f] underline decoration-[#c3cde6] underline-offset-4 transition-colors hover:text-[#3f5efb]">
+                Forgot password?
+              </button>
+            </p>
           </div>
-
-          <button type="button" className="mt-8 text-[12px] font-semibold text-[#1a1a1a] underline underline-offset-4 hover:text-[#183229]">
-            Forgot password?
-          </button>
         </section>
       </div>
     </main>
